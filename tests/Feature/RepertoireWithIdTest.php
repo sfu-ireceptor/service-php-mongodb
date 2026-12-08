@@ -2,14 +2,18 @@
 
 namespace Tests\Feature;
 
-use SamplesCollectionSeeder;
+use Database\Seeders\SamplesCollectionSeeder;
 use Tests\TestCase;
 
+/**
+ * GET /airr/v1/repertoire/{id} returns that single repertoire.
+ * Uses repertoire 9 from database/seeders/samples.json.
+ */
 class RepertoireWithIdTest extends TestCase
 {
     protected $uri = '/airr/v1/repertoire';
 
-    public function setUp()
+    public function setUp(): void
     {
         parent::setUp();
         $this->seed(SamplesCollectionSeeder::class);

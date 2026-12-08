@@ -3,6 +3,8 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use MongoDB\BSON\ObjectID;
 
 class SequencesCollectionSeeder extends Seeder
@@ -13,7 +15,7 @@ class SequencesCollectionSeeder extends Seeder
         DB::table('sequences')->delete();
 
         // get data
-        $json = File::get('database/seeds/sequences.json');
+        $json = File::get(database_path('seeders/sequences.json'));
         $data = json_decode($json, true);
 
         foreach ($data as $t) {
