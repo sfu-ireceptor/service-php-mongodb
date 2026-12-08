@@ -3,18 +3,18 @@
 namespace App;
 
 use ireceptor;
-use Jenssegers\Mongodb\Eloquent\Model;
+use MongoDB\Laravel\Eloquent\Model;
 
 class Info extends Model
 {
-    protected $collection;
+    protected $table;
 
     public function __construct()
     {
         if (isset($_ENV['DB_INFO_COLLECTION'])) {
-            $this->collection = $_ENV['DB_INFO_COLLECTION'];
+            $this->table = $_ENV['DB_INFO_COLLECTION'];
         } else {
-            $this->collection = 'info';
+            $this->table = 'info';
         }
 
         // get AIRR Info: sections from the .env file if set,
@@ -120,7 +120,7 @@ class Info extends Model
 
     public function getCollection()
     {
-        return $this->collection;
+        return $this->table;
     }
 
     public static function getLastUpdate()

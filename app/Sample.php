@@ -2,25 +2,25 @@
 
 namespace App;
 
-use Jenssegers\Mongodb\Eloquent\Model;
+use MongoDB\Laravel\Eloquent\Model;
 use Log;
 
 class Sample extends Model
 {
-    protected $collection;
+    protected $table;
 
     public function __construct()
     {
         if (isset($_ENV['DB_SAMPLES_COLLECTION'])) {
-            $this->collection = $_ENV['DB_SAMPLES_COLLECTION'];
+            $this->table = $_ENV['DB_SAMPLES_COLLECTION'];
         } else {
-            $this->collection = 'samples';
+            $this->table = 'samples';
         }
     }
 
     public function getCollection()
     {
-        return $this->collection;
+        return $this->table;
     }
 
     public static function getSamples($f)

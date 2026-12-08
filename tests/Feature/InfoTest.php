@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 /**
@@ -10,7 +11,7 @@ use Tests\TestCase;
  */
 class InfoTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function root()
     {
         $response = $this->getJson('/');
@@ -19,7 +20,7 @@ class InfoTest extends TestCase
         $response->assertSeeText('About iReceptor');
     }
 
-    /** @test */
+    #[Test]
     public function heartbeat()
     {
         $response = $this->postJson('/airr/v1');
@@ -28,7 +29,7 @@ class InfoTest extends TestCase
         $response->assertExactJson(['result' => 'success']);
     }
 
-    /** @test */
+    #[Test]
     public function info()
     {
         $response = $this->postJson('/airr/v1/info');
@@ -40,7 +41,7 @@ class InfoTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function swagger()
     {
         $response = $this->postJson('/airr/v1/swagger');

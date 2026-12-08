@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use Database\Seeders\SamplesCollectionSeeder;
 use Database\Seeders\SequencesCollectionSeeder;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 /**
@@ -39,7 +40,7 @@ class RearrangementTest extends TestCase
         $this->seed(SequencesCollectionSeeder::class);
     }
 
-    /** @test */
+    #[Test]
     public function check_valid_JSON_response()
     {
         $response = $this->postJson($this->uri);
@@ -55,7 +56,7 @@ class RearrangementTest extends TestCase
         }
     }
 
-    /** @test */
+    #[Test]
     public function check_correct_JSON_response()
     {
         $response = $this->postJson($this->uri);
@@ -73,7 +74,7 @@ class RearrangementTest extends TestCase
         $this->assertCount(20, $t->Rearrangement);
     }
 
-    /** @test */
+    #[Test]
     public function repertoire_id()
     {
         $s = <<<'EOT'
@@ -101,7 +102,7 @@ EOT;
         $this->assertEquals($first_repertoire_id, '8');
     }
 
-    /** @test */
+    #[Test]
     public function range()
     {
         $s = <<<'EOT'
@@ -130,7 +131,7 @@ EOT;
         $this->assertEquals($first_repertoire_id, '8');
     }
 
-    /** @test */
+    #[Test]
     public function range_with_fields()
     {
         $s = <<<'EOT'
@@ -161,16 +162,16 @@ EOT;
         $this->assertCount(3, $t->Rearrangement);
 
         $first_rearrangement = data_get($t, 'Rearrangement.0');
-        $this->assertObjectHasAttribute('v_call', $first_rearrangement);
-        $this->assertObjectHasAttribute('d_call', $first_rearrangement);
-        $this->assertObjectHasAttribute('junction_aa', $first_rearrangement);
+        $this->assertObjectHasProperty('v_call', $first_rearrangement);
+        $this->assertObjectHasProperty('d_call', $first_rearrangement);
+        $this->assertObjectHasProperty('junction_aa', $first_rearrangement);
 
         if (isset($first_rearrangement->j_call)) {
             $this->fail('Unexpected field: j_call');
         }
     }
 
-    /** @test */
+    #[Test]
     // IR-1552 - Productive filter on gateway not working
     public function productive_filter_true()
     {
@@ -212,7 +213,7 @@ EOT;
         $this->assertEquals($productive, true);
     }
 
-    /** @test */
+    #[Test]
     // IR-1552 - Productive filter on gateway not working
     public function productive_filter_false()
     {
@@ -248,7 +249,7 @@ EOT;
         $this->assertCount(0, $t->Rearrangement);
     }
 
-    /** @test */
+    #[Test]
     // IR-1552 - Productive filter on gateway not working
     public function productive_filter_true_with_range()
     {
@@ -292,7 +293,7 @@ EOT;
         $this->assertEquals($productive, true);
     }
 
-    /** @test */
+    #[Test]
     public function facet()
     {
         $s = <<<'EOT'
@@ -336,7 +337,7 @@ EOT;
         $this->assertIsInt($first_facet->count);
     }
 
-    /** @test */
+    #[Test]
     public function facet_with_two_repertoire_ids()
     {
         $s = <<<'EOT'
@@ -381,7 +382,7 @@ EOT;
         $this->assertIsInt($first_facet->count);
     }
 
-    /** @test */
+    #[Test]
     // IR-1552 - Productive filter on gateway not working
     public function productive_filter_true_with_facet()
     {
@@ -425,7 +426,7 @@ EOT;
         $this->assertEquals($first_repertoire_count, 10);
     }
 
-    /** @test */
+    #[Test]
     // IR-1544 - no productive and rev_comp fields displayed on gateway
     public function correct_rev_comp_value()
     {
@@ -451,7 +452,7 @@ EOT;
         $this->assertEquals($first_rearrangement->rev_comp, true);
     }
 
-    /** @test */
+    #[Test]
     // IR-1485 - MongoDB error for facet query
     public function d_call_contains()
     {
@@ -492,7 +493,7 @@ EOT;
         $this->assertEquals($first_facet->count, 10);
     }
 
-    /** @test */
+    #[Test]
     public function d_call()
     {
         $s = <<<'EOT'
@@ -522,7 +523,7 @@ EOT;
         $this->assertContains($first_rearrangement->repertoire_id, ['8', '9']);
     }
 
-    /** @test */
+    #[Test]
     public function j_call()
     {
         $s = <<<'EOT'
@@ -552,7 +553,7 @@ EOT;
         $this->assertContains($first_rearrangement->repertoire_id, ['9']);
     }
 
-    /** @test */
+    #[Test]
     public function v_call()
     {
         $s = <<<'EOT'
@@ -582,7 +583,7 @@ EOT;
         $this->assertContains($first_rearrangement->repertoire_id, ['8']);
     }
 
-    /** @test */
+    #[Test]
     public function repertoire_download()
     {
         $s = <<<'EOT'

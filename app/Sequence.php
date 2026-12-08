@@ -3,19 +3,19 @@
 namespace App;
 
 use Illuminate\Support\Facades\DB;
-use Jenssegers\Mongodb\Eloquent\Model;
+use MongoDB\Laravel\Eloquent\Model;
 use Log;
 
 class Sequence extends Model
 {
-    protected $collection;
+    protected $table;
 
     public function __construct()
     {
         if (isset($_ENV['DB_SEQUENCES_COLLECTION'])) {
-            $this->collection = $_ENV['DB_SEQUENCES_COLLECTION'];
+            $this->table = $_ENV['DB_SEQUENCES_COLLECTION'];
         } else {
-            $this->collection = 'sequences';
+            $this->table = 'sequences';
         }
         //timeouts are set in seconds, so we should convert to miliseconds for
         //  mongoDB
@@ -38,7 +38,7 @@ class Sequence extends Model
 
     public function getCollection()
     {
-        return $this->collection;
+        return $this->table;
     }
 
     public function getCountTimeout()
@@ -484,7 +484,7 @@ class Sequence extends Model
 
                 $start = microtime(true);
                 try {
-                    $total = DB::collection($query->getCollection())->raw()->count($sequence_match, $query_params);
+                    $total = DB::table($query->getCollection())->raw()->count($sequence_match, $query_params);
                 } catch (\Exception $e) {
                     return -1;
                 }
@@ -539,7 +539,7 @@ class Sequence extends Model
                 break;
             }
             $sequence_match = self::configurableSequenceMatch($sample['_id'], $f);
-            $result = DB::collection($query->getCollection())->raw()->find($sequence_match, ['limit' => $needed_results]);
+            $result = DB::table($query->getCollection())->raw()->find($sequence_match, ['limit' => $needed_results]);
             foreach ($result as $sequence) {
                 $result_array[] = $sequence;
                 $current_results++;
@@ -705,7 +705,7 @@ class Sequence extends Model
             $sequence_match = self::configurableSequenceMatch($sample_id_current, $params);
             $start = microtime(true);
             try {
-                $result = DB::collection($query->getCollection())->raw()->find($sequence_match, $find_options);
+                $result = DB::table($query->getCollection())->raw()->find($sequence_match, $find_options);
             } catch (\Exception $e) {
                 Log::error("error in database query \n");
                 Log::error($e);

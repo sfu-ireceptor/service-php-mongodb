@@ -3,18 +3,18 @@
 namespace App;
 
 use Illuminate\Support\Facades\DB;
-use Jenssegers\Mongodb\Eloquent\Model;
+use MongoDB\Laravel\Eloquent\Model;
 
 class AirrClone extends Model
 {
-    protected $collection;
+    protected $table;
 
     public function __construct()
     {
         if (isset($_ENV['DB_CLONES_COLLECTION'])) {
-            $this->collection = $_ENV['DB_CLONES_COLLECTION'];
+            $this->table = $_ENV['DB_CLONES_COLLECTION'];
         } else {
-            $this->collection = 'clone';
+            $this->table = 'clone';
         }
         //timeouts are set in seconds, so we should convert to miliseconds for
         //  mongoDB
@@ -37,7 +37,7 @@ class AirrClone extends Model
 
     public function getCollection()
     {
-        return $this->collection;
+        return $this->table;
     }
 
     public function getCountTimeout()
@@ -168,11 +168,11 @@ class AirrClone extends Model
             $aggOptions[1]['$group']['count'] = ['$sum' => 1];
             $options['maxTimeMS'] = $query->getCountTimeout();
             $options['noCursorTimeout'] = true;
-            $list = DB::collection($query->getCollection())->raw()->aggregate($aggOptions, $options);
+            $list = DB::table($query->getCollection())->raw()->aggregate($aggOptions, $options);
         } else {
             $options['maxTimeMS'] = $query->getFetchTimeout();
             $options['noCursorTimeout'] = true;
-            $list = DB::collection($query->getCollection())->raw()->find(json_decode(preg_replace('/\\\\/', '\\\\\\\\', $query_string), true), $options);
+            $list = DB::table($query->getCollection())->raw()->find(json_decode(preg_replace('/\\\\/', '\\\\\\\\', $query_string), true), $options);
         }
 
         //return $list->toArray();
@@ -461,7 +461,7 @@ class AirrClone extends Model
                 $total = 0;
                 foreach ($current_sample_id as $current_ir_annotation_set_metadata_id) {
                     $db_filters[$service_to_db_mapping['ir_annotation_set_metadata_id_clone']] = $current_ir_annotation_set_metadata_id;
-                    $total += DB::collection($query->getCollection())->raw()->count($db_filters, $query_params);
+                    $total += DB::table($query->getCollection())->raw()->count($db_filters, $query_params);
                 }
                 if ($total > 0) {
                     $return['_id'][$service_to_db_mapping['repertoire_id']] = (string) $current_repertoire_id;
@@ -569,7 +569,7 @@ class AirrClone extends Model
             foreach ($sample_id_query_results_list as $current_repertoire_id => $current_sample_id) {
                 foreach ($current_sample_id as $current_ir_annotation_set_metadata_id) {
                     $db_filters[$service_to_db_mapping['ir_annotation_set_metadata_id_clone']] = $current_ir_annotation_set_metadata_id;
-                    $result = DB::collection($query->getCollection())->raw()->find($db_filters, $query_params);
+                    $result = DB::table($query->getCollection())->raw()->find($db_filters, $query_params);
                     foreach ($result as $row) {
                         $clone_list = $row;
                         $return_array = [];

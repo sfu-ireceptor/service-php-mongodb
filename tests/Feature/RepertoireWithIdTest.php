@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use Database\Seeders\SamplesCollectionSeeder;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 /**
@@ -19,7 +20,7 @@ class RepertoireWithIdTest extends TestCase
         $this->seed(SamplesCollectionSeeder::class);
     }
 
-    /** @test */
+    #[Test]
     public function check_valid_JSON_response()
     {
         $response = $this->getJson($this->uri . '/9');
@@ -30,7 +31,7 @@ class RepertoireWithIdTest extends TestCase
         $response->assertJson([]);
     }
 
-    /** @test */
+    #[Test]
     public function check_correct_JSON_response()
     {
         $response = $this->getJson($this->uri . '/9');

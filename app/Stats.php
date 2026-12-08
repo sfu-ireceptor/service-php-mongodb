@@ -2,24 +2,24 @@
 
 namespace App;
 
-use Jenssegers\Mongodb\Eloquent\Model;
+use MongoDB\Laravel\Eloquent\Model;
 
 class Stats extends Model
 {
-    protected $collection;
+    protected $table;
 
     public function __construct()
     {
         if (isset($_ENV['DB_STATS_COLLECTION'])) {
-            $this->collection = $_ENV['DB_STATS_COLLECTION'];
+            $this->table = $_ENV['DB_STATS_COLLECTION'];
         } else {
-            $this->collection = 'stat';
+            $this->table = 'stat';
         }
     }
 
     public function getCollection()
     {
-        return $this->collection;
+        return $this->table;
     }
 
     public static function statsRequest($params, $entry_point)

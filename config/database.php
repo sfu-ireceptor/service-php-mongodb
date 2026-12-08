@@ -40,6 +40,8 @@ return [
             'database' => env('DB_DATABASE'),
             'username' => env('DB_USERNAME'),
             'password' => env('DB_PASSWORD'),
+            // keep _id in embedded documents too, as laravel-mongodb 3 did
+            'rename_embedded_id_field' => false,
             'options' => [
                 'sockettimeoutms' => 1000 * 60 * 60 * 2,
                 'database' => 'admin', // sets the authentication database required by mongo 3
