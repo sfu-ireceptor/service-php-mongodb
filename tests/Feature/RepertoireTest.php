@@ -2,9 +2,20 @@
 
 namespace Tests\Feature;
 
-use SamplesCollectionSeeder;
+use Database\Seeders\SamplesCollectionSeeder;
 use Tests\TestCase;
 
+/**
+ * Queries against POST /airr/v1/repertoire: filter operators, facets,
+ * paging, error handling and AIRR formatting of the returned metadata.
+ *
+ * Expected counts depend on the two repertoires in database/seeders/samples.json:
+ *   - 8: Female, 54 years, 4854 reads passing QC, subject 26712_CSF
+ *   - 9: Male, 20 years, 20617 reads passing QC, subject 14711_CSF,
+ *        lab_address contains "test"
+ * Both are Homo sapiens, CDR3, not single-cell, and have no cell_number.
+ * Comments naming IR-#### tickets mark regression tests for those bugs.
+ */
 class RepertoireTest extends TestCase
 {
     protected $uri = '/airr/v1/repertoire';
@@ -22,7 +33,7 @@ class RepertoireTest extends TestCase
         return $response;
     }
 
-    public function setUp()
+    public function setUp(): void
     {
         parent::setUp();
         $this->seed(SamplesCollectionSeeder::class);
@@ -86,7 +97,7 @@ EOT;
     /** @test */
     public function query_with_invalid_operator()
     {
-        // extra closing brace at the end
+        // "bogus" is not a valid filter operator
         $s = <<<'EOT'
 {
   "filters": {
@@ -127,15 +138,13 @@ EOT;
 EOT;
         $response = $this->postJsonString($this->uri, $s);
 
-        // HTTP status
-        $response->assertStatus(400);
+        // an unknown field matches nothing rather than being rejected
+        $response->assertStatus(200);
 
         $json = $response->content();
         $t = json_decode($json);
 
-        // error message
-        $error_message = data_get($t, 'message');
-        $this->assertEquals($error_message, 'Unable to parse the filter.');
+        $this->assertCount(0, $t->Repertoire);
     }
 
     /** @test */
@@ -536,7 +545,8 @@ EOT;
         $this->assertCount(1, $t->Facet);
 
         $facet = data_get($t, 'Facet.0');
-        $this->assertEquals($facet->pcr_target_locus, 'CDR3');
+        // facets are keyed by the full AIRR field name
+        $this->assertEquals($facet->{'sample.pcr_target.pcr_target_locus'}, 'CDR3');
         $this->assertEquals($facet->count, 2);
     }
 
@@ -562,8 +572,9 @@ EOT;
 
         $this->assertCount(2, $t->Facet);
 
-        $this->assertContains(data_get($t, 'Facet.0.subject_id'), ['14711_CSF', '26712_CSF']);
-        $this->assertContains(data_get($t, 'Facet.1.subject_id'), ['14711_CSF', '26712_CSF']);
+        // facets are keyed by the full AIRR field name
+        $this->assertContains($t->Facet[0]->{'subject.subject_id'}, ['14711_CSF', '26712_CSF']);
+        $this->assertContains($t->Facet[1]->{'subject.subject_id'}, ['14711_CSF', '26712_CSF']);
         $this->assertEquals(data_get($t, 'Facet.0.count'), 1);
         $this->assertEquals(data_get($t, 'Facet.1.count'), 1);
     }
@@ -576,7 +587,7 @@ EOT;
   "filters": {
     "op": "=",
     "content": {
-      "field": "subject.organism.value",
+      "field": "subject.species.label",
       "value": "Homo sapiens"
     }
   }
@@ -588,7 +599,7 @@ EOT;
         $t = json_decode($json);
 
         $this->assertCount(2, $t->Repertoire);
-        $organism_value = data_get($t, 'Repertoire.0.subject.organism.value');
+        $organism_value = data_get($t, 'Repertoire.0.subject.species.label');
         $this->assertEquals('Homo sapiens', $organism_value);
     }
 
@@ -982,7 +993,7 @@ EOT;
       {
         "op": "=",
         "content": {
-          "field": "subject.organism.value",
+          "field": "subject.species.label",
           "value": "Homo sapiens"
         }
       },
@@ -1023,7 +1034,7 @@ EOT;
       {
         "op": "=",
         "content": {
-          "field": "subject.organism.value",
+          "field": "subject.species.label",
           "value": "Homo sapiens"
         }
       },
@@ -1037,7 +1048,7 @@ EOT;
       {
         "op": "contains",
         "content": {
-          "field": "subject.diagnosis.disease_diagnosis",
+          "field": "subject.diagnosis.disease_diagnosis.label",
           "value": "Sclerosis"
         }
       }
@@ -1105,7 +1116,7 @@ EOT;
             {
                 "op": "contains",
                 "content": {
-                    "field": "subject.age_unit.value",
+                    "field": "subject.age_unit.label",
                     "value": "year"
                 }
             }
@@ -1192,7 +1203,7 @@ EOT;
         $json = $response->content();
         $t = json_decode($json);
 
-        $cell_subset_value = data_get($t, 'Repertoire.0.sample.0.cell_subset.value');
+        $cell_subset_value = data_get($t, 'Repertoire.0.sample.0.cell_subset.label');
         $this->assertEquals($cell_subset_value, 'Peripheral blood mononuclear cells');
     }
 

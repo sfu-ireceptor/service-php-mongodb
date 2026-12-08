@@ -2,9 +2,19 @@
 
 namespace Tests\Feature;
 
-use SequencesCollectionSeeder;
+use Database\Seeders\SamplesCollectionSeeder;
+use Database\Seeders\SequencesCollectionSeeder;
 use Tests\TestCase;
 
+/**
+ * Queries against POST /airr/v1/rearrangement: filtering, paging, field
+ * selection, facets, gene calls and TSV download.
+ *
+ * Expected counts depend on database/seeders/sequences.json: 20 rearrangements,
+ * 10 per repertoire. All 10 in repertoire 8 are productive; repertoire 9 has
+ * 5 productive and 5 non-productive.
+ * Comments naming IR-#### tickets mark regression tests for those bugs.
+ */
 class RearrangementTest extends TestCase
 {
     protected $uri = '/airr/v1/rearrangement';
@@ -22,9 +32,10 @@ class RearrangementTest extends TestCase
         return $response;
     }
 
-    public function setUp()
+    public function setUp(): void
     {
         parent::setUp();
+        $this->seed(SamplesCollectionSeeder::class);
         $this->seed(SequencesCollectionSeeder::class);
     }
 
@@ -34,7 +45,7 @@ class RearrangementTest extends TestCase
         $response = $this->postJson($this->uri);
         $response->assertStatus(200);
 
-        $response->assertHeader('content-type', 'application/json');
+        $response->assertHeader('content-type', 'application/json; charset=utf-8');
 
         $json = $response->streamedContent();
         $t = json_decode($json);
@@ -301,7 +312,7 @@ EOT;
         $response = $this->postJsonString($this->uri, $s);
 
         $response->assertStatus(200);
-        $response->assertHeader('content-type', 'application/json');
+        $response->assertHeader('content-type', 'application/json; charset=utf-8');
 
         $json = $response->streamedContent();
         $t = json_decode($json);
@@ -346,7 +357,7 @@ EOT;
         $response = $this->postJsonString($this->uri, $s);
 
         $response->assertStatus(200);
-        $response->assertHeader('content-type', 'application/json');
+        $response->assertHeader('content-type', 'application/json; charset=utf-8');
 
         $json = $response->streamedContent();
         $t = json_decode($json);
@@ -507,7 +518,7 @@ EOT;
         $this->assertCount(10, $t->Rearrangement);
 
         $first_rearrangement = data_get($t, 'Rearrangement.0');
-        $this->assertContains('IGHD4-11*01', $first_rearrangement->d_call);
+        $this->assertContains('IGHD4-11*01', explode(',', $first_rearrangement->d_call));
         $this->assertContains($first_rearrangement->repertoire_id, ['8', '9']);
     }
 
@@ -537,7 +548,7 @@ EOT;
         $this->assertCount(1, $t->Rearrangement);
 
         $first_rearrangement = data_get($t, 'Rearrangement.0');
-        $this->assertContains('IGHJ6*02', $first_rearrangement->j_call);
+        $this->assertContains('IGHJ6*02', explode(',', $first_rearrangement->j_call));
         $this->assertContains($first_rearrangement->repertoire_id, ['9']);
     }
 
@@ -567,7 +578,7 @@ EOT;
         $this->assertCount(1, $t->Rearrangement);
 
         $first_rearrangement = data_get($t, 'Rearrangement.0');
-        $this->assertContains('IGHV4-39*05', $first_rearrangement->v_call);
+        $this->assertContains('IGHV4-39*05', explode(',', $first_rearrangement->v_call));
         $this->assertContains($first_rearrangement->repertoire_id, ['8']);
     }
 
@@ -601,7 +612,7 @@ EOT;
         $line = strtok($tsv, $separator);
         while ($line !== false) {
             $t = explode("\t", $line);
-            $this->assertEquals(count($t), 120, 'Unexpected number of columns');
+            $this->assertEquals(count($t), 165, 'Unexpected number of columns');
             $line = strtok($separator);
         }
     }

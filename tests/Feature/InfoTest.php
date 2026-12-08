@@ -4,6 +4,10 @@ namespace Tests\Feature;
 
 use Tests\TestCase;
 
+/**
+ * Service-level endpoints: the HTML root page, the AIRR heartbeat,
+ * /info and /swagger. No seed data is needed.
+ */
 class InfoTest extends TestCase
 {
     /** @test */
@@ -31,7 +35,7 @@ class InfoTest extends TestCase
         $response->assertStatus(200);
 
         $response->assertJsonStructure([
-            'name',
+            'title',
             'version',
         ]);
     }
