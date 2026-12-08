@@ -3,8 +3,8 @@
 namespace App;
 
 use Illuminate\Support\Facades\DB;
-use MongoDB\Laravel\Eloquent\Model;
 use Log;
+use MongoDB\Laravel\Eloquent\Model;
 
 class Sequence extends Model
 {

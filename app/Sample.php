@@ -2,8 +2,8 @@
 
 namespace App;
 
-use MongoDB\Laravel\Eloquent\Model;
 use Log;
+use MongoDB\Laravel\Eloquent\Model;
 
 class Sample extends Model
 {
