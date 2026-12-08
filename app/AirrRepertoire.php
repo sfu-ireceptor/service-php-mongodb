@@ -424,7 +424,7 @@ class AirrRepertoire extends Model
             $temp = [];
             if (is_a($response['_id'], "MongoDB\Model\BSONDocument")) {
                 $facet = $response['_id']->jsonSerialize();
-                $facet_repository_name = key($facet);
+                $facet_repository_name = array_key_first((array) $facet);
                 $facet_name = $response_mapping[$facet_repository_name];
                 $temp[$facet_name] = $facet->$facet_repository_name;
             } else {
