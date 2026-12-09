@@ -181,7 +181,7 @@ class AirrCell extends Model
             $temp = [];
             if (is_a($response['_id'], "MongoDB\Model\BSONDocument")) {
                 $facet = $response['_id']->jsonSerialize();
-                $facet_repository_name = key($facet);
+                $facet_repository_name = array_key_first((array) $facet);
                 $facet_name = $response_mapping[$facet_repository_name];
                 $temp[$facet_name] = $facet->$facet_repository_name;
             } else {
@@ -282,9 +282,14 @@ class AirrCell extends Model
         }
         //have to put commas between JSON elements, but not on the last one, so figure out if this is the first time through
 
-        // if we have tsv, dump the return array's keys as headers
+        // if we have tsv, dump the displayed fields, plus any fields requested
+        //  with the fields parameter, as headers
+        $tsv_fields = array_keys($fields_to_display);
+        if (isset($params['fields']) && is_array($params['fields'])) {
+            $tsv_fields = array_values(array_unique(array_merge($tsv_fields, $params['fields'])));
+        }
         if ($response_type == 'tsv') {
-            echo implode(chr(9), array_keys($fields_to_display)) . "\n";
+            echo implode(chr(9), $tsv_fields) . "\n";
         }
         foreach ($response_list as $cell) {
             $return_array = [];
@@ -333,7 +338,7 @@ class AirrCell extends Model
             }
 
             if ($response_type == 'tsv') {
-                echo implode(chr(9), $return_array) . "\n";
+                echo AirrUtils::tsvRow($return_array, $tsv_fields) . "\n";
             } else {
                 if ($first) {
                     $first = false;
@@ -579,7 +584,7 @@ class AirrCell extends Model
                         $current_result++;
                         if ($current_result > $start_at) {
                             if ($response_type == 'tsv') {
-                                echo implode(chr(9), $return_array) . "\n";
+                                echo AirrUtils::tsvRow($return_array, $header_list) . "\n";
                             } else {
                                 if ($first) {
                                     $first = false;

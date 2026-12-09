@@ -338,6 +338,19 @@ EOT;
     }
 
     #[Test]
+    public function facets_on_other_field()
+    {
+        // fail on PHP deprecations instead of logging them
+        $this->withoutDeprecationHandling();
+
+        $response = $this->postJsonString($this->uri, '{"facets": "junction_aa_length"}');
+        $response->assertStatus(200);
+
+        $t = $this->responseJson($response);
+        $this->assertEquals([0 => 8, 8 => 2, 14 => 10], $this->facetCounts($t, 'junction_aa_length'));
+    }
+
+    #[Test]
     public function facet_with_two_repertoire_ids()
     {
         $s = <<<'EOT'

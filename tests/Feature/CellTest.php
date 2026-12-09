@@ -85,6 +85,8 @@ class CellTest extends TestCase
     #[Test]
     public function facets_on_other_field()
     {
+        // fail on PHP deprecations instead of logging them
+        $this->withoutDeprecationHandling();
         $response = $this->postJsonString($this->uri, '{"facets": "expression_study_method"}');
         $response->assertStatus(200);
 
@@ -111,17 +113,42 @@ class CellTest extends TestCase
         $response->assertHeader('content-type', 'text/tsv; charset=utf-8');
         $response->assertHeader('content-disposition', 'attachment;filename="data.tsv"');
 
-        $lines = explode("\n", trim($this->responseBody($response)));
-        $this->assertCount(5, $lines);
+        $rows = $this->tsvRows($response);
+        $this->assertCount(4, $rows);
+        $this->assertEquals('64d2b5ed73a887b62fb39ad3', $rows[0]['cell_id']);
+        $this->assertEquals('64d2a21b8ab142c7479d0f13', $rows[0]['repertoire_id']);
+        $this->assertEquals('single-cell transcriptome', $rows[0]['expression_study_method']);
+        // missing fields are empty, booleans are T/F
+        $this->assertEquals('', $rows[0]['rearrangements']);
+        $this->assertEquals('F', $rows[0]['virtual_pairing']);
+    }
 
-        $header = explode("\t", $lines[0]);
-        $this->assertEquals('cell_id', $header[0]);
-        $this->assertContains('virtual_pairing', $header);
+    #[Test]
+    public function tsv_download_on_repertoire_id()
+    {
+        // the optimized query path writes the same rows
+        $s = '{"format": "tsv", "filters": {"op": "=", "content": {"field": "repertoire_id", "value": "64d2a21b8ab142c7479d0f13"}}}';
+        $response = $this->postJsonString($this->uri, $s);
+        $response->assertStatus(200);
+        $response->assertHeader('content-type', 'text/tsv; charset=utf-8');
 
-        // booleans are T/F in TSV
-        $row = explode("\t", $lines[1]);
-        $this->assertEquals('64d2b5ed73a887b62fb39ad3', $row[0]);
-        $this->assertEquals('F', $row[array_search('virtual_pairing', $header)]);
+        $rows = $this->tsvRows($response);
+        $this->assertEquals(['64d2b5ed73a887b62fb39ad3', '64d2b5ed73a887b62fb39ad4'], array_column($rows, 'cell_id'));
+        $this->assertEquals('64d2a21b8ab142c7479d0f13', $rows[0]['repertoire_id']);
+        $this->assertEquals('', $rows[0]['rearrangements']);
+        $this->assertEquals('F', $rows[0]['virtual_pairing']);
+    }
+
+    #[Test]
+    public function tsv_download_with_fields()
+    {
+        $response = $this->postJsonString($this->uri, '{"format": "tsv", "fields": ["cell_id", "repertoire_id"], "size": 2}');
+        $response->assertStatus(200);
+
+        $this->assertEquals([
+            ['cell_id' => '64d2b5ed73a887b62fb39ad3', 'repertoire_id' => '64d2a21b8ab142c7479d0f13'],
+            ['cell_id' => '64d2b5ed73a887b62fb39ad4', 'repertoire_id' => '64d2a21b8ab142c7479d0f13'],
+        ], $this->tsvRows($response));
     }
 
     #[Test]

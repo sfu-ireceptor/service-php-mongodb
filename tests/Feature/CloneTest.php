@@ -108,11 +108,44 @@ class CloneTest extends TestCase
     #[Test]
     public function facets_on_other_field()
     {
+        // fail on PHP deprecations instead of logging them
+        $this->withoutDeprecationHandling();
         $response = $this->postJsonString($this->uri, '{"facets": "j_call"}');
         $response->assertStatus(200);
 
         $t = $this->responseJson($response);
         $this->assertEquals(['IGHJ4' => 2, 'IGHJ5' => 1], $this->facetCounts($t, 'j_call'));
+    }
+
+    #[Test]
+    public function tsv_download()
+    {
+        $response = $this->postJsonString($this->uri, '{"format": "tsv"}');
+        $response->assertStatus(200);
+        $response->assertHeader('content-type', 'text/tsv; charset=utf-8');
+
+        $rows = $this->tsvRows($response);
+        $this->assertEquals(['64124b5de369913e67511201', '64124b5de369913e67511202', '64124b5de369913e67511203'], array_column($rows, 'clone_id'));
+        $this->assertEquals('PRJCA002413-LRS1-IG-CLONE', $rows[0]['repertoire_id']);
+        $this->assertEquals('CATSRNWYLESW', $rows[0]['junction_aa']);
+        $this->assertEquals('18', $rows[0]['clone_count']);
+        $this->assertEquals('IGHV3-48', $rows[0]['v_gene']);
+    }
+
+    #[Test]
+    public function tsv_download_on_repertoire_id()
+    {
+        // the optimized query path writes the same rows
+        $s = '{"format": "tsv", "filters": {"op": "=", "content": {"field": "repertoire_id", "value": "PRJCA002413-LRS1-IG-CLONE"}}}';
+        $response = $this->postJsonString($this->uri, $s);
+        $response->assertStatus(200);
+        $response->assertHeader('content-type', 'text/tsv; charset=utf-8');
+
+        $rows = $this->tsvRows($response);
+        $this->assertEquals(['64124b5de369913e67511201', '64124b5de369913e67511202', '64124b5de369913e67511203'], array_column($rows, 'clone_id'));
+        $this->assertEquals('CATSRNWYLESW', $rows[0]['junction_aa']);
+        $this->assertEquals('18', $rows[0]['clone_count']);
+        $this->assertEquals('IGHV3-48', $rows[0]['v_gene']);
     }
 
     #[Test]
