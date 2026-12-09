@@ -1,35 +1,50 @@
 [
     {
-        "cell_id": "cell-8-1",
-        "rearrangements": ["5d2cd9eb9a6c030b30832bdb", "5d2cd9eb9a6c030b30832bdd"],
-        "receptors": ["receptor-1"],
-        "repertoire_id": "8",
-        "data_processing_id": "dp-8",
-        "expression_study_method": "flow_cytometry",
+        "cell_id": "64d2b5ed73a887b62fb39ad3",
         "virtual_pairing": false,
-        "adc_annotation_cell_id": "cell-8-1",
-        "ir_annotation_set_metadata_id_cell": 8
+        "expression_study_method": "single-cell transcriptome",
+        "ir_annotation_set_metadata_id_cell": "64d2a21b8ab142c7479d0f13",
+        "adc_annotation_cell_id": "ACGATGTTCTTGAGGT-6",
+        "repertoire_id": "64d2a21b8ab142c7479d0f13",
+        "data_processing_id": "64d2a21b8ab142c7479d0f13",
+        "sample_processing_id": "64d2a21b8ab142c7479d0f13",
+        "ir_created_at_cell": "2023-08-08T21:38:53.977387+00:00",
+        "ir_updated_at_cell": "2023-08-08T21:38:53.977387+00:00"
     },
     {
-        "cell_id": "cell-8-2",
-        "rearrangements": ["5d2cd9eb9a6c030b30832be2"],
-        "receptors": ["receptor-2"],
-        "repertoire_id": "8",
-        "data_processing_id": "dp-8",
-        "expression_study_method": "flow_cytometry",
-        "virtual_pairing": true,
-        "adc_annotation_cell_id": "cell-8-2",
-        "ir_annotation_set_metadata_id_cell": 8
+        "cell_id": "64d2b5ed73a887b62fb39ad4",
+        "virtual_pairing": false,
+        "expression_study_method": "single-cell transcriptome",
+        "ir_annotation_set_metadata_id_cell": "64d2a21b8ab142c7479d0f13",
+        "adc_annotation_cell_id": "CTGAAGTCACTCGACG-6",
+        "repertoire_id": "64d2a21b8ab142c7479d0f13",
+        "data_processing_id": "64d2a21b8ab142c7479d0f13",
+        "sample_processing_id": "64d2a21b8ab142c7479d0f13",
+        "ir_created_at_cell": "2023-08-08T21:38:53.987662+00:00",
+        "ir_updated_at_cell": "2023-08-08T21:38:53.987662+00:00"
     },
     {
-        "cell_id": "cell-9-1",
-        "rearrangements": ["5d2cd9e39a6c030b252823c8"],
-        "receptors": [],
-        "repertoire_id": "9",
-        "data_processing_id": "dp-9",
-        "expression_study_method": "single-cell_transcriptome",
+        "cell_id": "64d2baf8554044761789204c",
         "virtual_pairing": false,
-        "adc_annotation_cell_id": "cell-9-1",
-        "ir_annotation_set_metadata_id_cell": 9
+        "expression_study_method": "single-cell transcriptome",
+        "ir_annotation_set_metadata_id_cell": "64d2a2268ab142c7479d0f2a",
+        "adc_annotation_cell_id": "CTTAGGAGTACTTCTT-5",
+        "repertoire_id": "64d2a2268ab142c7479d0f2a",
+        "data_processing_id": "64d2a2268ab142c7479d0f2a",
+        "sample_processing_id": "64d2a2268ab142c7479d0f2a",
+        "ir_created_at_cell": "2023-08-08T22:00:24.597591+00:00",
+        "ir_updated_at_cell": "2023-08-08T22:00:24.597591+00:00"
+    },
+    {
+        "cell_id": "64d2baf8554044761789204d",
+        "virtual_pairing": false,
+        "expression_study_method": "single-cell transcriptome",
+        "ir_annotation_set_metadata_id_cell": "64d2a2268ab142c7479d0f2a",
+        "adc_annotation_cell_id": "GCCAAATGTTGAACTC-5",
+        "repertoire_id": "64d2a2268ab142c7479d0f2a",
+        "data_processing_id": "64d2a2268ab142c7479d0f2a",
+        "sample_processing_id": "64d2a2268ab142c7479d0f2a",
+        "ir_created_at_cell": "2023-08-08T22:00:24.608074+00:00",
+        "ir_updated_at_cell": "2023-08-08T22:00:24.608074+00:00"
     }
 ]

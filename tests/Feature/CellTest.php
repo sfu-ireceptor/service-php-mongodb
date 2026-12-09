@@ -3,16 +3,16 @@
 namespace Tests\Feature;
 
 use Database\Seeders\AirrCollectionsSeeder;
-use Database\Seeders\SamplesCollectionSeeder;
 use Tests\TestCase;
 
 /**
  * Queries against POST /airr/v1/cell and GET /airr/v1/cell/{cell_id}.
  *
- * Expected counts depend on database/seeders/cell.json: 3 cells, cell-8-1 and
- * cell-8-2 in repertoire 8 and cell-9-1 in repertoire 9. Only cell-8-2 has
- * virtual_pairing set. Filters and facets on repertoire_id go through the
- * optimized query path, other fields through the regular one.
+ * Seed data is a subset of the covid19-1.ireceptor.org repository (see
+ * database/seeders/AirrCollectionsSeeder.php). It has 4 cells from study PRJNA744851,
+ * 2 in repertoire 64d2a21b8ab142c7479d0f13 (subject R16) and 2 in repertoire
+ * 64d2a2268ab142c7479d0f2a (subject R28). Filters and facets on repertoire_id
+ * go through the optimized query path, other fields through the regular one.
  */
 class CellTest extends TestCase
 {
@@ -21,7 +21,6 @@ class CellTest extends TestCase
     public function setUp(): void
     {
         parent::setUp();
-        $this->seed(SamplesCollectionSeeder::class);
         $this->seed(AirrCollectionsSeeder::class);
     }
 
@@ -34,40 +33,41 @@ class CellTest extends TestCase
 
         $t = $this->responseJson($response);
         $this->assertIsArray($t['Info']);
-        $this->assertEquals(['cell-8-1', 'cell-8-2', 'cell-9-1'], array_column($t['Cell'], 'cell_id'));
+        $this->assertEquals(['64d2b5ed73a887b62fb39ad3', '64d2b5ed73a887b62fb39ad4', '64d2baf8554044761789204c', '64d2baf8554044761789204d'], array_column($t['Cell'], 'cell_id'));
 
-        // arrays are returned as comma-separated strings, as the mapping types them as string
-        $this->assertEquals('5d2cd9eb9a6c030b30832bdb,5d2cd9eb9a6c030b30832bdd', $t['Cell'][0]['rearrangements']);
-        $this->assertFalse($t['Cell'][0]['virtual_pairing']);
+        $cell = $t['Cell'][0];
+        $this->assertEquals('64d2a21b8ab142c7479d0f13', $cell['repertoire_id']);
+        $this->assertFalse($cell['virtual_pairing']);
+        $this->assertEquals('single-cell transcriptome', $cell['expression_study_method']);
+        // iReceptor fields are passed through
+        $this->assertEquals('ACGATGTTCTTGAGGT-6', $cell['adc_annotation_cell_id']);
 
-        // required fields missing from the database are returned as null
-        $this->assertArrayHasKey('expression_raw_doi', $t['Cell'][0]);
-        $this->assertNull($t['Cell'][0]['expression_raw_doi']);
+        // AIRR fields missing from the database are returned as null
+        $this->assertArrayHasKey('rearrangements', $cell);
+        $this->assertNull($cell['rearrangements']);
     }
 
     /** @test */
     public function filter_on_repertoire_id()
     {
-        $s = '{"filters": {"op": "=", "content": {"field": "repertoire_id", "value": "9"}}}';
+        $s = '{"filters": {"op": "=", "content": {"field": "repertoire_id", "value": "64d2a2268ab142c7479d0f2a"}}}';
         $response = $this->postJsonString($this->uri, $s);
         $response->assertStatus(200);
         $response->assertHeader('content-type', 'application/json; charset=utf-8');
 
         $t = $this->responseJson($response);
-        $this->assertEquals(['cell-9-1'], array_column($t['Cell'], 'cell_id'));
-        $this->assertEquals('9', $t['Cell'][0]['repertoire_id']);
+        $this->assertEquals(['64d2baf8554044761789204c', '64d2baf8554044761789204d'], array_column($t['Cell'], 'cell_id'));
     }
 
     /** @test */
-    public function filter_on_boolean()
+    public function filter_on_cell_id()
     {
-        $s = '{"filters": {"op": "=", "content": {"field": "virtual_pairing", "value": true}}}';
+        $s = '{"filters": {"op": "=", "content": {"field": "cell_id", "value": "64d2b5ed73a887b62fb39ad4"}}}';
         $response = $this->postJsonString($this->uri, $s);
         $response->assertStatus(200);
 
         $t = $this->responseJson($response);
-        $this->assertEquals(['cell-8-2'], array_column($t['Cell'], 'cell_id'));
-        $this->assertTrue($t['Cell'][0]['virtual_pairing']);
+        $this->assertEquals(['64d2b5ed73a887b62fb39ad4'], array_column($t['Cell'], 'cell_id'));
     }
 
     /** @test */
@@ -78,7 +78,7 @@ class CellTest extends TestCase
         $response->assertHeader('content-type', 'application/json; charset=utf-8');
 
         $t = $this->responseJson($response);
-        $this->assertEquals(['8' => 2, '9' => 1], $this->facetCounts($t, 'repertoire_id'));
+        $this->assertEquals(['64d2a21b8ab142c7479d0f13' => 2, '64d2a2268ab142c7479d0f2a' => 2], $this->facetCounts($t, 'repertoire_id'));
     }
 
     /** @test */
@@ -88,7 +88,7 @@ class CellTest extends TestCase
         $response->assertStatus(200);
 
         $t = $this->responseJson($response);
-        $this->assertEquals(['flow_cytometry' => 2, 'single-cell_transcriptome' => 1], $this->facetCounts($t, 'expression_study_method'));
+        $this->assertEquals(['single-cell transcriptome' => 4], $this->facetCounts($t, 'expression_study_method'));
     }
 
     /** @test */
@@ -99,7 +99,7 @@ class CellTest extends TestCase
         $response->assertStatus(200);
 
         $t = $this->responseJson($response);
-        $this->assertEquals([['cell_id' => 'cell-8-2'], ['cell_id' => 'cell-9-1']], $t['Cell']);
+        $this->assertEquals([['cell_id' => '64d2b5ed73a887b62fb39ad4'], ['cell_id' => '64d2baf8554044761789204c']], $t['Cell']);
     }
 
     /** @test */
@@ -111,16 +111,16 @@ class CellTest extends TestCase
         $response->assertHeader('content-disposition', 'attachment;filename="data.tsv"');
 
         $lines = explode("\n", trim($this->responseBody($response)));
-        $this->assertCount(4, $lines);
+        $this->assertCount(5, $lines);
 
         $header = explode("\t", $lines[0]);
         $this->assertEquals('cell_id', $header[0]);
         $this->assertContains('virtual_pairing', $header);
 
         // booleans are T/F in TSV
-        $row = explode("\t", $lines[2]);
-        $this->assertEquals('cell-8-2', $row[0]);
-        $this->assertEquals('T', $row[array_search('virtual_pairing', $header)]);
+        $row = explode("\t", $lines[1]);
+        $this->assertEquals('64d2b5ed73a887b62fb39ad3', $row[0]);
+        $this->assertEquals('F', $row[array_search('virtual_pairing', $header)]);
     }
 
     /** @test */
@@ -141,15 +141,15 @@ class CellTest extends TestCase
     /** @test */
     public function single_cell()
     {
-        $response = $this->getJson($this->uri . '/cell-8-2');
+        $response = $this->getJson($this->uri . '/64d2baf8554044761789204c');
         $response->assertStatus(200);
         $response->assertHeader('content-type', 'application/json');
 
         $t = $this->responseJson($response);
         $this->assertIsArray($t['Info']);
         $this->assertCount(1, $t['Cell']);
-        $this->assertEquals('cell-8-2', $t['Cell'][0]['cell_id']);
-        $this->assertEquals('8', $t['Cell'][0]['repertoire_id']);
+        $this->assertEquals('64d2baf8554044761789204c', $t['Cell'][0]['cell_id']);
+        $this->assertEquals('64d2a2268ab142c7479d0f2a', $t['Cell'][0]['repertoire_id']);
     }
 
     /** @test */

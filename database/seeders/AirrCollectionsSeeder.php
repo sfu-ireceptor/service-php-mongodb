@@ -6,21 +6,36 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 
-// seeds the cell, clone, expression, receptor, reactivity and stat collections.
-//  Records link to the repertoires in samples.json through repertoire_id and
-//  ir_annotation_set_metadata_id_* (the repertoire's ir_annotation_set_metadata_id)
+// seeds the repertoire, cell, expression, reactivity, clone and stat collections with
+//  a small subset of the covid19-1.ireceptor.org repository, converted from its ADC API
+//  responses back to repository fields using the AIRR-iReceptor mapping file.
+//  This replaces the repertoires seeded by SamplesCollectionSeeder. No repository has
+//  receptor data, so the receptor collection is left empty
 class AirrCollectionsSeeder extends Seeder
 {
-    protected $collections = ['cell', 'clone', 'expression', 'receptor', 'reactivity', 'stat'];
+    // collection => seed file
+    protected $collections = [
+        'samples' => 'samples_covid19.json',
+        'cell' => 'cell.json',
+        'expression' => 'expression.json',
+        'reactivity' => 'reactivity.json',
+        'clone' => 'clone.json',
+        'stat' => 'stat.json',
+        'receptor' => null,
+    ];
 
     public function run()
     {
-        foreach ($this->collections as $collection) {
+        foreach ($this->collections as $collection => $file) {
             // delete existing collection
             DB::table($collection)->delete();
 
+            if ($file == null) {
+                continue;
+            }
+
             // get data
-            $json = File::get(database_path('seeders/' . $collection . '.json'));
+            $json = File::get(database_path('seeders/' . $file));
             $data = json_decode($json, true);
 
             // add to collection

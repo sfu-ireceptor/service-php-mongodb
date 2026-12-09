@@ -3,15 +3,16 @@
 namespace Tests\Feature;
 
 use Database\Seeders\AirrCollectionsSeeder;
-use Database\Seeders\SamplesCollectionSeeder;
 use Tests\TestCase;
 
 /**
  * Queries against the iReceptor Plus /irplus/v1/stats endpoints.
  *
- * Expected values depend on database/seeders/stat.json, which matches the
- * rearrangements in sequences.json: 10 rearrangements per repertoire,
- * 10 productive in repertoire 8 and 5 in repertoire 9.
+ * Seed data is a subset of the covid19-1.ireceptor.org repository (see
+ * database/seeders/AirrCollectionsSeeder.php). Two repertoires have rearrangements
+ * and statistics, both from subject R16 of study PRJNA744851 with 2 productive
+ * rearrangements each: 64bad40f836b6492baa1b746 (TRA, junction_aa_length 13
+ * and 14) and 64bad40f836b6492baa1b747 (TRB, junction_aa_length 15 and 16).
  */
 class StatsTest extends TestCase
 {
@@ -20,7 +21,6 @@ class StatsTest extends TestCase
     public function setUp(): void
     {
         parent::setUp();
-        $this->seed(SamplesCollectionSeeder::class);
         $this->seed(AirrCollectionsSeeder::class);
     }
 
@@ -41,51 +41,54 @@ class StatsTest extends TestCase
     /** @test */
     public function rearrangement_count_all_repertoires()
     {
+        // only repertoires with rearrangements are returned
         $response = $this->postJsonString($this->uri . '/rearrangement/count', '{}');
         $response->assertStatus(200);
         $response->assertHeader('content-type', 'application/json');
 
         $t = $this->responseJson($response);
         $this->assertIsArray($t['Info']);
-        $this->assertCount(2, $t['Result']);
-
-        $this->assertEquals(['repertoire_id' => '8', 'sample_processing_id' => 'sp-8', 'data_processing_id' => 'dp-8'], $t['Result'][0]['repertoire']);
-        $this->assertEquals(['repertoire_id' => '9', 'sample_processing_id' => 'sp-9', 'data_processing_id' => 'dp-9'], $t['Result'][1]['repertoire']);
+        $this->assertEquals(['64bad40f836b6492baa1b746', '64bad40f836b6492baa1b747'], array_column(array_column($t['Result'], 'repertoire'), 'repertoire_id'));
+        $this->assertEquals(['repertoire_id' => '64bad40f836b6492baa1b746', 'sample_processing_id' => '64bad40f836b6492baa1b746', 'data_processing_id' => '64bad40f836b6492baa1b746'], $t['Result'][0]['repertoire']);
 
         // each repertoire has only its own statistics
-        $expected = ['rearrangement_count' => 10, 'rearrangement_count_productive' => 10, 'duplicate_count' => 0, 'duplicate_count_productive' => 0];
-        $this->assertEquals($expected, $this->statisticTotals($t['Result'][0]));
-        $this->assertCount(4, $t['Result'][1]['statistics']);
-        $expected['rearrangement_count_productive'] = 5;
-        $this->assertEquals($expected, $this->statisticTotals($t['Result'][1]));
+        $expected = ['rearrangement_count' => 2, 'rearrangement_count_productive' => 2, 'duplicate_count' => 2, 'duplicate_count_productive' => 2];
+        foreach ($t['Result'] as $result) {
+            $this->assertCount(4, $result['statistics']);
+            $this->assertEquals($expected, $this->statisticTotals($result));
+        }
     }
 
     /** @test */
     public function rearrangement_count_one_statistic()
     {
-        $s = '{"repertoires": [{"repertoire": {"repertoire_id": "9"}}], "statistics": ["rearrangement_count_productive"]}';
+        $s = '{"repertoires": [{"repertoire": {"repertoire_id": "64bad40f836b6492baa1b747"}}], "statistics": ["rearrangement_count_productive"]}';
         $response = $this->postJsonString($this->uri . '/rearrangement/count', $s);
         $response->assertStatus(200);
 
         $t = $this->responseJson($response);
         $this->assertCount(1, $t['Result']);
-        $this->assertEquals('9', $t['Result'][0]['repertoire']['repertoire_id']);
+        $this->assertEquals('64bad40f836b6492baa1b747', $t['Result'][0]['repertoire']['repertoire_id']);
         $this->assertEquals([
-            ['statistic_name' => 'rearrangement_count_productive', 'total' => 5, 'data' => [['key' => '', 'count' => 5]]],
+            ['statistic_name' => 'rearrangement_count_productive', 'total' => 2, 'data' => [['key' => 'rearrangement_count_productive', 'count' => 2]]],
         ], $t['Result'][0]['statistics']);
     }
 
     /** @test */
     public function junction_length()
     {
-        $s = '{"repertoires": [{"repertoire": {"repertoire_id": "9"}}], "statistics": ["junction_aa_length"]}';
+        $s = '{"repertoires": [{"repertoire": {"repertoire_id": "64bad40f836b6492baa1b746"}}, {"repertoire": {"repertoire_id": "64bad40f836b6492baa1b747"}}], "statistics": ["junction_aa_length"]}';
         $response = $this->postJsonString($this->uri . '/rearrangement/junction_length', $s);
         $response->assertStatus(200);
 
         $t = $this->responseJson($response);
+        $this->assertCount(2, $t['Result']);
         $this->assertEquals([
-            ['statistic_name' => 'junction_aa_length', 'total' => 10, 'data' => [['key' => '0', 'count' => 8], ['key' => '8', 'count' => 2]]],
+            ['statistic_name' => 'junction_aa_length', 'total' => 2, 'data' => [['key' => '13', 'count' => 1], ['key' => '14', 'count' => 1]]],
         ], $t['Result'][0]['statistics']);
+        $this->assertEquals([
+            ['statistic_name' => 'junction_aa_length', 'total' => 2, 'data' => [['key' => '15', 'count' => 1], ['key' => '16', 'count' => 1]]],
+        ], $t['Result'][1]['statistics']);
     }
 
     /** @test */
@@ -99,21 +102,24 @@ class StatsTest extends TestCase
     /** @test */
     public function gene_usage()
     {
-        $s = '{"repertoires": [{"repertoire": {"repertoire_id": "9"}}], "statistics": ["v_gene_unique"]}';
+        $s = '{"repertoires": [{"repertoire": {"repertoire_id": "64bad40f836b6492baa1b747"}}]}';
         $response = $this->postJsonString($this->uri . '/rearrangement/gene_usage', $s);
         $response->assertStatus(200);
 
         $t = $this->responseJson($response);
-        $statistic = $t['Result'][0]['statistics'][0];
-        $this->assertEquals('v_gene_unique', $statistic['statistic_name']);
-        $this->assertEquals(9, $statistic['total']);
-        $this->assertEquals(['IGHV1-18' => 4, 'IGHV1-69' => 1, 'IGHV3-30-3' => 3, 'IGHV4-39' => 1], array_column($statistic['data'], 'count', 'key'));
+        $statistics = $t['Result'][0]['statistics'];
+        $this->assertCount(48, $statistics);
+
+        $data = array_column($statistics, 'data', 'statistic_name');
+        $this->assertEquals([['key' => 'TRBV27', 'count' => 1], ['key' => 'TRBV6-2', 'count' => 1]], $data['v_gene_unique']);
+        // subgroup statistics are stored under their repository name (v_family_unique)
+        $this->assertEquals([['key' => 'TRBV27', 'count' => 1], ['key' => 'TRBV6', 'count' => 1]], $data['v_subgroup_unique']);
     }
 
     /** @test */
     public function statistic_not_valid_for_entry_point()
     {
-        $s = '{"repertoires": [{"repertoire": {"repertoire_id": "9"}}], "statistics": ["junction_aa_length"]}';
+        $s = '{"repertoires": [{"repertoire": {"repertoire_id": "64bad40f836b6492baa1b747"}}], "statistics": ["junction_aa_length"]}';
         $response = $this->postJsonString($this->uri . '/rearrangement/gene_usage', $s);
         $response->assertStatus(400);
     }

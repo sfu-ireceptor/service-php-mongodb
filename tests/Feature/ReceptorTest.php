@@ -3,14 +3,13 @@
 namespace Tests\Feature;
 
 use Database\Seeders\AirrCollectionsSeeder;
-use Database\Seeders\SamplesCollectionSeeder;
 use Tests\TestCase;
 
 /**
  * Queries against POST /airr/v1/receptor.
  *
- * Expected counts depend on database/seeders/receptor.json: 2 Ig receptors,
- * receptor-1 (IGH/IGK) and receptor-2 (IGH/IGL).
+ * No iReceptor repository has receptor data, so the receptor collection is
+ * seeded empty and these tests check the response format only.
  */
 class ReceptorTest extends TestCase
 {
@@ -19,12 +18,11 @@ class ReceptorTest extends TestCase
     public function setUp(): void
     {
         parent::setUp();
-        $this->seed(SamplesCollectionSeeder::class);
         $this->seed(AirrCollectionsSeeder::class);
     }
 
     /** @test */
-    public function all_receptors()
+    public function no_receptors()
     {
         $response = $this->postJsonString($this->uri, '{}');
         $response->assertStatus(200);
@@ -32,20 +30,7 @@ class ReceptorTest extends TestCase
 
         $t = $this->responseJson($response);
         $this->assertIsArray($t['Info']);
-        $this->assertEquals(['receptor-1', 'receptor-2'], array_column($t['Receptor'], 'receptor_id'));
-        $this->assertEquals('IGK', $t['Receptor'][0]['receptor_variable_domain_2_locus']);
-        $this->assertEquals('IEDB_RECEPTOR:1', $t['Receptor'][0]['receptor_ref']);
-    }
-
-    /** @test */
-    public function filter_on_field()
-    {
-        $s = '{"filters": {"op": "=", "content": {"field": "receptor_variable_domain_2_locus", "value": "IGL"}}}';
-        $response = $this->postJsonString($this->uri, $s);
-        $response->assertStatus(200);
-
-        $t = $this->responseJson($response);
-        $this->assertEquals(['receptor-2'], array_column($t['Receptor'], 'receptor_id'));
+        $this->assertEquals([], $t['Receptor']);
     }
 
     /** @test */
@@ -55,7 +40,7 @@ class ReceptorTest extends TestCase
         $response->assertStatus(200);
 
         $t = $this->responseJson($response);
-        $this->assertEquals(['Ig' => 2], $this->facetCounts($t, 'receptor_type'));
+        $this->assertEquals([], $t['Facet']);
     }
 
     /** @test */

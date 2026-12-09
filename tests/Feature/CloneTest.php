@@ -3,16 +3,18 @@
 namespace Tests\Feature;
 
 use Database\Seeders\AirrCollectionsSeeder;
-use Database\Seeders\SamplesCollectionSeeder;
 use Tests\TestCase;
 
 /**
  * Queries against POST /airr/v1/clone and GET /airr/v1/clone/{clone_id}.
  *
- * Expected counts depend on database/seeders/clone.json: 3 clones, clone-8-1
- * and clone-8-2 (both IGHV4-39*01) in repertoire 8 and clone-9-1 in
- * repertoire 9. Filters on indexed fields and facets on repertoire_id go
- * through the optimized query path, others through the regular one.
+ * Seed data is a subset of the covid19-1.ireceptor.org repository (see
+ * database/seeders/AirrCollectionsSeeder.php). It has 3 IGH clones from repertoire
+ * PRJCA002413-LRS1-IG-CLONE (study PRJCA002413). Its connector id
+ * (ir_annotation_set_metadata_id) differs from its repertoire_id, so the
+ * optimized query path has to link clones to it through the repertoire.
+ * Filters on indexed fields and facets on repertoire_id go through the
+ * optimized path, others through the regular one.
  */
 class CloneTest extends TestCase
 {
@@ -21,7 +23,6 @@ class CloneTest extends TestCase
     public function setUp(): void
     {
         parent::setUp();
-        $this->seed(SamplesCollectionSeeder::class);
         $this->seed(AirrCollectionsSeeder::class);
     }
 
@@ -34,35 +35,51 @@ class CloneTest extends TestCase
 
         $t = $this->responseJson($response);
         $this->assertIsArray($t['Info']);
-        $this->assertEquals(['clone-8-1', 'clone-8-2', 'clone-9-1'], array_column($t['Clone'], 'clone_id'));
-        $this->assertEquals(7, $t['Clone'][0]['clone_count']);
-        $this->assertEquals('5d2cd9eb9a6c030b30832bdb,5d2cd9eb9a6c030b30832bdd', $t['Clone'][0]['sequences']);
-        // iReceptor gene fields are mapped to their AIRR names
-        $this->assertEquals('IGHV4-39', $t['Clone'][0]['v_gene']);
+        $this->assertEquals(['64124b5de369913e67511201', '64124b5de369913e67511202', '64124b5de369913e67511203'], array_column($t['Clone'], 'clone_id'));
+
+        $clone = $t['Clone'][0];
+        $this->assertEquals('PRJCA002413-LRS1-IG-CLONE', $clone['repertoire_id']);
+        $this->assertEquals('CATSRNWYLESW', $clone['junction_aa']);
+        $this->assertEquals(18, $clone['clone_count']);
+        $this->assertEquals(500, $clone['umi_count']);
+        // iReceptor gene fields are mapped to their AIRR names, arrays as comma-separated strings
+        $this->assertEquals('IGHV3-48', $clone['v_gene']);
+        $this->assertEquals('IGHV3', $clone['v_subgroup']);
+    }
+
+    /** @test */
+    public function filter_on_repertoire_id()
+    {
+        $s = '{"filters": {"op": "=", "content": {"field": "repertoire_id", "value": "PRJCA002413-LRS1-IG-CLONE"}}}';
+        $response = $this->postJsonString($this->uri, $s);
+        $response->assertStatus(200);
+
+        $t = $this->responseJson($response);
+        $this->assertEquals(['64124b5de369913e67511201', '64124b5de369913e67511202', '64124b5de369913e67511203'], array_column($t['Clone'], 'clone_id'));
     }
 
     /** @test */
     public function filter_on_indexed_field()
     {
-        $s = '{"filters": {"op": "=", "content": {"field": "v_call", "value": "IGHV4-39*01"}}}';
+        $s = '{"filters": {"op": "=", "content": {"field": "v_call", "value": "IGHV3-48"}}}';
         $response = $this->postJsonString($this->uri, $s);
         $response->assertStatus(200);
         $response->assertHeader('content-type', 'application/json; charset=utf-8');
 
         $t = $this->responseJson($response);
-        $this->assertEquals(['clone-8-1', 'clone-8-2'], array_column($t['Clone'], 'clone_id'));
+        $this->assertEquals(['64124b5de369913e67511201'], array_column($t['Clone'], 'clone_id'));
     }
 
     /** @test */
     public function junction_aa_contains()
     {
         // optimized as a search on the substring field
-        $s = '{"filters": {"op": "contains", "content": {"field": "junction_aa", "value": "ARHL"}}}';
+        $s = '{"filters": {"op": "contains", "content": {"field": "junction_aa", "value": "ARDLPG"}}}';
         $response = $this->postJsonString($this->uri, $s);
         $response->assertStatus(200);
 
         $t = $this->responseJson($response);
-        $this->assertEquals(['clone-8-1'], array_column($t['Clone'], 'clone_id'));
+        $this->assertEquals(['64124b5de369913e67511202'], array_column($t['Clone'], 'clone_id'));
     }
 
     /** @test */
@@ -73,7 +90,7 @@ class CloneTest extends TestCase
         $response->assertStatus(200);
 
         $t = $this->responseJson($response);
-        $this->assertEquals(['clone-8-1', 'clone-8-2'], array_column($t['Clone'], 'clone_id'));
+        $this->assertEquals(['64124b5de369913e67511201'], array_column($t['Clone'], 'clone_id'));
     }
 
     /** @test */
@@ -84,7 +101,7 @@ class CloneTest extends TestCase
         $response->assertHeader('content-type', 'application/json; charset=utf-8');
 
         $t = $this->responseJson($response);
-        $this->assertEquals(['8' => 2, '9' => 1], $this->facetCounts($t, 'repertoire_id'));
+        $this->assertEquals(['PRJCA002413-LRS1-IG-CLONE' => 3], $this->facetCounts($t, 'repertoire_id'));
     }
 
     /** @test */
@@ -94,7 +111,7 @@ class CloneTest extends TestCase
         $response->assertStatus(200);
 
         $t = $this->responseJson($response);
-        $this->assertEquals(['IGHJ4*02' => 2, 'IGHJ6*02' => 1], $this->facetCounts($t, 'j_call'));
+        $this->assertEquals(['IGHJ4' => 2, 'IGHJ5' => 1], $this->facetCounts($t, 'j_call'));
     }
 
     /** @test */
@@ -107,14 +124,14 @@ class CloneTest extends TestCase
     /** @test */
     public function single_clone()
     {
-        $response = $this->getJson($this->uri . '/clone-9-1');
+        $response = $this->getJson($this->uri . '/64124b5de369913e67511202');
         $response->assertStatus(200);
         $response->assertHeader('content-type', 'application/json');
 
         $t = $this->responseJson($response);
         $this->assertCount(1, $t['Clone']);
-        $this->assertEquals('clone-9-1', $t['Clone'][0]['clone_id']);
-        $this->assertEquals('IGHV1-18*01', $t['Clone'][0]['v_call']);
+        $this->assertEquals('64124b5de369913e67511202', $t['Clone'][0]['clone_id']);
+        $this->assertEquals('CARDLPGGGFGGNVWFDPW', $t['Clone'][0]['junction_aa']);
     }
 
     /** @test */

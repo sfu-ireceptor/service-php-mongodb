@@ -1,74 +1,1010 @@
 [
     {
-        "ir_annotation_set_metadata_id": 8,
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
         "name": "rearrangement_count",
-        "value": "",
-        "count": 10
-    },
-    {
-        "ir_annotation_set_metadata_id": 8,
-        "name": "rearrangement_count_productive",
-        "value": "",
-        "count": 10
-    },
-    {
-        "ir_annotation_set_metadata_id": 8,
-        "name": "junction_aa_length",
-        "value": "14",
-        "count": 10
-    },
-    {
-        "ir_annotation_set_metadata_id": 8,
-        "name": "v_gene_unique",
-        "value": "IGHV4-39",
-        "count": 10
-    },
-    {
-        "ir_annotation_set_metadata_id": 9,
-        "name": "rearrangement_count",
-        "value": "",
-        "count": 10
-    },
-    {
-        "ir_annotation_set_metadata_id": 9,
-        "name": "rearrangement_count_productive",
-        "value": "",
-        "count": 5
-    },
-    {
-        "ir_annotation_set_metadata_id": 9,
-        "name": "junction_aa_length",
-        "value": "0",
-        "count": 8
-    },
-    {
-        "ir_annotation_set_metadata_id": 9,
-        "name": "junction_aa_length",
-        "value": "8",
+        "value": "rearrangement_count",
         "count": 2
     },
     {
-        "ir_annotation_set_metadata_id": 9,
-        "name": "v_gene_unique",
-        "value": "IGHV1-18",
-        "count": 4
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "rearrangement_count_productive",
+        "value": "rearrangement_count_productive",
+        "count": 2
     },
     {
-        "ir_annotation_set_metadata_id": 9,
-        "name": "v_gene_unique",
-        "value": "IGHV1-69",
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "duplicate_count",
+        "value": "duplicate_count",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "duplicate_count_productive",
+        "value": "duplicate_count_productive",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "v_call_unique",
+        "value": "TRAV5",
         "count": 1
     },
     {
-        "ir_annotation_set_metadata_id": 9,
-        "name": "v_gene_unique",
-        "value": "IGHV3-30-3",
-        "count": 3
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "v_call_unique",
+        "value": "TRAV12-2",
+        "count": 1
     },
     {
-        "ir_annotation_set_metadata_id": 9,
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "v_call_exists",
+        "value": "TRAV5",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "v_call_exists",
+        "value": "TRAV12-2",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "v_family_unique",
+        "value": "TRAV5",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "v_family_unique",
+        "value": "TRAV12",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "v_family_exists",
+        "value": "TRAV5",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "v_family_exists",
+        "value": "TRAV12",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
         "name": "v_gene_unique",
-        "value": "IGHV4-39",
+        "value": "TRAV5",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "v_gene_unique",
+        "value": "TRAV12-2",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "v_gene_exists",
+        "value": "TRAV5",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "v_gene_exists",
+        "value": "TRAV12-2",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "d_call_unique",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "d_call_exists",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "d_family_unique",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "d_family_exists",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "d_gene_unique",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "d_gene_exists",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "j_call_unique",
+        "value": "TRAJ41",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "j_call_unique",
+        "value": "TRAJ16",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "j_call_exists",
+        "value": "TRAJ41",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "j_call_exists",
+        "value": "TRAJ16",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "j_family_unique",
+        "value": "TRAJ41",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "j_family_unique",
+        "value": "TRAJ16",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "j_family_exists",
+        "value": "TRAJ41",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "j_family_exists",
+        "value": "TRAJ16",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "j_gene_unique",
+        "value": "TRAJ41",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "j_gene_unique",
+        "value": "TRAJ16",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "j_gene_exists",
+        "value": "TRAJ41",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "j_gene_exists",
+        "value": "TRAJ16",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "c_call_unique",
+        "value": "TRAC",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "c_call_exists",
+        "value": "TRAC",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "c_family_unique",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "c_family_exists",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "c_gene_unique",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "c_gene_exists",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "v_call_unique_productive",
+        "value": "TRAV5",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "v_call_unique_productive",
+        "value": "TRAV12-2",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "v_call_exists_productive",
+        "value": "TRAV5",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "v_call_exists_productive",
+        "value": "TRAV12-2",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "v_family_unique_productive",
+        "value": "TRAV5",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "v_family_unique_productive",
+        "value": "TRAV12",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "v_family_exists_productive",
+        "value": "TRAV5",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "v_family_exists_productive",
+        "value": "TRAV12",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "v_gene_unique_productive",
+        "value": "TRAV5",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "v_gene_unique_productive",
+        "value": "TRAV12-2",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "v_gene_exists_productive",
+        "value": "TRAV5",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "v_gene_exists_productive",
+        "value": "TRAV12-2",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "d_call_unique_productive",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "d_call_exists_productive",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "d_family_unique_productive",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "d_family_exists_productive",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "d_gene_unique_productive",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "d_gene_exists_productive",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "j_call_unique_productive",
+        "value": "TRAJ41",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "j_call_unique_productive",
+        "value": "TRAJ16",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "j_call_exists_productive",
+        "value": "TRAJ41",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "j_call_exists_productive",
+        "value": "TRAJ16",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "j_family_unique_productive",
+        "value": "TRAJ41",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "j_family_unique_productive",
+        "value": "TRAJ16",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "j_family_exists_productive",
+        "value": "TRAJ41",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "j_family_exists_productive",
+        "value": "TRAJ16",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "j_gene_unique_productive",
+        "value": "TRAJ41",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "j_gene_unique_productive",
+        "value": "TRAJ16",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "j_gene_exists_productive",
+        "value": "TRAJ41",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "j_gene_exists_productive",
+        "value": "TRAJ16",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "c_call_unique_productive",
+        "value": "TRAC",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "c_call_exists_productive",
+        "value": "TRAC",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "c_family_unique_productive",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "c_family_exists_productive",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "c_gene_unique_productive",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "c_gene_exists_productive",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "junction_length",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "junction_aa_length",
+        "value": "13",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "junction_aa_length",
+        "value": "14",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "junction_length_productive",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "junction_aa_length_productive",
+        "value": "13",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "junction_aa_length_productive",
+        "value": "14",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "rearrangement_count",
+        "value": "rearrangement_count",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "rearrangement_count_productive",
+        "value": "rearrangement_count_productive",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "duplicate_count",
+        "value": "duplicate_count",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "duplicate_count_productive",
+        "value": "duplicate_count_productive",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "v_call_unique",
+        "value": "TRBV27",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "v_call_unique",
+        "value": "TRBV6-2",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "v_call_exists",
+        "value": "TRBV27",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "v_call_exists",
+        "value": "TRBV6-2",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "v_family_unique",
+        "value": "TRBV27",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "v_family_unique",
+        "value": "TRBV6",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "v_family_exists",
+        "value": "TRBV27",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "v_family_exists",
+        "value": "TRBV6",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "v_gene_unique",
+        "value": "TRBV27",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "v_gene_unique",
+        "value": "TRBV6-2",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "v_gene_exists",
+        "value": "TRBV27",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "v_gene_exists",
+        "value": "TRBV6-2",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "d_call_unique",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "d_call_exists",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "d_family_unique",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "d_family_exists",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "d_gene_unique",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "d_gene_exists",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "j_call_unique",
+        "value": "TRBJ1-5",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "j_call_unique",
+        "value": "TRBJ2-7",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "j_call_exists",
+        "value": "TRBJ1-5",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "j_call_exists",
+        "value": "TRBJ2-7",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "j_family_unique",
+        "value": "TRBJ1",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "j_family_unique",
+        "value": "TRBJ2",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "j_family_exists",
+        "value": "TRBJ1",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "j_family_exists",
+        "value": "TRBJ2",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "j_gene_unique",
+        "value": "TRBJ1-5",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "j_gene_unique",
+        "value": "TRBJ2-7",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "j_gene_exists",
+        "value": "TRBJ1-5",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "j_gene_exists",
+        "value": "TRBJ2-7",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "c_call_unique",
+        "value": "TRBC1",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "c_call_unique",
+        "value": "TRBC2",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "c_call_exists",
+        "value": "TRBC1",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "c_call_exists",
+        "value": "TRBC2",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "c_family_unique",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "c_family_exists",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "c_gene_unique",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "c_gene_exists",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "v_call_unique_productive",
+        "value": "TRBV27",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "v_call_unique_productive",
+        "value": "TRBV6-2",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "v_call_exists_productive",
+        "value": "TRBV27",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "v_call_exists_productive",
+        "value": "TRBV6-2",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "v_family_unique_productive",
+        "value": "TRBV27",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "v_family_unique_productive",
+        "value": "TRBV6",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "v_family_exists_productive",
+        "value": "TRBV27",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "v_family_exists_productive",
+        "value": "TRBV6",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "v_gene_unique_productive",
+        "value": "TRBV27",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "v_gene_unique_productive",
+        "value": "TRBV6-2",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "v_gene_exists_productive",
+        "value": "TRBV27",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "v_gene_exists_productive",
+        "value": "TRBV6-2",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "d_call_unique_productive",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "d_call_exists_productive",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "d_family_unique_productive",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "d_family_exists_productive",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "d_gene_unique_productive",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "d_gene_exists_productive",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "j_call_unique_productive",
+        "value": "TRBJ1-5",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "j_call_unique_productive",
+        "value": "TRBJ2-7",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "j_call_exists_productive",
+        "value": "TRBJ1-5",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "j_call_exists_productive",
+        "value": "TRBJ2-7",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "j_family_unique_productive",
+        "value": "TRBJ1",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "j_family_unique_productive",
+        "value": "TRBJ2",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "j_family_exists_productive",
+        "value": "TRBJ1",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "j_family_exists_productive",
+        "value": "TRBJ2",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "j_gene_unique_productive",
+        "value": "TRBJ1-5",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "j_gene_unique_productive",
+        "value": "TRBJ2-7",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "j_gene_exists_productive",
+        "value": "TRBJ1-5",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "j_gene_exists_productive",
+        "value": "TRBJ2-7",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "c_call_unique_productive",
+        "value": "TRBC1",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "c_call_unique_productive",
+        "value": "TRBC2",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "c_call_exists_productive",
+        "value": "TRBC1",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "c_call_exists_productive",
+        "value": "TRBC2",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "c_family_unique_productive",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "c_family_exists_productive",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "c_gene_unique_productive",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "c_gene_exists_productive",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "junction_length",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "junction_aa_length",
+        "value": "15",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "junction_aa_length",
+        "value": "16",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "junction_length_productive",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "junction_aa_length_productive",
+        "value": "15",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "junction_aa_length_productive",
+        "value": "16",
         "count": 1
     }
 ]

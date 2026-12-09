@@ -1,9 +1,6 @@
 [
     {
         "_id": 8,
-        "ir_annotation_set_metadata_id": 8,
-        "sample_processing_id": "sp-8",
-        "data_processing_id": "dp-8",
         "sex": "Female",
         "sequencing_kit": null,
         "total_reads_passing_qc_filter": 4854,
@@ -96,9 +93,6 @@
     },
     {
         "_id": 9,
-        "ir_annotation_set_metadata_id": 9,
-        "sample_processing_id": "sp-9",
-        "data_processing_id": "dp-9",
         "sex": "Male",
         "sequencing_kit": null,
         "total_reads_passing_qc_filter": 20617,

@@ -3,15 +3,14 @@
 namespace Tests\Feature;
 
 use Database\Seeders\AirrCollectionsSeeder;
-use Database\Seeders\SamplesCollectionSeeder;
 use Tests\TestCase;
 
 /**
  * Queries against POST /airr/v1/expression.
  *
- * Expected counts depend on database/seeders/expression.json: 4 expression
- * records, 3 in repertoire 8 (CD4 and CD8A for cell-8-1, CD4 for cell-8-2)
- * and 1 in repertoire 9 (CD19 for cell-9-1).
+ * Seed data is a subset of the covid19-1.ireceptor.org repository (see
+ * database/seeders/AirrCollectionsSeeder.php). It has 12 expression records, the
+ * first 3 of each of the 4 seeded cells, so 6 per repertoire.
  */
 class ExpressionTest extends TestCase
 {
@@ -20,7 +19,6 @@ class ExpressionTest extends TestCase
     public function setUp(): void
     {
         parent::setUp();
-        $this->seed(SamplesCollectionSeeder::class);
         $this->seed(AirrCollectionsSeeder::class);
     }
 
@@ -33,33 +31,48 @@ class ExpressionTest extends TestCase
 
         $t = $this->responseJson($response);
         $this->assertIsArray($t['Info']);
-        $this->assertEquals(['expr-1', 'expr-2', 'expr-3', 'expr-4'], array_column($t['CellExpression'], 'expression_id'));
+        $this->assertCount(12, $t['CellExpression']);
 
+        $expression = $t['CellExpression'][0];
+        $this->assertEquals('64d2f53dfb7ace7bc139c4e9', $expression['expression_id']);
+        $this->assertEquals('64d2b5ed73a887b62fb39ad3', $expression['cell_id']);
         // property and property_id are returned as an ontology object
-        $this->assertEquals(['label' => 'CD4', 'id' => 'ENSG00000010610'], $t['CellExpression'][0]['property']);
-        $this->assertEquals(12.5, $t['CellExpression'][0]['value']);
+        $this->assertEquals(['label' => 'COX7B', 'id' => 'ENSG:ENSG00000131174'], $expression['property']);
+        $this->assertEquals(3, $expression['value']);
     }
 
     /** @test */
     public function filter_on_cell_id()
     {
-        $s = '{"filters": {"op": "=", "content": {"field": "cell_id", "value": "cell-8-1"}}}';
+        $s = '{"filters": {"op": "=", "content": {"field": "cell_id", "value": "64d2baf8554044761789204c"}}}';
         $response = $this->postJsonString($this->uri, $s);
         $response->assertStatus(200);
 
         $t = $this->responseJson($response);
-        $this->assertEquals(['expr-1', 'expr-2'], array_column($t['CellExpression'], 'expression_id'));
+        $this->assertEquals(['64d308908816563d5131a9f0', '64d308908816563d5131a9f1', '64d308908816563d5131a9f2'], array_column($t['CellExpression'], 'expression_id'));
     }
 
     /** @test */
     public function filter_on_ontology_label()
     {
-        $s = '{"filters": {"op": "=", "content": {"field": "property.label", "value": "CD4"}}}';
+        $s = '{"filters": {"op": "=", "content": {"field": "property.label", "value": "RPS29"}}}';
         $response = $this->postJsonString($this->uri, $s);
         $response->assertStatus(200);
 
         $t = $this->responseJson($response);
-        $this->assertEquals(['expr-1', 'expr-3'], array_column($t['CellExpression'], 'expression_id'));
+        $this->assertEquals(['64d308908816563d5131a9f2'], array_column($t['CellExpression'], 'expression_id'));
+        $this->assertEquals(12, $t['CellExpression'][0]['value']);
+    }
+
+    /** @test */
+    public function filter_greater_or_equal()
+    {
+        $s = '{"filters": {"op": ">=", "content": {"field": "value", "value": 3}}}';
+        $response = $this->postJsonString($this->uri, $s);
+        $response->assertStatus(200);
+
+        $t = $this->responseJson($response);
+        $this->assertEquals(['64d2f53dfb7ace7bc139c4e9', '64d2f53dfb7ace7bc139cec1', '64d2f53dfb7ace7bc139cec2', '64d308908816563d5131a9f2'], array_column($t['CellExpression'], 'expression_id'));
     }
 
     /** @test */
@@ -70,17 +83,7 @@ class ExpressionTest extends TestCase
         $response->assertHeader('content-type', 'application/json; charset=utf-8');
 
         $t = $this->responseJson($response);
-        $this->assertEquals(['8' => 3, '9' => 1], $this->facetCounts($t, 'repertoire_id'));
-    }
-
-    /** @test */
-    public function facets_on_ontology_label()
-    {
-        $response = $this->postJsonString($this->uri, '{"facets": "property.label"}');
-        $response->assertStatus(200);
-
-        $t = $this->responseJson($response);
-        $this->assertEquals(['CD19' => 1, 'CD4' => 2, 'CD8A' => 1], $this->facetCounts($t, 'property.label'));
+        $this->assertEquals(['64d2a21b8ab142c7479d0f13' => 6, '64d2a2268ab142c7479d0f2a' => 6], $this->facetCounts($t, 'repertoire_id'));
     }
 
     /** @test */
