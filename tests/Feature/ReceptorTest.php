@@ -1,0 +1,52 @@
+<?php
+
+namespace Tests\Feature;
+
+use Database\Seeders\AirrCollectionsSeeder;
+use Tests\TestCase;
+
+/**
+ * Queries against POST /airr/v1/receptor.
+ *
+ * No iReceptor repository has receptor data, so the receptor collection is
+ * seeded empty and these tests check the response format only.
+ */
+class ReceptorTest extends TestCase
+{
+    protected $uri = '/airr/v1/receptor';
+
+    public function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(AirrCollectionsSeeder::class);
+    }
+
+    /** @test */
+    public function no_receptors()
+    {
+        $response = $this->postJsonString($this->uri, '{}');
+        $response->assertStatus(200);
+        $response->assertHeader('content-type', 'application/json; charset=utf-8');
+
+        $t = $this->responseJson($response);
+        $this->assertIsArray($t['Info']);
+        $this->assertEquals([], $t['Receptor']);
+    }
+
+    /** @test */
+    public function facets_on_field()
+    {
+        $response = $this->postJsonString($this->uri, '{"facets": "receptor_type"}');
+        $response->assertStatus(200);
+
+        $t = $this->responseJson($response);
+        $this->assertEquals([], $t['Facet']);
+    }
+
+    /** @test */
+    public function invalid_JSON()
+    {
+        $response = $this->postJsonString($this->uri, '{"size": ');
+        $response->assertStatus(400);
+    }
+}
