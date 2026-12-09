@@ -300,8 +300,8 @@ class AirrRepertoire extends Model
                 } else {
                     //if there are fields not in AIRR standard but in database, we want to
                     //  send those along too, provided they don't override AIRR elements already mapped,
-                    //  but not the database's internal document id
-                    if ($return_key != '_id' && ! isset($return_array[$return_key])) {
+                    //  but not the database's internal document id (id in query results)
+                    if (! in_array($return_key, ['_id', 'id'], true) && ! isset($return_array[$return_key])) {
                         $return_array[$return_key] = $return_element;
                     }
                 }
@@ -399,8 +399,8 @@ class AirrRepertoire extends Model
                 } else {
                     //if there are fields not in AIRR standard but in database, we want to
                     //  send those along too, provided they don't override AIRR elements already mapped,
-                    //  but not the database's internal document id
-                    if ($return_key != '_id' && ! isset($return_array[$return_key])) {
+                    //  but not the database's internal document id (id in query results)
+                    if (! in_array($return_key, ['_id', 'id'], true) && ! isset($return_array[$return_key])) {
                         $return_array[$return_key] = $return_element;
                     }
                 }
