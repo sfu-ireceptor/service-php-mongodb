@@ -1,0 +1,50 @@
+[
+    {
+        "clone_id": "clone-8-1",
+        "repertoire_id": "8",
+        "data_processing_id": "dp-8",
+        "sequences": ["5d2cd9eb9a6c030b30832bdb", "5d2cd9eb9a6c030b30832bdd"],
+        "v_call": "IGHV4-39*01",
+        "j_call": "IGHJ4*02",
+        "junction_aa": "CARHLWTTTTFDYW",
+        "junction_aa_length": 14,
+        "germline_alignment": "CAGGTGCAGCTG",
+        "clone_count": 7,
+        "ir_vgene_gene_clone": "IGHV4-39",
+        "ir_substring_clone": ["CARH", "ARHL", "HLWT"],
+        "adc_annotation_clone_id": "clone-8-1",
+        "ir_annotation_set_metadata_id_clone": 8
+    },
+    {
+        "clone_id": "clone-8-2",
+        "repertoire_id": "8",
+        "data_processing_id": "dp-8",
+        "sequences": ["5d2cd9eb9a6c030b30832be2"],
+        "v_call": "IGHV4-39*01",
+        "j_call": "IGHJ6*02",
+        "junction_aa": "CARDGYW",
+        "junction_aa_length": 7,
+        "germline_alignment": "CAGGTGCAGCTG",
+        "clone_count": 2,
+        "ir_vgene_gene_clone": "IGHV4-39",
+        "ir_substring_clone": ["CARD", "ARDG", "RDGY"],
+        "adc_annotation_clone_id": "clone-8-2",
+        "ir_annotation_set_metadata_id_clone": 8
+    },
+    {
+        "clone_id": "clone-9-1",
+        "repertoire_id": "9",
+        "data_processing_id": "dp-9",
+        "sequences": ["5d2cd9e39a6c030b252823c8"],
+        "v_call": "IGHV1-18*01",
+        "j_call": "IGHJ4*02",
+        "junction_aa": "CAREGFDYW",
+        "junction_aa_length": 9,
+        "germline_alignment": "CAGGTTCAGCTG",
+        "clone_count": 1,
+        "ir_vgene_gene_clone": "IGHV1-18",
+        "ir_substring_clone": ["CARE", "AREG", "REGF"],
+        "adc_annotation_clone_id": "clone-9-1",
+        "ir_annotation_set_metadata_id_clone": 9
+    }
+]

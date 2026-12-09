@@ -1,0 +1,74 @@
+[
+    {
+        "ir_annotation_set_metadata_id": 8,
+        "name": "rearrangement_count",
+        "value": "",
+        "count": 10
+    },
+    {
+        "ir_annotation_set_metadata_id": 8,
+        "name": "rearrangement_count_productive",
+        "value": "",
+        "count": 10
+    },
+    {
+        "ir_annotation_set_metadata_id": 8,
+        "name": "junction_aa_length",
+        "value": "14",
+        "count": 10
+    },
+    {
+        "ir_annotation_set_metadata_id": 8,
+        "name": "v_gene_unique",
+        "value": "IGHV4-39",
+        "count": 10
+    },
+    {
+        "ir_annotation_set_metadata_id": 9,
+        "name": "rearrangement_count",
+        "value": "",
+        "count": 10
+    },
+    {
+        "ir_annotation_set_metadata_id": 9,
+        "name": "rearrangement_count_productive",
+        "value": "",
+        "count": 5
+    },
+    {
+        "ir_annotation_set_metadata_id": 9,
+        "name": "junction_aa_length",
+        "value": "0",
+        "count": 8
+    },
+    {
+        "ir_annotation_set_metadata_id": 9,
+        "name": "junction_aa_length",
+        "value": "8",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": 9,
+        "name": "v_gene_unique",
+        "value": "IGHV1-18",
+        "count": 4
+    },
+    {
+        "ir_annotation_set_metadata_id": 9,
+        "name": "v_gene_unique",
+        "value": "IGHV1-69",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": 9,
+        "name": "v_gene_unique",
+        "value": "IGHV3-30-3",
+        "count": 3
+    },
+    {
+        "ir_annotation_set_metadata_id": 9,
+        "name": "v_gene_unique",
+        "value": "IGHV4-39",
+        "count": 1
+    }
+]

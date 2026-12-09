@@ -1,0 +1,38 @@
+[
+    {
+        "reactivity_id": "reactivity-1",
+        "cell_id": "cell-8-1",
+        "repertoire_id": "8",
+        "sample_processing_id": "sp-8",
+        "data_processing_id": "dp-8",
+        "ligand_type": "protein",
+        "antigen_type": "protein",
+        "antigen": "Myelin basic protein",
+        "antigen_id": "UNIPROT:P02686",
+        "reactivity_method": "ELISA",
+        "reactivity_readout": "binding strength",
+        "reactivity_value": 1.75,
+        "reactivity_unit": "OD",
+        "reactivity_ref": "PMC4176763",
+        "ir_receptor_id_reactivity": "receptor-1",
+        "ir_annotation_set_metadata_id_reactivity": 8
+    },
+    {
+        "reactivity_id": "reactivity-2",
+        "cell_id": "cell-9-1",
+        "repertoire_id": "9",
+        "sample_processing_id": "sp-9",
+        "data_processing_id": "dp-9",
+        "ligand_type": "peptide",
+        "antigen_type": "peptide",
+        "antigen": "Myelin oligodendrocyte glycoprotein",
+        "antigen_id": "UNIPROT:Q16653",
+        "reactivity_method": "ELISA",
+        "reactivity_readout": "binding strength",
+        "reactivity_value": 0.25,
+        "reactivity_unit": "OD",
+        "reactivity_ref": "PMC4176763",
+        "ir_receptor_id_reactivity": "receptor-2",
+        "ir_annotation_set_metadata_id_reactivity": 9
+    }
+]

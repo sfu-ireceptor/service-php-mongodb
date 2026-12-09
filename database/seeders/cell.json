@@ -1,0 +1,35 @@
+[
+    {
+        "cell_id": "cell-8-1",
+        "rearrangements": ["5d2cd9eb9a6c030b30832bdb", "5d2cd9eb9a6c030b30832bdd"],
+        "receptors": ["receptor-1"],
+        "repertoire_id": "8",
+        "data_processing_id": "dp-8",
+        "expression_study_method": "flow_cytometry",
+        "virtual_pairing": false,
+        "adc_annotation_cell_id": "cell-8-1",
+        "ir_annotation_set_metadata_id_cell": 8
+    },
+    {
+        "cell_id": "cell-8-2",
+        "rearrangements": ["5d2cd9eb9a6c030b30832be2"],
+        "receptors": ["receptor-2"],
+        "repertoire_id": "8",
+        "data_processing_id": "dp-8",
+        "expression_study_method": "flow_cytometry",
+        "virtual_pairing": true,
+        "adc_annotation_cell_id": "cell-8-2",
+        "ir_annotation_set_metadata_id_cell": 8
+    },
+    {
+        "cell_id": "cell-9-1",
+        "rearrangements": ["5d2cd9e39a6c030b252823c8"],
+        "receptors": [],
+        "repertoire_id": "9",
+        "data_processing_id": "dp-9",
+        "expression_study_method": "single-cell_transcriptome",
+        "virtual_pairing": false,
+        "adc_annotation_cell_id": "cell-9-1",
+        "ir_annotation_set_metadata_id_cell": 9
+    }
+]

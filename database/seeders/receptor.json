@@ -1,0 +1,26 @@
+[
+    {
+        "receptor_id": "receptor-1",
+        "receptor_hash": "aa1b2c3d",
+        "receptor_type": "Ig",
+        "receptor_variable_domain_1_aa": "QVQLQESGPGLVKPSETLSLTCTVS",
+        "receptor_variable_domain_1_locus": "IGH",
+        "receptor_variable_domain_2_aa": "DIQMTQSPSSLSASVGDRVTITC",
+        "receptor_variable_domain_2_locus": "IGK",
+        "receptor_ref": ["IEDB_RECEPTOR:1"],
+        "adc_annotation_receptor_id": "receptor-1",
+        "ir_annotation_set_metadata_id_receptor": 8
+    },
+    {
+        "receptor_id": "receptor-2",
+        "receptor_hash": "ee5f6a7b",
+        "receptor_type": "Ig",
+        "receptor_variable_domain_1_aa": "EVQLVESGGGLVQPGGSLRLSCAAS",
+        "receptor_variable_domain_1_locus": "IGH",
+        "receptor_variable_domain_2_aa": "SYELTQPPSVSVSPGQTARITC",
+        "receptor_variable_domain_2_locus": "IGL",
+        "receptor_ref": ["IEDB_RECEPTOR:2"],
+        "adc_annotation_receptor_id": "receptor-2",
+        "ir_annotation_set_metadata_id_receptor": 8
+    }
+]
