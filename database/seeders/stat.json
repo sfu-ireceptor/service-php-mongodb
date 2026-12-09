@@ -25,6 +25,42 @@
     },
     {
         "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "junction_length",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "junction_aa_length",
+        "value": "13",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "junction_aa_length",
+        "value": "14",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "junction_length_productive",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "junction_aa_length_productive",
+        "value": "13",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
+        "name": "junction_aa_length_productive",
+        "value": "14",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
         "name": "v_call_unique",
         "value": "TRAV5",
         "count": 1
@@ -454,42 +490,6 @@
         "name": "c_gene_exists_productive",
         "value": "",
         "count": 2
-    },
-    {
-        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
-        "name": "junction_length",
-        "value": "",
-        "count": 2
-    },
-    {
-        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
-        "name": "junction_aa_length",
-        "value": "13",
-        "count": 1
-    },
-    {
-        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
-        "name": "junction_aa_length",
-        "value": "14",
-        "count": 1
-    },
-    {
-        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
-        "name": "junction_length_productive",
-        "value": "",
-        "count": 2
-    },
-    {
-        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
-        "name": "junction_aa_length_productive",
-        "value": "13",
-        "count": 1
-    },
-    {
-        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746",
-        "name": "junction_aa_length_productive",
-        "value": "14",
-        "count": 1
     },
     {
         "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
@@ -517,6 +517,42 @@
     },
     {
         "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "junction_length",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "junction_aa_length",
+        "value": "15",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "junction_aa_length",
+        "value": "16",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "junction_length_productive",
+        "value": "",
+        "count": 2
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "junction_aa_length_productive",
+        "value": "15",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
+        "name": "junction_aa_length_productive",
+        "value": "16",
+        "count": 1
+    },
+    {
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
         "name": "v_call_unique",
         "value": "TRBV27",
         "count": 1
@@ -970,41 +1006,5 @@
         "name": "c_gene_exists_productive",
         "value": "",
         "count": 2
-    },
-    {
-        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
-        "name": "junction_length",
-        "value": "",
-        "count": 2
-    },
-    {
-        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
-        "name": "junction_aa_length",
-        "value": "15",
-        "count": 1
-    },
-    {
-        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
-        "name": "junction_aa_length",
-        "value": "16",
-        "count": 1
-    },
-    {
-        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
-        "name": "junction_length_productive",
-        "value": "",
-        "count": 2
-    },
-    {
-        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
-        "name": "junction_aa_length_productive",
-        "value": "15",
-        "count": 1
-    },
-    {
-        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747",
-        "name": "junction_aa_length_productive",
-        "value": "16",
-        "count": 1
     }
 ]
