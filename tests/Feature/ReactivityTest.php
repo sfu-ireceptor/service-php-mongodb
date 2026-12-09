@@ -79,11 +79,47 @@ class ReactivityTest extends TestCase
     /** @test */
     public function facets_on_ontology_label()
     {
+        // fail on PHP deprecations instead of logging them
+        $this->withoutDeprecationHandling();
         $response = $this->postJsonString($this->uri, '{"facets": "antigen.label"}');
         $response->assertStatus(200);
 
         $t = $this->responseJson($response);
         $this->assertEquals(['ORF3a' => 4], $this->facetCounts($t, 'antigen.label'));
+    }
+
+    /** @test */
+    public function tsv_download()
+    {
+        $response = $this->postJsonString($this->uri, '{"format": "tsv"}');
+        $response->assertStatus(200);
+        $response->assertHeader('content-type', 'text/tsv; charset=utf-8');
+
+        $rows = $this->tsvRows($response);
+        $this->assertEquals(['6772dfa407cb4262941481c8', '6772dfa407cb4262941481c9', '6772e13ef748803624d6bfa3', '6772e13ef748803624d6bfa4'], array_column($rows, 'reactivity_id'));
+
+        // ontology fields are written as one column per subfield
+        $this->assertEquals('ORF3a', $rows[0]['antigen.label']);
+        $this->assertEquals('NCBIPROTEIN:BCI50534.1', $rows[0]['antigen.id']);
+        $this->assertEquals('HLA-A', $rows[0]['mhc_gene_1.label']);
+        $this->assertEquals('MRO:0000046', $rows[0]['mhc_gene_1.id']);
+        $this->assertEquals('HLA-A*02:01', $rows[0]['mhc_allele_1']);
+        $this->assertEquals('4', $rows[0]['reactivity_value']);
+    }
+
+    /** @test */
+    public function tsv_download_on_repertoire_id()
+    {
+        // the optimized query path writes the same rows
+        $s = '{"format": "tsv", "filters": {"op": "=", "content": {"field": "repertoire_id", "value": "64d2a21b8ab142c7479d0f13"}}}';
+        $response = $this->postJsonString($this->uri, $s);
+        $response->assertStatus(200);
+        $response->assertHeader('content-type', 'text/tsv; charset=utf-8');
+
+        $rows = $this->tsvRows($response);
+        $this->assertEquals(['6772dfa407cb4262941481c8', '6772dfa407cb4262941481c9'], array_column($rows, 'reactivity_id'));
+        $this->assertEquals('ORF3a', $rows[0]['antigen.label']);
+        $this->assertEquals('NCBIPROTEIN:BCI50534.1', $rows[0]['antigen.id']);
     }
 
     /** @test */

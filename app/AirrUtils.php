@@ -727,6 +727,23 @@ class AirrUtils extends Model
         return $response;
     }
 
+    // a TSV row with the values of the header fields, in header order. Header fields use
+    //  the dotted AIRR names (e.g. property.label), so nested values are read with data_get().
+    //  Values that are still arrays or objects are written as JSON rather than "Array"
+    public static function tsvRow($return_array, $header_fields)
+    {
+        $row = [];
+        foreach ($header_fields as $field) {
+            $value = data_get($return_array, $field);
+            if (is_array($value) || is_object($value)) {
+                $value = json_encode($value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            }
+            $row[] = $value;
+        }
+
+        return implode(chr(9), $row);
+    }
+
     public static function convertDbToAirr($result_list, $db_to_airr_mapping, $db_to_service_mapping,
             $airr_type, $fields_to_display, $response_type, $fields_requested = false)
     {
