@@ -299,8 +299,9 @@ class AirrRepertoire extends Model
                     data_set($return_array, $fully_qualified_path, $return_value);
                 } else {
                     //if there are fields not in AIRR standard but in database, we want to
-                    //  send those along too, provided they don't override AIRR elements already mapped
-                    if (! isset($return_array[$return_key])) {
+                    //  send those along too, provided they don't override AIRR elements already mapped,
+                    //  but not the database's internal document id
+                    if ($return_key != '_id' && ! isset($return_array[$return_key])) {
                         $return_array[$return_key] = $return_element;
                     }
                 }
@@ -397,8 +398,9 @@ class AirrRepertoire extends Model
                     data_set($return_array, $fully_qualified_path, $return_value);
                 } else {
                     //if there are fields not in AIRR standard but in database, we want to
-                    //  send those along too, provided they don't override AIRR elements already mapped
-                    if (! isset($return_array[$return_key])) {
+                    //  send those along too, provided they don't override AIRR elements already mapped,
+                    //  but not the database's internal document id
+                    if ($return_key != '_id' && ! isset($return_array[$return_key])) {
                         $return_array[$return_key] = $return_element;
                     }
                 }

@@ -149,6 +149,15 @@ class ExpressionTest extends TestCase
     }
 
     /** @test */
+    public function internal_id_not_exposed()
+    {
+        $this->assertNoInternalId($this->postJsonString($this->uri, '{}'), 'CellExpression');
+        // optimized query path
+        $this->assertNoInternalId($this->postJsonString($this->uri, '{"filters": {"op": "=", "content": {"field": "repertoire_id", "value": "64d2a21b8ab142c7479d0f13"}}}'), 'CellExpression');
+        $this->assertNoInternalIdInTsv($this->postJsonString($this->uri, '{"format": "tsv"}'));
+    }
+
+    /** @test */
     public function invalid_JSON()
     {
         $response = $this->postJsonString($this->uri, '{"size": ');
