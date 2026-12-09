@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use Database\Seeders\AirrCollectionsSeeder;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 /**
@@ -22,7 +23,7 @@ class ExpressionTest extends TestCase
         $this->seed(AirrCollectionsSeeder::class);
     }
 
-    /** @test */
+    #[Test]
     public function all_expression()
     {
         $response = $this->postJsonString($this->uri, '{}');
@@ -41,7 +42,7 @@ class ExpressionTest extends TestCase
         $this->assertEquals(3, $expression['value']);
     }
 
-    /** @test */
+    #[Test]
     public function filter_on_cell_id()
     {
         $s = '{"filters": {"op": "=", "content": {"field": "cell_id", "value": "64d2baf8554044761789204c"}}}';
@@ -52,7 +53,7 @@ class ExpressionTest extends TestCase
         $this->assertEquals(['64d308908816563d5131a9f0', '64d308908816563d5131a9f1', '64d308908816563d5131a9f2'], array_column($t['CellExpression'], 'expression_id'));
     }
 
-    /** @test */
+    #[Test]
     public function filter_on_ontology_label()
     {
         $s = '{"filters": {"op": "=", "content": {"field": "property.label", "value": "RPS29"}}}';
@@ -64,7 +65,7 @@ class ExpressionTest extends TestCase
         $this->assertEquals(12, $t['CellExpression'][0]['value']);
     }
 
-    /** @test */
+    #[Test]
     public function filter_greater_or_equal()
     {
         $s = '{"filters": {"op": ">=", "content": {"field": "value", "value": 3}}}';
@@ -75,7 +76,7 @@ class ExpressionTest extends TestCase
         $this->assertEquals(['64d2f53dfb7ace7bc139c4e9', '64d2f53dfb7ace7bc139cec1', '64d2f53dfb7ace7bc139cec2', '64d308908816563d5131a9f2'], array_column($t['CellExpression'], 'expression_id'));
     }
 
-    /** @test */
+    #[Test]
     public function facets_on_repertoire_id()
     {
         $response = $this->postJsonString($this->uri, '{"facets": "repertoire_id"}');
@@ -86,7 +87,7 @@ class ExpressionTest extends TestCase
         $this->assertEquals(['64d2a21b8ab142c7479d0f13' => 6, '64d2a2268ab142c7479d0f2a' => 6], $this->facetCounts($t, 'repertoire_id'));
     }
 
-    /** @test */
+    #[Test]
     public function invalid_JSON()
     {
         $response = $this->postJsonString($this->uri, '{"size": ');

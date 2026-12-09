@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use Database\Seeders\AirrCollectionsSeeder;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 /**
@@ -30,7 +31,7 @@ class StatsTest extends TestCase
         return array_column($result['statistics'], 'total', 'statistic_name');
     }
 
-    /** @test */
+    #[Test]
     public function index()
     {
         $response = $this->postJson($this->uri);
@@ -38,7 +39,7 @@ class StatsTest extends TestCase
         $response->assertExactJson(['result' => 'success']);
     }
 
-    /** @test */
+    #[Test]
     public function rearrangement_count_all_repertoires()
     {
         // only repertoires with rearrangements are returned
@@ -59,7 +60,7 @@ class StatsTest extends TestCase
         }
     }
 
-    /** @test */
+    #[Test]
     public function rearrangement_count_one_statistic()
     {
         $s = '{"repertoires": [{"repertoire": {"repertoire_id": "64bad40f836b6492baa1b747"}}], "statistics": ["rearrangement_count_productive"]}';
@@ -74,7 +75,7 @@ class StatsTest extends TestCase
         ], $t['Result'][0]['statistics']);
     }
 
-    /** @test */
+    #[Test]
     public function junction_length()
     {
         $s = '{"repertoires": [{"repertoire": {"repertoire_id": "64bad40f836b6492baa1b746"}}, {"repertoire": {"repertoire_id": "64bad40f836b6492baa1b747"}}], "statistics": ["junction_aa_length"]}';
@@ -91,7 +92,7 @@ class StatsTest extends TestCase
         ], $t['Result'][1]['statistics']);
     }
 
-    /** @test */
+    #[Test]
     public function junction_length_requires_repertoires()
     {
         $response = $this->postJsonString($this->uri . '/rearrangement/junction_length', '{}');
@@ -99,7 +100,7 @@ class StatsTest extends TestCase
         $response->assertJson(['Message' => 'Error processing the request']);
     }
 
-    /** @test */
+    #[Test]
     public function gene_usage()
     {
         $s = '{"repertoires": [{"repertoire": {"repertoire_id": "64bad40f836b6492baa1b747"}}]}';
@@ -116,7 +117,7 @@ class StatsTest extends TestCase
         $this->assertEquals([['key' => 'TRBV27', 'count' => 1], ['key' => 'TRBV6', 'count' => 1]], $data['v_subgroup_unique']);
     }
 
-    /** @test */
+    #[Test]
     public function statistic_not_valid_for_entry_point()
     {
         $s = '{"repertoires": [{"repertoire": {"repertoire_id": "64bad40f836b6492baa1b747"}}], "statistics": ["junction_aa_length"]}';
@@ -124,14 +125,14 @@ class StatsTest extends TestCase
         $response->assertStatus(400);
     }
 
-    /** @test */
+    #[Test]
     public function invalid_JSON()
     {
         $response = $this->postJsonString($this->uri . '/rearrangement/count', '{"repertoires": ');
         $response->assertStatus(400);
     }
 
-    /** @test */
+    #[Test]
     public function clone_stats_not_implemented()
     {
         foreach (['/clone', '/clone/count'] as $path) {
