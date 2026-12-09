@@ -42,6 +42,22 @@ abstract class TestCase extends BaseTestCase
         return $json;
     }
 
+    // a TSV download as a list of rows keyed by the header fields, failing the test if
+    //  a row doesn't have one value per header field
+    public function tsvRows($response)
+    {
+        $lines = explode("\n", trim($this->responseBody($response), "\n"));
+        $header = explode("\t", array_shift($lines));
+        $rows = [];
+        foreach ($lines as $i => $line) {
+            $values = explode("\t", $line);
+            $this->assertCount(count($header), $values, 'TSV row ' . ($i + 1) . ' does not match the header');
+            $rows[] = array_combine($header, $values);
+        }
+
+        return $rows;
+    }
+
     // a Facet list as [value => count], since MongoDB doesn't guarantee the order
     public function facetCounts($json, $field)
     {

@@ -87,6 +87,68 @@ class ExpressionTest extends TestCase
     }
 
     /** @test */
+    public function facets_on_ontology_label()
+    {
+        // fail on PHP deprecations instead of logging them
+        $this->withoutDeprecationHandling();
+
+        $response = $this->postJsonString($this->uri, '{"facets": "property.label"}');
+        $response->assertStatus(200);
+
+        $t = $this->responseJson($response);
+        $counts = $this->facetCounts($t, 'property.label');
+        $this->assertCount(12, $counts);
+        $this->assertEquals(1, $counts['RPS29']);
+    }
+
+    /** @test */
+    public function tsv_download()
+    {
+        $response = $this->postJsonString($this->uri, '{"format": "tsv"}');
+        $response->assertStatus(200);
+        $response->assertHeader('content-type', 'text/tsv; charset=utf-8');
+
+        $rows = $this->tsvRows($response);
+        $this->assertCount(12, $rows);
+
+        // ontology fields are written as one column per subfield
+        $this->assertEquals('64d2f53dfb7ace7bc139c4e9', $rows[0]['expression_id']);
+        $this->assertEquals('COX7B', $rows[0]['property.label']);
+        $this->assertEquals('ENSG:ENSG00000131174', $rows[0]['property.id']);
+        $this->assertEquals('3', $rows[0]['value']);
+    }
+
+    /** @test */
+    public function tsv_download_on_repertoire_id()
+    {
+        // the optimized query path writes the same rows
+        $s = '{"format": "tsv", "filters": {"op": "=", "content": {"field": "repertoire_id", "value": "64d2a21b8ab142c7479d0f13"}}}';
+        $response = $this->postJsonString($this->uri, $s);
+        $response->assertStatus(200);
+        $response->assertHeader('content-type', 'text/tsv; charset=utf-8');
+
+        $rows = $this->tsvRows($response);
+        $this->assertCount(6, $rows);
+        $this->assertEquals('COX7B', $rows[0]['property.label']);
+        $this->assertEquals('ENSG:ENSG00000131174', $rows[0]['property.id']);
+        $this->assertEquals('64d2a21b8ab142c7479d0f13', $rows[0]['repertoire_id']);
+    }
+
+    /** @test */
+    public function tsv_download_with_fields()
+    {
+        $s = '{"format": "tsv", "fields": ["expression_id", "property.label", "value"], "filters": {"op": "=", "content": {"field": "cell_id", "value": "64d2baf8554044761789204c"}}}';
+        $response = $this->postJsonString($this->uri, $s);
+        $response->assertStatus(200);
+
+        $this->assertEquals([
+            ['expression_id' => '64d308908816563d5131a9f0', 'property.label' => 'RFC2', 'value' => '1'],
+            ['expression_id' => '64d308908816563d5131a9f1', 'property.label' => 'AL121603.2', 'value' => '1'],
+            ['expression_id' => '64d308908816563d5131a9f2', 'property.label' => 'RPS29', 'value' => '12'],
+        ], $this->tsvRows($response));
+    }
+
+    /** @test */
     public function invalid_JSON()
     {
         $response = $this->postJsonString($this->uri, '{"size": ');

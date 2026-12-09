@@ -44,6 +44,18 @@ class ReceptorTest extends TestCase
     }
 
     /** @test */
+    public function tsv_download()
+    {
+        $response = $this->postJsonString($this->uri, '{"format": "tsv"}');
+        $response->assertStatus(200);
+        $response->assertHeader('content-type', 'text/tsv; charset=utf-8');
+
+        // a header line and no rows
+        $this->assertEquals([], $this->tsvRows($response));
+        $this->assertStringStartsWith("receptor_id\treceptor_hash\t", $this->responseBody($response));
+    }
+
+    /** @test */
     public function invalid_JSON()
     {
         $response = $this->postJsonString($this->uri, '{"size": ');
