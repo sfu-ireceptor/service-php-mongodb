@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use Database\Seeders\AirrCollectionsSeeder;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 /**
@@ -24,7 +25,7 @@ class CellTest extends TestCase
         $this->seed(AirrCollectionsSeeder::class);
     }
 
-    /** @test */
+    #[Test]
     public function all_cells()
     {
         $response = $this->postJsonString($this->uri, '{}');
@@ -47,7 +48,7 @@ class CellTest extends TestCase
         $this->assertNull($cell['rearrangements']);
     }
 
-    /** @test */
+    #[Test]
     public function filter_on_repertoire_id()
     {
         $s = '{"filters": {"op": "=", "content": {"field": "repertoire_id", "value": "64d2a2268ab142c7479d0f2a"}}}';
@@ -59,7 +60,7 @@ class CellTest extends TestCase
         $this->assertEquals(['64d2baf8554044761789204c', '64d2baf8554044761789204d'], array_column($t['Cell'], 'cell_id'));
     }
 
-    /** @test */
+    #[Test]
     public function filter_on_cell_id()
     {
         $s = '{"filters": {"op": "=", "content": {"field": "cell_id", "value": "64d2b5ed73a887b62fb39ad4"}}}';
@@ -70,7 +71,7 @@ class CellTest extends TestCase
         $this->assertEquals(['64d2b5ed73a887b62fb39ad4'], array_column($t['Cell'], 'cell_id'));
     }
 
-    /** @test */
+    #[Test]
     public function facets_on_repertoire_id()
     {
         $response = $this->postJsonString($this->uri, '{"facets": "repertoire_id"}');
@@ -81,7 +82,7 @@ class CellTest extends TestCase
         $this->assertEquals(['64d2a21b8ab142c7479d0f13' => 2, '64d2a2268ab142c7479d0f2a' => 2], $this->facetCounts($t, 'repertoire_id'));
     }
 
-    /** @test */
+    #[Test]
     public function facets_on_other_field()
     {
         // fail on PHP deprecations instead of logging them
@@ -93,7 +94,7 @@ class CellTest extends TestCase
         $this->assertEquals(['single-cell transcriptome' => 4], $this->facetCounts($t, 'expression_study_method'));
     }
 
-    /** @test */
+    #[Test]
     public function fields_size_and_from()
     {
         $s = '{"fields": ["cell_id"], "size": 2, "from": 1}';
@@ -104,7 +105,7 @@ class CellTest extends TestCase
         $this->assertEquals([['cell_id' => '64d2b5ed73a887b62fb39ad4'], ['cell_id' => '64d2baf8554044761789204c']], $t['Cell']);
     }
 
-    /** @test */
+    #[Test]
     public function tsv_download()
     {
         $response = $this->postJsonString($this->uri, '{"format": "tsv"}');
@@ -122,7 +123,7 @@ class CellTest extends TestCase
         $this->assertEquals('F', $rows[0]['virtual_pairing']);
     }
 
-    /** @test */
+    #[Test]
     public function tsv_download_on_repertoire_id()
     {
         // the optimized query path writes the same rows
@@ -138,7 +139,7 @@ class CellTest extends TestCase
         $this->assertEquals('F', $rows[0]['virtual_pairing']);
     }
 
-    /** @test */
+    #[Test]
     public function tsv_download_with_fields()
     {
         $response = $this->postJsonString($this->uri, '{"format": "tsv", "fields": ["cell_id", "repertoire_id"], "size": 2}');
@@ -150,7 +151,7 @@ class CellTest extends TestCase
         ], $this->tsvRows($response));
     }
 
-    /** @test */
+    #[Test]
     public function invalid_size()
     {
         $response = $this->postJsonString($this->uri, '{"size": -1}');
@@ -158,7 +159,7 @@ class CellTest extends TestCase
         $response->assertJson(['message' => "Error in parameters: Size parameter needs to be a positive integer.\n"]);
     }
 
-    /** @test */
+    #[Test]
     public function internal_id_not_exposed()
     {
         $this->assertNoInternalId($this->postJsonString($this->uri, '{}'), 'Cell');
@@ -168,14 +169,14 @@ class CellTest extends TestCase
         $this->assertNoInternalIdInTsv($this->postJsonString($this->uri, '{"format": "tsv"}'));
     }
 
-    /** @test */
+    #[Test]
     public function invalid_JSON()
     {
         $response = $this->postJsonString($this->uri, '{"size": ');
         $response->assertStatus(400);
     }
 
-    /** @test */
+    #[Test]
     public function single_cell()
     {
         $response = $this->getJson($this->uri . '/64d2baf8554044761789204c');
@@ -189,7 +190,7 @@ class CellTest extends TestCase
         $this->assertEquals('64d2a2268ab142c7479d0f2a', $t['Cell'][0]['repertoire_id']);
     }
 
-    /** @test */
+    #[Test]
     public function single_cell_not_found()
     {
         $response = $this->getJson($this->uri . '/no-such-cell');

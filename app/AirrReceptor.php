@@ -3,18 +3,18 @@
 namespace App;
 
 use Illuminate\Support\Facades\DB;
-use Jenssegers\Mongodb\Eloquent\Model;
+use MongoDB\Laravel\Eloquent\Model;
 
 class AirrReceptor extends Model
 {
-    protected $collection;
+    protected $table;
 
     public function __construct()
     {
         if (isset($_ENV['DB_RECEPTOR_COLLECTION'])) {
-            $this->collection = $_ENV['DB_RECEPTOR_COLLECTION'];
+            $this->table = $_ENV['DB_RECEPTOR_COLLECTION'];
         } else {
-            $this->collection = 'receptor';
+            $this->table = 'receptor';
         }
         //timeouts are set in seconds, so we should convert to miliseconds for
         //  mongoDB
@@ -37,7 +37,7 @@ class AirrReceptor extends Model
 
     public function getCollection()
     {
-        return $this->collection;
+        return $this->table;
     }
 
     public function getCountTimeout()
@@ -166,11 +166,11 @@ class AirrReceptor extends Model
             $aggOptions[1]['$group']['count'] = ['$sum' => 1];
             $options['maxTimeMS'] = $query->getCountTimeout();
             $options['noCursorTimeout'] = true;
-            $list = DB::collection($query->getCollection())->raw()->aggregate($aggOptions, $options);
+            $list = DB::table($query->getCollection())->raw()->aggregate($aggOptions, $options);
         } else {
             $options['maxTimeMS'] = $query->getFetchTimeout();
             $options['noCursorTimeout'] = true;
-            $list = DB::collection($query->getCollection())->raw()->find(json_decode(preg_replace('/\\\\/', '\\\\\\\\', $query_string), true), $options);
+            $list = DB::table($query->getCollection())->raw()->find(json_decode(preg_replace('/\\\\/', '\\\\\\\\', $query_string), true), $options);
         }
 
         return $list;
@@ -388,9 +388,10 @@ class AirrReceptor extends Model
                 } else {
                     $result[$response_mapping[$key]] = $value;
                 }
-            } elseif ($key != '_id') {
+            } elseif (! in_array($key, ['_id', 'id'], true)) {
                 //if there are fields not in AIRR standard but in database, we want to
                 //  send those along too, but not the database's internal document id
+                //  (id in query results)
                 $result[$key] = $value;
             }
         }
@@ -467,7 +468,7 @@ class AirrReceptor extends Model
                 $total = 0;
                 foreach ($current_sample_id as $current_ir_annotation_set_metadata_id) {
                     $db_filters[$service_to_db_mapping['ir_annotation_set_metadata_id_receptor']] = $current_ir_annotation_set_metadata_id;
-                    $total += DB::collection($query->getCollection())->raw()->count($db_filters, $query_params);
+                    $total += DB::table($query->getCollection())->raw()->count($db_filters, $query_params);
                 }
                 if ($total > 0) {
                     $return['_id'][$service_to_db_mapping['repertoire_id']] = (string) $current_repertoire_id;
@@ -579,7 +580,7 @@ class AirrReceptor extends Model
             foreach ($sample_id_query_results_list as $current_repertoire_id => $current_sample_id) {
                 foreach ($current_sample_id as $current_ir_annotation_set_metadata_id) {
                     $db_filters[$service_to_db_mapping['ir_annotation_set_metadata_id_receptor']] = $current_ir_annotation_set_metadata_id;
-                    $result = DB::collection($query->getCollection())->raw()->find($db_filters, $query_params);
+                    $result = DB::table($query->getCollection())->raw()->find($db_filters, $query_params);
                     foreach ($result as $row) {
                         $receptor_list = $row;
                         $return_array = [];

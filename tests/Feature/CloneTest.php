@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use Database\Seeders\AirrCollectionsSeeder;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 /**
@@ -26,7 +27,7 @@ class CloneTest extends TestCase
         $this->seed(AirrCollectionsSeeder::class);
     }
 
-    /** @test */
+    #[Test]
     public function all_clones()
     {
         $response = $this->postJsonString($this->uri, '{}');
@@ -47,7 +48,7 @@ class CloneTest extends TestCase
         $this->assertEquals('IGHV3', $clone['v_subgroup']);
     }
 
-    /** @test */
+    #[Test]
     public function filter_on_repertoire_id()
     {
         $s = '{"filters": {"op": "=", "content": {"field": "repertoire_id", "value": "PRJCA002413-LRS1-IG-CLONE"}}}';
@@ -58,7 +59,7 @@ class CloneTest extends TestCase
         $this->assertEquals(['64124b5de369913e67511201', '64124b5de369913e67511202', '64124b5de369913e67511203'], array_column($t['Clone'], 'clone_id'));
     }
 
-    /** @test */
+    #[Test]
     public function filter_on_indexed_field()
     {
         $s = '{"filters": {"op": "=", "content": {"field": "v_call", "value": "IGHV3-48"}}}';
@@ -70,7 +71,7 @@ class CloneTest extends TestCase
         $this->assertEquals(['64124b5de369913e67511201'], array_column($t['Clone'], 'clone_id'));
     }
 
-    /** @test */
+    #[Test]
     public function junction_aa_contains()
     {
         // optimized as a search on the substring field
@@ -82,7 +83,7 @@ class CloneTest extends TestCase
         $this->assertEquals(['64124b5de369913e67511202'], array_column($t['Clone'], 'clone_id'));
     }
 
-    /** @test */
+    #[Test]
     public function filter_greater_or_equal()
     {
         $s = '{"filters": {"op": ">=", "content": {"field": "clone_count", "value": 2}}}';
@@ -93,7 +94,7 @@ class CloneTest extends TestCase
         $this->assertEquals(['64124b5de369913e67511201'], array_column($t['Clone'], 'clone_id'));
     }
 
-    /** @test */
+    #[Test]
     public function facets_on_repertoire_id()
     {
         $response = $this->postJsonString($this->uri, '{"facets": "repertoire_id"}');
@@ -104,7 +105,7 @@ class CloneTest extends TestCase
         $this->assertEquals(['PRJCA002413-LRS1-IG-CLONE' => 3], $this->facetCounts($t, 'repertoire_id'));
     }
 
-    /** @test */
+    #[Test]
     public function facets_on_other_field()
     {
         // fail on PHP deprecations instead of logging them
@@ -116,7 +117,7 @@ class CloneTest extends TestCase
         $this->assertEquals(['IGHJ4' => 2, 'IGHJ5' => 1], $this->facetCounts($t, 'j_call'));
     }
 
-    /** @test */
+    #[Test]
     public function tsv_download()
     {
         $response = $this->postJsonString($this->uri, '{"format": "tsv"}');
@@ -131,7 +132,7 @@ class CloneTest extends TestCase
         $this->assertEquals('IGHV3-48', $rows[0]['v_gene']);
     }
 
-    /** @test */
+    #[Test]
     public function tsv_download_on_repertoire_id()
     {
         // the optimized query path writes the same rows
@@ -147,7 +148,7 @@ class CloneTest extends TestCase
         $this->assertEquals('IGHV3-48', $rows[0]['v_gene']);
     }
 
-    /** @test */
+    #[Test]
     public function internal_id_not_exposed()
     {
         $this->assertNoInternalId($this->postJsonString($this->uri, '{}'), 'Clone');
@@ -157,14 +158,14 @@ class CloneTest extends TestCase
         $this->assertNoInternalIdInTsv($this->postJsonString($this->uri, '{"format": "tsv"}'));
     }
 
-    /** @test */
+    #[Test]
     public function invalid_JSON()
     {
         $response = $this->postJsonString($this->uri, '{"size": ');
         $response->assertStatus(400);
     }
 
-    /** @test */
+    #[Test]
     public function single_clone()
     {
         $response = $this->getJson($this->uri . '/64124b5de369913e67511202');
@@ -177,7 +178,7 @@ class CloneTest extends TestCase
         $this->assertEquals('CARDLPGGGFGGNVWFDPW', $t['Clone'][0]['junction_aa']);
     }
 
-    /** @test */
+    #[Test]
     public function single_clone_not_found()
     {
         $response = $this->getJson($this->uri . '/no-such-clone');

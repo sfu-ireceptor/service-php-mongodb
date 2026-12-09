@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use Database\Seeders\AirrCollectionsSeeder;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 /**
@@ -21,7 +22,7 @@ class ReceptorTest extends TestCase
         $this->seed(AirrCollectionsSeeder::class);
     }
 
-    /** @test */
+    #[Test]
     public function no_receptors()
     {
         $response = $this->postJsonString($this->uri, '{}');
@@ -33,7 +34,7 @@ class ReceptorTest extends TestCase
         $this->assertEquals([], $t['Receptor']);
     }
 
-    /** @test */
+    #[Test]
     public function facets_on_field()
     {
         $response = $this->postJsonString($this->uri, '{"facets": "receptor_type"}');
@@ -43,7 +44,7 @@ class ReceptorTest extends TestCase
         $this->assertEquals([], $t['Facet']);
     }
 
-    /** @test */
+    #[Test]
     public function tsv_download()
     {
         $response = $this->postJsonString($this->uri, '{"format": "tsv"}');
@@ -55,7 +56,7 @@ class ReceptorTest extends TestCase
         $this->assertStringStartsWith("receptor_id\treceptor_hash\t", $this->responseBody($response));
     }
 
-    /** @test */
+    #[Test]
     public function invalid_JSON()
     {
         $response = $this->postJsonString($this->uri, '{"size": ');

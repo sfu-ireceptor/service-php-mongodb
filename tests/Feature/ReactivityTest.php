@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use Database\Seeders\AirrCollectionsSeeder;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 /**
@@ -23,7 +24,7 @@ class ReactivityTest extends TestCase
         $this->seed(AirrCollectionsSeeder::class);
     }
 
-    /** @test */
+    #[Test]
     public function all_reactivity()
     {
         $response = $this->postJsonString($this->uri, '{}');
@@ -43,7 +44,7 @@ class ReactivityTest extends TestCase
         $this->assertEquals(4, $reactivity['reactivity_value']);
     }
 
-    /** @test */
+    #[Test]
     public function filter_on_repertoire_id()
     {
         $s = '{"filters": {"op": "=", "content": {"field": "repertoire_id", "value": "64d2a21b8ab142c7479d0f13"}}}';
@@ -54,7 +55,7 @@ class ReactivityTest extends TestCase
         $this->assertEquals(['6772dfa407cb4262941481c8', '6772dfa407cb4262941481c9'], array_column($t['Reactivity'], 'reactivity_id'));
     }
 
-    /** @test */
+    #[Test]
     public function filter_greater_or_equal()
     {
         $s = '{"filters": {"op": ">=", "content": {"field": "reactivity_value", "value": 5}}}';
@@ -65,7 +66,7 @@ class ReactivityTest extends TestCase
         $this->assertEquals(['6772dfa407cb4262941481c9', '6772e13ef748803624d6bfa3', '6772e13ef748803624d6bfa4'], array_column($t['Reactivity'], 'reactivity_id'));
     }
 
-    /** @test */
+    #[Test]
     public function facets_on_repertoire_id()
     {
         $response = $this->postJsonString($this->uri, '{"facets": "repertoire_id"}');
@@ -76,7 +77,7 @@ class ReactivityTest extends TestCase
         $this->assertEquals(['64d2a21b8ab142c7479d0f13' => 2, '64d2a2268ab142c7479d0f2a' => 2], $this->facetCounts($t, 'repertoire_id'));
     }
 
-    /** @test */
+    #[Test]
     public function facets_on_ontology_label()
     {
         // fail on PHP deprecations instead of logging them
@@ -88,7 +89,7 @@ class ReactivityTest extends TestCase
         $this->assertEquals(['ORF3a' => 4], $this->facetCounts($t, 'antigen.label'));
     }
 
-    /** @test */
+    #[Test]
     public function tsv_download()
     {
         $response = $this->postJsonString($this->uri, '{"format": "tsv"}');
@@ -107,7 +108,7 @@ class ReactivityTest extends TestCase
         $this->assertEquals('4', $rows[0]['reactivity_value']);
     }
 
-    /** @test */
+    #[Test]
     public function tsv_download_on_repertoire_id()
     {
         // the optimized query path writes the same rows
@@ -122,7 +123,7 @@ class ReactivityTest extends TestCase
         $this->assertEquals('NCBIPROTEIN:BCI50534.1', $rows[0]['antigen.id']);
     }
 
-    /** @test */
+    #[Test]
     public function internal_id_not_exposed()
     {
         $this->assertNoInternalId($this->postJsonString($this->uri, '{}'), 'Reactivity');
@@ -131,7 +132,7 @@ class ReactivityTest extends TestCase
         $this->assertNoInternalIdInTsv($this->postJsonString($this->uri, '{"format": "tsv"}'));
     }
 
-    /** @test */
+    #[Test]
     public function invalid_JSON()
     {
         $response = $this->postJsonString($this->uri, '{"size": ');

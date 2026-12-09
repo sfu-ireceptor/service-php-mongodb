@@ -23,7 +23,7 @@ class SequencesCollectionSeeder extends Seeder
             $t['_id'] = new ObjectID($id);
 
             // add to collection
-            DB::collection('sequences')->insert($t);
+            DB::table('sequences')->insert($t);
         }
     }
 }

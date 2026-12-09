@@ -40,6 +40,8 @@ return [
             'database' => env('DB_DATABASE'),
             'username' => env('DB_USERNAME'),
             'password' => env('DB_PASSWORD'),
+            // return embedded documents as stored: don't rename an _id in them to id
+            'rename_embedded_id_field' => false,
             'options' => [
                 'sockettimeoutms' => 1000 * 60 * 60 * 2,
                 'database' => 'admin', // sets the authentication database required by mongo 3

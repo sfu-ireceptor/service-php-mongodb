@@ -3,18 +3,18 @@
 namespace App;
 
 use Illuminate\Support\Facades\DB;
-use Jenssegers\Mongodb\Eloquent\Model;
+use MongoDB\Laravel\Eloquent\Model;
 
 class AirrRearrangement extends Model
 {
-    protected $collection;
+    protected $table;
 
     public function __construct()
     {
         if (isset($_ENV['DB_SEQUENCES_COLLECTION'])) {
-            $this->collection = $_ENV['DB_SEQUENCES_COLLECTION'];
+            $this->table = $_ENV['DB_SEQUENCES_COLLECTION'];
         } else {
-            $this->collection = 'sequences';
+            $this->table = 'sequences';
         }
         //timeouts are set in seconds, so we should convert to miliseconds for
         //  mongoDB
@@ -37,7 +37,7 @@ class AirrRearrangement extends Model
 
     public function getCollection()
     {
-        return $this->collection;
+        return $this->table;
     }
 
     public function getCountTimeout()
@@ -171,7 +171,7 @@ class AirrRearrangement extends Model
             $options['maxTimeMS'] = $query->getCountTimeout();
             $options['noCursorTimeout'] = true;
 
-            $list = DB::collection($query->getCollection())->raw()->aggregate($aggOptions, $options);
+            $list = DB::table($query->getCollection())->raw()->aggregate($aggOptions, $options);
         } elseif (isset($params['distinct']) && $params['distinct'] != '') {
             if (! isset($airr_names[$params['distinct']])) {
                 return 'error';
@@ -181,12 +181,12 @@ class AirrRearrangement extends Model
             $options['maxTimeMS'] = $query->getCountTimeout();
             $options['noCursorTimeout'] = true;
 
-            $list = DB::collection($query->getCollection())->raw()->distinct($distinctField, $filter, $options);
+            $list = DB::table($query->getCollection())->raw()->distinct($distinctField, $filter, $options);
         } else {
             $options['maxTimeMS'] = $query->getFetchTimeout();
             $options['noCursorTimeout'] = true;
 
-            $list = DB::collection($query->getCollection())->raw()->find(json_decode(preg_replace('/\\\\/', '\\\\\\\\', $query_string), true), $options);
+            $list = DB::table($query->getCollection())->raw()->find(json_decode(preg_replace('/\\\\/', '\\\\\\\\', $query_string), true), $options);
         }
 
         //return $list->toArray();
@@ -362,8 +362,8 @@ class AirrRearrangement extends Model
                         && $response_type == 'tsv') {
                         $return_element = implode(',', $return_element->jsonSerialize());
                     }
-                    // The database's internal document id is not sent
-                    if ($return_key != '_id' && ! isset($return_array[$return_key])) {
+                    // The database's internal document id (id in query results) is not sent
+                    if (! in_array($return_key, ['_id', 'id'], true) && ! isset($return_array[$return_key])) {
                         $return_array[$return_key] = $return_element;
                     }
                 }
@@ -451,8 +451,8 @@ class AirrRearrangement extends Model
             } else {
                 //if there are fields not in AIRR standard but in database, we want to
                 //  send those along too, provided they don't override AIRR elements already mapped,
-                //  but not the database's internal document id
-                if ($key != '_id' && ! isset($result[$key])) {
+                //  but not the database's internal document id (id in query results)
+                if (! in_array($key, ['_id', 'id'], true) && ! isset($result[$key])) {
                     $result[$key] = $value;
                 }
             }
@@ -549,7 +549,7 @@ class AirrRearrangement extends Model
 
                 foreach ($sample_id_list as $current_sample_id) {
                     $db_filters[$service_to_db_mapping['ir_project_sample_id']] = $current_sample_id;
-                    $total = DB::collection($query->getCollection())->raw()->count($db_filters, $query_params);
+                    $total = DB::table($query->getCollection())->raw()->count($db_filters, $query_params);
                     if ($total > 0) {
                         $return['_id'][$service_to_db_mapping['ir_project_sample_id']] = (string) $current_sample_id;
                         $return['count'] = $total;
@@ -673,7 +673,7 @@ class AirrRearrangement extends Model
                 $first = true;
                 foreach ($sample_id_list as $current_sample_id) {
                     $db_filters[$service_to_db_mapping['ir_project_sample_id']] = $current_sample_id;
-                    $result = DB::collection($query->getCollection())->raw()->find($db_filters, $query_params);
+                    $result = DB::table($query->getCollection())->raw()->find($db_filters, $query_params);
                     foreach ($result as $row) {
                         $sequence_list = $row;
                         $airr_list = [];

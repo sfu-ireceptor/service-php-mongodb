@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use Database\Seeders\SamplesCollectionSeeder;
 use Database\Seeders\SequencesCollectionSeeder;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 /**
@@ -21,7 +22,7 @@ class RearrangementWithIdTest extends TestCase
         $this->seed(SequencesCollectionSeeder::class);
     }
 
-    /** @test */
+    #[Test]
     public function check_valid_JSON_response()
     {
         $response = $this->getJson($this->uri . '/5d2cd9eb9a6c030b30832c00');
@@ -32,7 +33,7 @@ class RearrangementWithIdTest extends TestCase
         $response->assertJson([]);
     }
 
-    /** @test */
+    #[Test]
     public function check_correct_JSON_response()
     {
         $response = $this->getJson($this->uri . '/5d2cd9eb9a6c030b30832c00');

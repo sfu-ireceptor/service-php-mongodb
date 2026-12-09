@@ -19,7 +19,7 @@ class SamplesCollectionSeeder extends Seeder
 
         foreach ($data as $t) {
             // add to collection
-            DB::collection('samples')->insert($t);
+            DB::table('samples')->insert($t);
         }
     }
 }
