@@ -37,3 +37,4 @@ config/AIRR-iReceptorMapping-v1.3-2020-01-16.txt
 nano.save
 public/info.php
 /.phpunit.cache
+__pycache__/

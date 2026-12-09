@@ -265,7 +265,9 @@ class AirrGeneExpression extends Model
         }
 
         if ($response_type == 'json') {
-            header('Content-Type: application/json; charset=utf-8');
+            if (! headers_sent()) {
+                header('Content-Type: application/json; charset=utf-8');
+            }
             $response = AirrUtils::AirrHeader('Cell Expression', false);
             echo '{"Info":';
             echo json_encode($response['Info'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
@@ -273,8 +275,10 @@ class AirrGeneExpression extends Model
             echo "\n";
         }
         if ($response_type == 'tsv') {
-            header('Content-Type: text/tsv; charset=utf-8');
-            header('Content-Disposition: attachment;filename="data.tsv"');
+            if (! headers_sent()) {
+                header('Content-Type: text/tsv; charset=utf-8');
+                header('Content-Disposition: attachment;filename="data.tsv"');
+            }
         }
         //have to put commas between JSON elements, but not on the last one, so figure out if this is the first time through
 
@@ -460,7 +464,9 @@ class AirrGeneExpression extends Model
                 }
             }
 
-            header('Content-Type: application/json; charset=utf-8');
+            if (! headers_sent()) {
+                header('Content-Type: application/json; charset=utf-8');
+            }
             $response = AirrUtils::airrHeader('Cell Expression', true);
             $response['Facet'] = self::airrGeneExpressionFacetsResponse($return_list);
             $json = json_encode($response, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
@@ -543,7 +549,9 @@ class AirrGeneExpression extends Model
             $header_fields = array_keys($fields_to_display);
             $written_results = 0;
             if ($response_type == 'json') {
-                header('Content-Type: application/json; charset=utf-8');
+                if (! headers_sent()) {
+                    header('Content-Type: application/json; charset=utf-8');
+                }
                 $response = AirrUtils::AirrHeader('Cell Expression', true);
                 echo '{"Info":';
                 echo json_encode($response['Info'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);

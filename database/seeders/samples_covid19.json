@@ -1,0 +1,1025 @@
+[
+    {
+        "repertoire_id": "64d2a21b8ab142c7479d0f13",
+        "study_id": "PRJNA744851",
+        "study_title": "Minervina et al., SARS-CoV-2 antigen exposure history shapes phenotypes and specificity of memory CD8+ T cells.",
+        "study_type": "Study",
+        "study_type_id": "NCIT:C63536",
+        "study_description": "Major histocompatibility complex multimers were utilized with single-cell RNA sequencing to profile SARS-CoV-2-responsive T cells ex vivo from humans with one, two or three antigen exposures, including vaccination, primary infection and breakthrough infection. ",
+        "inclusion_exclusion_criteria": "A cohort of 55 individuals was selected, 16 of whom had never tested positive for SARS-CoV-2 (N1–N16), and 39 of whom were diagnosed as positive for SARS-CoV-2 with a PCR test and recovered from mild disease (R1–R30, breakthrough B1–B9) during the study period. All individuals in this study received two doses of the Pfizer-BioNTech BNT162b2 mRNA vaccine.",
+        "grants": "This work was funded by American Lebanese Syrian Associated Charities (ALSAC) at St. Jude, the Center for Influenza Vaccine Research for High-Risk Populations (CIVR-HRP; contract no. 75N93019C00052), the St. Jude Center of Excellence for Influenza Research and Surveillance (HHSN272201400006C; 3U01AI144616-02S1, and R01AI136514).",
+        "study_contact": "Paul Thomas, paul.thomas@stjude.org",
+        "collected_by": "Paul Thomas, paul.thomas@stjude.org",
+        "lab_name": "Thomas Lab, Department of Immunology, St. Jude Children’s Research Hospital",
+        "lab_address": "Department of Immunology, St. Jude Children’s Research Hospital, Memphis, TN, USA",
+        "submitted_by": "Anastasia Minervina, Anastasia.Minervina@STJUDE.ORG",
+        "pub_ids": "DOI:10.1038/s41590-022-01184-4",
+        "keywords_study": [
+            "contains_tr",
+            "contains_paired_chain",
+            "contains_schema_cell",
+            "contains_schema_expression",
+            "contains_schema_reactivity"
+        ],
+        "adc_publish_date": "2023-08-08T20:14:19.273218+00:00",
+        "adc_update_date": "2024-12-30T19:35:06.691437+00:00",
+        "subject_id": "R16",
+        "synthetic": false,
+        "species": "Homo sapiens",
+        "species_id": "NCBITAXON:9606",
+        "sex": "female",
+        "age_min": 56,
+        "age_max": 56,
+        "age_unit": "year",
+        "age_unit_id": "UO:0000036",
+        "age_event": "Study enrollment",
+        "ethnicity": "Non-Hispanic",
+        "race": "White, Caucasian",
+        "study_group_description": "inf",
+        "disease_stage": "COVID_convalescent",
+        "genotype": {
+            "mhc_genotype_set": {
+                "mhc_genotype_set_id": "R16_MHC",
+                "mhc_genotype_list": [
+                    {
+                        "mhc_genotype_id": "R16_MHC-I",
+                        "mhc_class": "MHC-I",
+                        "mhc_alleles": [
+                            {
+                                "allele_designation": "HLA-A*02:01",
+                                "gene": {
+                                    "id": "MRO:0000046",
+                                    "label": "HLA-A gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-A*32:01",
+                                "gene": {
+                                    "id": "MRO:0000046",
+                                    "label": "HLA-A gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-B*07:02",
+                                "gene": {
+                                    "id": "MRO:0000047",
+                                    "label": "HLA-B gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-B*51:01",
+                                "gene": {
+                                    "id": "MRO:0000047",
+                                    "label": "HLA-B gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-C*07:02",
+                                "gene": {
+                                    "id": "MRO:0000049",
+                                    "label": "HLA-C gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-C*14:02",
+                                "gene": {
+                                    "id": "MRO:0000049",
+                                    "label": "HLA-C gene"
+                                }
+                            }
+                        ],
+                        "mhc_genotyping_method": "sequence-based"
+                    },
+                    {
+                        "mhc_genotype_id": "R16_MHC-II",
+                        "mhc_class": "MHC-II",
+                        "mhc_alleles": [
+                            {
+                                "allele_designation": "HLA-DPA1*01:03",
+                                "gene": {
+                                    "id": "MRO:0000051",
+                                    "label": "HLA-DPA1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DPA1*01:03",
+                                "gene": {
+                                    "id": "MRO:0000051",
+                                    "label": "HLA-DPA1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DPB1*04:01",
+                                "gene": {
+                                    "id": "MRO:0000052",
+                                    "label": "HLA-DPB1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DPB1*04:01",
+                                "gene": {
+                                    "id": "MRO:0000052",
+                                    "label": "HLA-DPB1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DQA1*01:04",
+                                "gene": {
+                                    "id": "MRO:0000053",
+                                    "label": "HLA-DQA1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DQA1*05:05",
+                                "gene": {
+                                    "id": "MRO:0000053",
+                                    "label": "HLA-DQA1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DQB1*03:01:01:03/03:297/03:01:41",
+                                "gene": {
+                                    "id": "MRO:0000054",
+                                    "label": "HLA-DQB1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DQB1*05:03",
+                                "gene": {
+                                    "id": "MRO:0000054",
+                                    "label": "HLA-DQB1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DRB1*11:01",
+                                "gene": {
+                                    "id": "MRO:0000057",
+                                    "label": "HLA-DRB1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DRB1*14:54",
+                                "gene": {
+                                    "id": "MRO:0000057",
+                                    "label": "HLA-DRB1 gene"
+                                }
+                            }
+                        ],
+                        "mhc_genotyping_method": "sequence-based"
+                    }
+                ]
+            }
+        },
+        "sample_processing_id": "64d2a21b8ab142c7479d0f13",
+        "sample_id": "R16_inf_cell",
+        "sample_type": "peripheral venous puncture",
+        "tissue": "venous blood",
+        "tissue_id": "UBERON:0013756",
+        "collection_time_point_relative": 31,
+        "collection_time_point_relative_unit": "day",
+        "collection_time_point_relative_unit_id": "UO:0000033",
+        "collection_time_point_reference": "post COVID-19 diagnosis",
+        "biomaterial_provider": "SJTRC Study Team, St. Jude Children's Research Hospital",
+        "tissue_processing": "Blood samples were collected in 8-ml CPT tubes and separated within 24 h of collection into cellular and plasma components then aliquoted and frozen.",
+        "cell_subset": "CD8-positive, alpha-beta memory T cell",
+        "cell_subset_id": "CL:0000909",
+        "cell_phenotype": "CD3+ CD8+ dextramer+",
+        "cell_species": "Homo sapiens",
+        "cell_species_id": "NCBITAXON:9606",
+        "single_cell": true,
+        "cells_per_reaction": 1,
+        "cell_storage": true,
+        "cell_quality": "Live cells per Ghost Dye Violet 510 Viability Dye",
+        "cell_processing_protocol": "Cells were stained with 5 µl Fc-block (Human TruStain FcX, BioLegend, 422302) and a cocktail of dextramers for 15 min on ice. After this, a cocktail of fluorescently labeled surface antibodies (2 µl of each: Ghost Dye Violet 510 Viability Dye, Tonbo Biosciences 13-0870-T100; anti-human CD3 FITC-conjugated (BioLegend, 300406, clone UCHT1), anti-human CD8+ BV711-conjugated (BioLegend, 344734, clone SK1)) and TotalSeq-C antibodies (1 µl anti-human CCR7 (BioLegend, 353251), 1 µl anti human CD45RA (BioLegend, 304163)) and 2 µl of TotalSeq-C anti-human hashtag antibodies 1–10 (BioLegend, 394661, 394663, 394665, 394667, 394669, 394671, 394673, 394675, 394677 and 394679) were added. Samples were incubated for 30 min on ice. Single, Live, CD3-positive, CD8-positive, dextramer-positive cells were sorted into RPMI (Gibco) containing 10% FBS and 1% penicillin–streptomycin using a Sony SY3200 cell sorter.",
+        "template_class": "RNA",
+        "library_generation_method": "RT(oligo-dT)+TS(UMI)+PCR",
+        "library_generation_protocol": "Chromium Next GEM Single-Cell 5′ kits v.2 (10x Genomics: 1000265, 1000286, 1000250, 1000215, 1000252 1000190 and 1000080) were used to generate GEX, VDJ and Cite-seq libraries according to the manufacturer’s protocol.",
+        "complete_sequences": "partial",
+        "physical_linkage": "none",
+        "sequencing_platform": "Illumina NovaSeq",
+        "file_type": "fastq",
+        "read_length": 26,
+        "paired_read_length": 90,
+        "data_processing_id": "64d2a21b8ab142c7479d0f13",
+        "primary_annotation": true,
+        "software_versions": "Cell Ranger (v.6.0.0) count pipeline",
+        "data_processing_protocols": "Raw data were processed with Cell Ranger v.6.0.0 (10x Genomics). Three batches were subsequently combined using the aggregate function with default parameters. ",
+        "data_processing_files": [
+            "R16_inf-t-cells.json",
+            " R16_inf-t_gex.json"
+        ],
+        "germline_set_ref": "nan",
+        "_id": "64d2a21b8ab142c7479d0f13",
+        "ir_record_number": null,
+        "ir_curator_count": 2,
+        "ir_updated_at": "2024-12-30T19:35:06.709586+00:00",
+        "ir_created_at": "2023-08-08T20:14:19.273218+00:00",
+        "ir_sequence_count": 0,
+        "ir_annotation_set_metadata_id": "64d2a21b8ab142c7479d0f13",
+        "ir_cell_count": 2,
+        "ir_expression_count": 4084
+    },
+    {
+        "repertoire_id": "64d2a2268ab142c7479d0f2a",
+        "study_id": "PRJNA744851",
+        "study_title": "Minervina et al., SARS-CoV-2 antigen exposure history shapes phenotypes and specificity of memory CD8+ T cells.",
+        "study_type": "Study",
+        "study_type_id": "NCIT:C63536",
+        "study_description": "Major histocompatibility complex multimers were utilized with single-cell RNA sequencing to profile SARS-CoV-2-responsive T cells ex vivo from humans with one, two or three antigen exposures, including vaccination, primary infection and breakthrough infection. ",
+        "inclusion_exclusion_criteria": "A cohort of 55 individuals was selected, 16 of whom had never tested positive for SARS-CoV-2 (N1–N16), and 39 of whom were diagnosed as positive for SARS-CoV-2 with a PCR test and recovered from mild disease (R1–R30, breakthrough B1–B9) during the study period. All individuals in this study received two doses of the Pfizer-BioNTech BNT162b2 mRNA vaccine.",
+        "grants": "This work was funded by American Lebanese Syrian Associated Charities (ALSAC) at St. Jude, the Center for Influenza Vaccine Research for High-Risk Populations (CIVR-HRP; contract no. 75N93019C00052), the St. Jude Center of Excellence for Influenza Research and Surveillance (HHSN272201400006C; 3U01AI144616-02S1, and R01AI136514).",
+        "study_contact": "Paul Thomas, paul.thomas@stjude.org",
+        "collected_by": "Paul Thomas, paul.thomas@stjude.org",
+        "lab_name": "Thomas Lab, Department of Immunology, St. Jude Children’s Research Hospital",
+        "lab_address": "Department of Immunology, St. Jude Children’s Research Hospital, Memphis, TN, USA",
+        "submitted_by": "Anastasia Minervina, Anastasia.Minervina@STJUDE.ORG",
+        "pub_ids": "DOI:10.1038/s41590-022-01184-4",
+        "keywords_study": [
+            "contains_tr",
+            "contains_paired_chain",
+            "contains_schema_cell",
+            "contains_schema_expression",
+            "contains_schema_reactivity"
+        ],
+        "adc_publish_date": "2023-08-08T20:14:30.978484+00:00",
+        "adc_update_date": "2024-12-30T19:54:47.392478+00:00",
+        "subject_id": "R28",
+        "synthetic": false,
+        "species": "Homo sapiens",
+        "species_id": "NCBITAXON:9606",
+        "sex": "female",
+        "age_min": 41,
+        "age_max": 41,
+        "age_unit": "year",
+        "age_unit_id": "UO:0000036",
+        "age_event": "Study enrollment",
+        "ethnicity": "Non-Hispanic",
+        "race": "White, Caucasian",
+        "study_group_description": "inf_vax2",
+        "immunogen": "Pfizer-BioNTech BNT162b2 mRNA vaccine",
+        "genotype": {
+            "mhc_genotype_set": {
+                "mhc_genotype_set_id": "R28_MHC",
+                "mhc_genotype_list": [
+                    {
+                        "mhc_genotype_id": "R28_MHC-I",
+                        "mhc_class": "MHC-I",
+                        "mhc_alleles": [
+                            {
+                                "allele_designation": "HLA-A*02:01",
+                                "gene": {
+                                    "id": "MRO:0000046",
+                                    "label": "HLA-A gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-A*02:01",
+                                "gene": {
+                                    "id": "MRO:0000046",
+                                    "label": "HLA-A gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-B*07:02",
+                                "gene": {
+                                    "id": "MRO:0000047",
+                                    "label": "HLA-B gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-B*15:18",
+                                "gene": {
+                                    "id": "MRO:0000047",
+                                    "label": "HLA-B gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-C*07:02",
+                                "gene": {
+                                    "id": "MRO:0000049",
+                                    "label": "HLA-C gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-C*07:04",
+                                "gene": {
+                                    "id": "MRO:0000049",
+                                    "label": "HLA-C gene"
+                                }
+                            }
+                        ],
+                        "mhc_genotyping_method": "sequence-based"
+                    },
+                    {
+                        "mhc_genotype_id": "R28_MHC-II",
+                        "mhc_class": "MHC-II",
+                        "mhc_alleles": [
+                            {
+                                "allele_designation": "HLA-DPA1*01:03",
+                                "gene": {
+                                    "id": "MRO:0000051",
+                                    "label": "HLA-DPA1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DPA1*01:04",
+                                "gene": {
+                                    "id": "MRO:0000051",
+                                    "label": "HLA-DPA1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DPB1*04:01",
+                                "gene": {
+                                    "id": "MRO:0000052",
+                                    "label": "HLA-DPB1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DPB1*15:01",
+                                "gene": {
+                                    "id": "MRO:0000052",
+                                    "label": "HLA-DPB1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DQA1*03:01",
+                                "gene": {
+                                    "id": "MRO:0000053",
+                                    "label": "HLA-DQA1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DQA1*03:03",
+                                "gene": {
+                                    "id": "MRO:0000053",
+                                    "label": "HLA-DQA1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DQB1*03:01:01:01/03:01:01:10/03:01:01:20/03:01:43/03:276N/03:01:41",
+                                "gene": {
+                                    "id": "MRO:0000054",
+                                    "label": "HLA-DQB1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DQB1*03:02:01:02/03:289",
+                                "gene": {
+                                    "id": "MRO:0000054",
+                                    "label": "HLA-DQB1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DRB1*04:01",
+                                "gene": {
+                                    "id": "MRO:0000057",
+                                    "label": "HLA-DRB1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DRB1*04:04",
+                                "gene": {
+                                    "id": "MRO:0000057",
+                                    "label": "HLA-DRB1 gene"
+                                }
+                            }
+                        ],
+                        "mhc_genotyping_method": "sequence-based"
+                    }
+                ]
+            }
+        },
+        "sample_processing_id": "64d2a2268ab142c7479d0f2a",
+        "sample_id": "R28_inf_vax2_cell",
+        "sample_type": "peripheral venous puncture",
+        "tissue": "venous blood",
+        "tissue_id": "UBERON:0013756",
+        "collection_time_point_relative": 71,
+        "collection_time_point_relative_unit": "day",
+        "collection_time_point_relative_unit_id": "UO:0000033",
+        "collection_time_point_reference": "post second vaccination",
+        "biomaterial_provider": "SJTRC Study Team, St. Jude Children's Research Hospital",
+        "tissue_processing": "Blood samples were collected in 8-ml CPT tubes and separated within 24 h of collection into cellular and plasma components then aliquoted and frozen.",
+        "cell_subset": "CD8-positive, alpha-beta memory T cell",
+        "cell_subset_id": "CL:0000909",
+        "cell_phenotype": "CD3+ CD8+ dextramer+",
+        "cell_species": "Homo sapiens",
+        "cell_species_id": "NCBITAXON:9606",
+        "single_cell": true,
+        "cells_per_reaction": 1,
+        "cell_storage": true,
+        "cell_quality": "Live cells per Ghost Dye Violet 510 Viability Dye",
+        "cell_processing_protocol": "Cells were stained with 5 µl Fc-block (Human TruStain FcX, BioLegend, 422302) and a cocktail of dextramers for 15 min on ice. After this, a cocktail of fluorescently labeled surface antibodies (2 µl of each: Ghost Dye Violet 510 Viability Dye, Tonbo Biosciences 13-0870-T100; anti-human CD3 FITC-conjugated (BioLegend, 300406, clone UCHT1), anti-human CD8+ BV711-conjugated (BioLegend, 344734, clone SK1)) and TotalSeq-C antibodies (1 µl anti-human CCR7 (BioLegend, 353251), 1 µl anti human CD45RA (BioLegend, 304163)) and 2 µl of TotalSeq-C anti-human hashtag antibodies 1–10 (BioLegend, 394661, 394663, 394665, 394667, 394669, 394671, 394673, 394675, 394677 and 394679) were added. Samples were incubated for 30 min on ice. Single, Live, CD3-positive, CD8-positive, dextramer-positive cells were sorted into RPMI (Gibco) containing 10% FBS and 1% penicillin–streptomycin using a Sony SY3200 cell sorter.",
+        "template_class": "RNA",
+        "library_generation_method": "RT(oligo-dT)+TS(UMI)+PCR",
+        "library_generation_protocol": "Chromium Next GEM Single-Cell 5′ kits v.2 (10x Genomics: 1000265, 1000286, 1000250, 1000215, 1000252 1000190 and 1000080) were used to generate GEX, VDJ and Cite-seq libraries according to the manufacturer’s protocol.",
+        "complete_sequences": "partial",
+        "physical_linkage": "none",
+        "sequencing_platform": "Illumina NovaSeq",
+        "file_type": "fastq",
+        "read_length": 26,
+        "paired_read_length": 90,
+        "data_processing_id": "64d2a2268ab142c7479d0f2a",
+        "primary_annotation": true,
+        "software_versions": "Cell Ranger (v.6.0.0) count pipeline",
+        "data_processing_protocols": "Raw data were processed with Cell Ranger v.6.0.0 (10x Genomics). Three batches were subsequently combined using the aggregate function with default parameters. ",
+        "data_processing_files": [
+            "R28_inf_vax2-t-cells.json",
+            " R28_inf_vax2-t_gex.json"
+        ],
+        "germline_set_ref": "nan",
+        "_id": "64d2a2268ab142c7479d0f2a",
+        "ir_record_number": null,
+        "ir_curator_count": 2,
+        "ir_updated_at": "2024-12-30T19:54:47.420330+00:00",
+        "ir_created_at": "2023-08-08T20:14:30.978484+00:00",
+        "ir_sequence_count": 0,
+        "ir_annotation_set_metadata_id": "64d2a2268ab142c7479d0f2a",
+        "ir_cell_count": 2,
+        "ir_expression_count": 1779
+    },
+    {
+        "repertoire_id": "64bad40f836b6492baa1b746",
+        "study_id": "PRJNA744851",
+        "study_title": "Minervina et al., SARS-CoV-2 antigen exposure history shapes phenotypes and specificity of memory CD8+ T cells.",
+        "study_type": "Study",
+        "study_type_id": "NCIT:C63536",
+        "study_description": "Major histocompatibility complex multimers were utilized with single-cell RNA sequencing to profile SARS-CoV-2-responsive T cells ex vivo from humans with one, two or three antigen exposures, including vaccination, primary infection and breakthrough infection. ",
+        "inclusion_exclusion_criteria": "A cohort of 55 individuals was selected, 16 of whom had never tested positive for SARS-CoV-2 (N1–N16), and 39 of whom were diagnosed as positive for SARS-CoV-2 with a PCR test and recovered from mild disease (R1–R30, breakthrough B1–B9) during the study period. All individuals in this study received two doses of the Pfizer-BioNTech BNT162b2 mRNA vaccine.",
+        "grants": "This work was funded by American Lebanese Syrian Associated Charities (ALSAC) at St. Jude, the Center for Influenza Vaccine Research for High-Risk Populations (CIVR-HRP; contract no. 75N93019C00052), the St. Jude Center of Excellence for Influenza Research and Surveillance (HHSN272201400006C; 3U01AI144616-02S1, and R01AI136514).",
+        "study_contact": "Paul Thomas, paul.thomas@stjude.org",
+        "collected_by": "Paul Thomas, paul.thomas@stjude.org",
+        "lab_name": "Thomas Lab, Department of Immunology, St. Jude Children’s Research Hospital",
+        "lab_address": "Department of Immunology, St. Jude Children’s Research Hospital, Memphis, TN, USA",
+        "submitted_by": "Anastasia Minervina, Anastasia.Minervina@STJUDE.ORG",
+        "pub_ids": "DOI:10.1038/s41590-022-01184-4",
+        "keywords_study": [
+            "contains_tr",
+            "contains_paired_chain",
+            "contains_schema_rearrangement"
+        ],
+        "adc_publish_date": "2023-07-21T18:53:03.279860+00:00",
+        "adc_update_date": "2024-12-30T19:34:02.339670+00:00",
+        "subject_id": "R16",
+        "synthetic": false,
+        "species": "Homo sapiens",
+        "species_id": "NCBITAXON:9606",
+        "sex": "female",
+        "age_min": 56,
+        "age_max": 56,
+        "age_unit": "year",
+        "age_unit_id": "UO:0000036",
+        "age_event": "Study enrollment",
+        "ethnicity": "Non-Hispanic",
+        "race": "White, Caucasian",
+        "study_group_description": "inf",
+        "disease_stage": "COVID_convalescent",
+        "genotype": {
+            "mhc_genotype_set": {
+                "mhc_genotype_set_id": "R16_MHC",
+                "mhc_genotype_list": [
+                    {
+                        "mhc_genotype_id": "R16_MHC-I",
+                        "mhc_class": "MHC-I",
+                        "mhc_alleles": [
+                            {
+                                "allele_designation": "HLA-A*02:01",
+                                "gene": {
+                                    "id": "MRO:0000046",
+                                    "label": "HLA-A gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-A*32:01",
+                                "gene": {
+                                    "id": "MRO:0000046",
+                                    "label": "HLA-A gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-B*07:02",
+                                "gene": {
+                                    "id": "MRO:0000047",
+                                    "label": "HLA-B gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-B*51:01",
+                                "gene": {
+                                    "id": "MRO:0000047",
+                                    "label": "HLA-B gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-C*07:02",
+                                "gene": {
+                                    "id": "MRO:0000049",
+                                    "label": "HLA-C gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-C*14:02",
+                                "gene": {
+                                    "id": "MRO:0000049",
+                                    "label": "HLA-C gene"
+                                }
+                            }
+                        ],
+                        "mhc_genotyping_method": "sequence-based"
+                    },
+                    {
+                        "mhc_genotype_id": "R16_MHC-II",
+                        "mhc_class": "MHC-II",
+                        "mhc_alleles": [
+                            {
+                                "allele_designation": "HLA-DPA1*01:03",
+                                "gene": {
+                                    "id": "MRO:0000051",
+                                    "label": "HLA-DPA1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DPA1*01:03",
+                                "gene": {
+                                    "id": "MRO:0000051",
+                                    "label": "HLA-DPA1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DPB1*04:01",
+                                "gene": {
+                                    "id": "MRO:0000052",
+                                    "label": "HLA-DPB1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DPB1*04:01",
+                                "gene": {
+                                    "id": "MRO:0000052",
+                                    "label": "HLA-DPB1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DQA1*01:04",
+                                "gene": {
+                                    "id": "MRO:0000053",
+                                    "label": "HLA-DQA1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DQA1*05:05",
+                                "gene": {
+                                    "id": "MRO:0000053",
+                                    "label": "HLA-DQA1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DQB1*03:01:01:03/03:297/03:01:41",
+                                "gene": {
+                                    "id": "MRO:0000054",
+                                    "label": "HLA-DQB1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DQB1*05:03",
+                                "gene": {
+                                    "id": "MRO:0000054",
+                                    "label": "HLA-DQB1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DRB1*11:01",
+                                "gene": {
+                                    "id": "MRO:0000057",
+                                    "label": "HLA-DRB1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DRB1*14:54",
+                                "gene": {
+                                    "id": "MRO:0000057",
+                                    "label": "HLA-DRB1 gene"
+                                }
+                            }
+                        ],
+                        "mhc_genotyping_method": "sequence-based"
+                    }
+                ]
+            }
+        },
+        "sample_processing_id": "64bad40f836b6492baa1b746",
+        "sample_id": "R16_inf_tra",
+        "sample_type": "peripheral venous puncture",
+        "tissue": "venous blood",
+        "tissue_id": "UBERON:0013756",
+        "collection_time_point_relative": 31,
+        "collection_time_point_relative_unit": "day",
+        "collection_time_point_relative_unit_id": "UO:0000033",
+        "collection_time_point_reference": "post COVID-19 diagnosis",
+        "biomaterial_provider": "SJTRC Study Team, St. Jude Children's Research Hospital",
+        "tissue_processing": "Blood samples were collected in 8-ml CPT tubes and separated within 24 h of collection into cellular and plasma components then aliquoted and frozen.",
+        "cell_subset": "CD8-positive, alpha-beta memory T cell",
+        "cell_subset_id": "CL:0000909",
+        "cell_phenotype": "CD3+ CD8+ dextramer+",
+        "cell_species": "Homo sapiens",
+        "cell_species_id": "NCBITAXON:9606",
+        "single_cell": true,
+        "cells_per_reaction": 1,
+        "cell_storage": true,
+        "cell_quality": "Live cells per Ghost Dye Violet 510 Viability Dye",
+        "cell_processing_protocol": "Cells were stained with 5 µl Fc-block (Human TruStain FcX, BioLegend, 422302) and a cocktail of dextramers for 15 min on ice. After this, a cocktail of fluorescently labeled surface antibodies (2 µl of each: Ghost Dye Violet 510 Viability Dye, Tonbo Biosciences 13-0870-T100; anti-human CD3 FITC-conjugated (BioLegend, 300406, clone UCHT1), anti-human CD8+ BV711-conjugated (BioLegend, 344734, clone SK1)) and TotalSeq-C antibodies (1 µl anti-human CCR7 (BioLegend, 353251), 1 µl anti human CD45RA (BioLegend, 304163)) and 2 µl of TotalSeq-C anti-human hashtag antibodies 1–10 (BioLegend, 394661, 394663, 394665, 394667, 394669, 394671, 394673, 394675, 394677 and 394679) were added. Samples were incubated for 30 min on ice. Single, Live, CD3-positive, CD8-positive, dextramer-positive cells were sorted into RPMI (Gibco) containing 10% FBS and 1% penicillin–streptomycin using a Sony SY3200 cell sorter.",
+        "template_class": "RNA",
+        "library_generation_method": "RT(oligo-dT)+TS(UMI)+PCR",
+        "library_generation_protocol": "Chromium Next GEM Single-Cell 5′ kits v.2 (10x Genomics: 1000265, 1000286, 1000250, 1000215, 1000252 1000190 and 1000080) were used to generate GEX, VDJ and Cite-seq libraries according to the manufacturer’s protocol.",
+        "pcr_target_locus": "TRA",
+        "reverse_pcr_primer_target_location": "TRBC, +52",
+        "complete_sequences": "complete+untemplated",
+        "physical_linkage": "none",
+        "sequencing_platform": "Illumina NovaSeq",
+        "file_type": "fastq",
+        "read_length": 26,
+        "paired_read_length": 90,
+        "data_processing_id": "64bad40f836b6492baa1b746",
+        "primary_annotation": true,
+        "software_versions": "Cell Ranger (v.6.0.0) vdj pipeline",
+        "data_processing_protocols": "Cells were assigned to donors using a combination of hashing antibody and dextramer barcode. TCRα and TCRβ sequences were assembled from aggregated VDJ-enriched libraries using the Cell Ranger (v.6.0.0) vdj pipeline. For each cell we assigned the TCRβ and TCRα chains with the largest UMI count. ",
+        "data_processing_files": [
+            "R16_inf_tra.tsv"
+        ],
+        "germline_set_ref": "nan",
+        "_id": "64bad40f836b6492baa1b746",
+        "ir_record_number": null,
+        "ir_curator_count": 2,
+        "ir_updated_at": "2024-12-30T19:34:02.354591+00:00",
+        "ir_created_at": "2023-07-21T18:53:03.279860+00:00",
+        "ir_sequence_count": 2,
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b746"
+    },
+    {
+        "repertoire_id": "64bad40f836b6492baa1b747",
+        "study_id": "PRJNA744851",
+        "study_title": "Minervina et al., SARS-CoV-2 antigen exposure history shapes phenotypes and specificity of memory CD8+ T cells.",
+        "study_type": "Study",
+        "study_type_id": "NCIT:C63536",
+        "study_description": "Major histocompatibility complex multimers were utilized with single-cell RNA sequencing to profile SARS-CoV-2-responsive T cells ex vivo from humans with one, two or three antigen exposures, including vaccination, primary infection and breakthrough infection. ",
+        "inclusion_exclusion_criteria": "A cohort of 55 individuals was selected, 16 of whom had never tested positive for SARS-CoV-2 (N1–N16), and 39 of whom were diagnosed as positive for SARS-CoV-2 with a PCR test and recovered from mild disease (R1–R30, breakthrough B1–B9) during the study period. All individuals in this study received two doses of the Pfizer-BioNTech BNT162b2 mRNA vaccine.",
+        "grants": "This work was funded by American Lebanese Syrian Associated Charities (ALSAC) at St. Jude, the Center for Influenza Vaccine Research for High-Risk Populations (CIVR-HRP; contract no. 75N93019C00052), the St. Jude Center of Excellence for Influenza Research and Surveillance (HHSN272201400006C; 3U01AI144616-02S1, and R01AI136514).",
+        "study_contact": "Paul Thomas, paul.thomas@stjude.org",
+        "collected_by": "Paul Thomas, paul.thomas@stjude.org",
+        "lab_name": "Thomas Lab, Department of Immunology, St. Jude Children’s Research Hospital",
+        "lab_address": "Department of Immunology, St. Jude Children’s Research Hospital, Memphis, TN, USA",
+        "submitted_by": "Anastasia Minervina, Anastasia.Minervina@STJUDE.ORG",
+        "pub_ids": "DOI:10.1038/s41590-022-01184-4",
+        "keywords_study": [
+            "contains_tr",
+            "contains_paired_chain",
+            "contains_schema_rearrangement"
+        ],
+        "adc_publish_date": "2023-07-21T18:53:03.597999+00:00",
+        "adc_update_date": "2024-12-30T19:34:18.515403+00:00",
+        "subject_id": "R16",
+        "synthetic": false,
+        "species": "Homo sapiens",
+        "species_id": "NCBITAXON:9606",
+        "sex": "female",
+        "age_min": 56,
+        "age_max": 56,
+        "age_unit": "year",
+        "age_unit_id": "UO:0000036",
+        "age_event": "Study enrollment",
+        "ethnicity": "Non-Hispanic",
+        "race": "White, Caucasian",
+        "study_group_description": "inf",
+        "disease_stage": "COVID_convalescent",
+        "genotype": {
+            "mhc_genotype_set": {
+                "mhc_genotype_set_id": "R16_MHC",
+                "mhc_genotype_list": [
+                    {
+                        "mhc_genotype_id": "R16_MHC-I",
+                        "mhc_class": "MHC-I",
+                        "mhc_alleles": [
+                            {
+                                "allele_designation": "HLA-A*02:01",
+                                "gene": {
+                                    "id": "MRO:0000046",
+                                    "label": "HLA-A gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-A*32:01",
+                                "gene": {
+                                    "id": "MRO:0000046",
+                                    "label": "HLA-A gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-B*07:02",
+                                "gene": {
+                                    "id": "MRO:0000047",
+                                    "label": "HLA-B gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-B*51:01",
+                                "gene": {
+                                    "id": "MRO:0000047",
+                                    "label": "HLA-B gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-C*07:02",
+                                "gene": {
+                                    "id": "MRO:0000049",
+                                    "label": "HLA-C gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-C*14:02",
+                                "gene": {
+                                    "id": "MRO:0000049",
+                                    "label": "HLA-C gene"
+                                }
+                            }
+                        ],
+                        "mhc_genotyping_method": "sequence-based"
+                    },
+                    {
+                        "mhc_genotype_id": "R16_MHC-II",
+                        "mhc_class": "MHC-II",
+                        "mhc_alleles": [
+                            {
+                                "allele_designation": "HLA-DPA1*01:03",
+                                "gene": {
+                                    "id": "MRO:0000051",
+                                    "label": "HLA-DPA1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DPA1*01:03",
+                                "gene": {
+                                    "id": "MRO:0000051",
+                                    "label": "HLA-DPA1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DPB1*04:01",
+                                "gene": {
+                                    "id": "MRO:0000052",
+                                    "label": "HLA-DPB1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DPB1*04:01",
+                                "gene": {
+                                    "id": "MRO:0000052",
+                                    "label": "HLA-DPB1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DQA1*01:04",
+                                "gene": {
+                                    "id": "MRO:0000053",
+                                    "label": "HLA-DQA1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DQA1*05:05",
+                                "gene": {
+                                    "id": "MRO:0000053",
+                                    "label": "HLA-DQA1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DQB1*03:01:01:03/03:297/03:01:41",
+                                "gene": {
+                                    "id": "MRO:0000054",
+                                    "label": "HLA-DQB1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DQB1*05:03",
+                                "gene": {
+                                    "id": "MRO:0000054",
+                                    "label": "HLA-DQB1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DRB1*11:01",
+                                "gene": {
+                                    "id": "MRO:0000057",
+                                    "label": "HLA-DRB1 gene"
+                                }
+                            },
+                            {
+                                "allele_designation": "HLA-DRB1*14:54",
+                                "gene": {
+                                    "id": "MRO:0000057",
+                                    "label": "HLA-DRB1 gene"
+                                }
+                            }
+                        ],
+                        "mhc_genotyping_method": "sequence-based"
+                    }
+                ]
+            }
+        },
+        "sample_processing_id": "64bad40f836b6492baa1b747",
+        "sample_id": "R16_inf_trb",
+        "sample_type": "peripheral venous puncture",
+        "tissue": "venous blood",
+        "tissue_id": "UBERON:0013756",
+        "collection_time_point_relative": 31,
+        "collection_time_point_relative_unit": "day",
+        "collection_time_point_relative_unit_id": "UO:0000033",
+        "collection_time_point_reference": "post COVID-19 diagnosis",
+        "biomaterial_provider": "SJTRC Study Team, St. Jude Children's Research Hospital",
+        "tissue_processing": "Blood samples were collected in 8-ml CPT tubes and separated within 24 h of collection into cellular and plasma components then aliquoted and frozen.",
+        "cell_subset": "CD8-positive, alpha-beta memory T cell",
+        "cell_subset_id": "CL:0000909",
+        "cell_phenotype": "CD3+ CD8+ dextramer+",
+        "cell_species": "Homo sapiens",
+        "cell_species_id": "NCBITAXON:9606",
+        "single_cell": true,
+        "cells_per_reaction": 1,
+        "cell_storage": true,
+        "cell_quality": "Live cells per Ghost Dye Violet 510 Viability Dye",
+        "cell_processing_protocol": "Cells were stained with 5 µl Fc-block (Human TruStain FcX, BioLegend, 422302) and a cocktail of dextramers for 15 min on ice. After this, a cocktail of fluorescently labeled surface antibodies (2 µl of each: Ghost Dye Violet 510 Viability Dye, Tonbo Biosciences 13-0870-T100; anti-human CD3 FITC-conjugated (BioLegend, 300406, clone UCHT1), anti-human CD8+ BV711-conjugated (BioLegend, 344734, clone SK1)) and TotalSeq-C antibodies (1 µl anti-human CCR7 (BioLegend, 353251), 1 µl anti human CD45RA (BioLegend, 304163)) and 2 µl of TotalSeq-C anti-human hashtag antibodies 1–10 (BioLegend, 394661, 394663, 394665, 394667, 394669, 394671, 394673, 394675, 394677 and 394679) were added. Samples were incubated for 30 min on ice. Single, Live, CD3-positive, CD8-positive, dextramer-positive cells were sorted into RPMI (Gibco) containing 10% FBS and 1% penicillin–streptomycin using a Sony SY3200 cell sorter.",
+        "template_class": "RNA",
+        "library_generation_method": "RT(oligo-dT)+TS(UMI)+PCR",
+        "library_generation_protocol": "Chromium Next GEM Single-Cell 5′ kits v.2 (10x Genomics: 1000265, 1000286, 1000250, 1000215, 1000252 1000190 and 1000080) were used to generate GEX, VDJ and Cite-seq libraries according to the manufacturer’s protocol.",
+        "pcr_target_locus": "TRB",
+        "reverse_pcr_primer_target_location": "TRBC, +52",
+        "complete_sequences": "complete+untemplated",
+        "physical_linkage": "none",
+        "sequencing_platform": "Illumina NovaSeq",
+        "file_type": "fastq",
+        "read_length": 26,
+        "paired_read_length": 90,
+        "data_processing_id": "64bad40f836b6492baa1b747",
+        "primary_annotation": true,
+        "software_versions": "Cell Ranger (v.6.0.0) vdj pipeline",
+        "data_processing_protocols": "Cells were assigned to donors using a combination of hashing antibody and dextramer barcode. TCRα and TCRβ sequences were assembled from aggregated VDJ-enriched libraries using the Cell Ranger (v.6.0.0) vdj pipeline. For each cell we assigned the TCRβ and TCRα chains with the largest UMI count. ",
+        "data_processing_files": [
+            "R16_inf_trb.tsv"
+        ],
+        "germline_set_ref": "nan",
+        "_id": "64bad40f836b6492baa1b747",
+        "ir_record_number": null,
+        "ir_curator_count": 2,
+        "ir_updated_at": "2024-12-30T19:34:18.535413+00:00",
+        "ir_created_at": "2023-07-21T18:53:03.597999+00:00",
+        "ir_sequence_count": 2,
+        "ir_annotation_set_metadata_id": "64bad40f836b6492baa1b747"
+    },
+    {
+        "repertoire_id": "PRJCA002413-LRS1-IG-CLONE",
+        "study_id": "PRJCA002413",
+        "study_title": "Wen et al., Immune cell profiling of COVID-19 patients in the recovery stage by single-cell sequencing",
+        "study_type": "Case-Control Study",
+        "study_type_id": "NCIT:C15197",
+        "study_description": "An inflammatory immune signature in the early recovery stage of COVID-19 suggests patients are still vulnerable after hospital discharge.",
+        "inclusion_exclusion_criteria": "Include: COVID",
+        "grants": "National Natural Science Foundation of China, award number 81722034, 81670015, 81830054, 81530028, 91953122, 31871326, 81721003, 81988101; Ministry of Science and Technology Key Program, award number 2018ZX09101002, 2017ZX100203205; Shanghai Pujiang Program, award number 2019PJD059; Guangdong Natural Science Funds for Distinguished Young Scholar, award number 2016A030306006, 2020B1515020057",
+        "study_contact": "Hongyang Wang, hywangk@vip.sina.com",
+        "collected_by": "xiaochuanle@126.com, cw0226@foxmail.com, hywangk@vip.sina.com",
+        "lab_name": "National Center for Liver Cancer, Second Military Medical University",
+        "lab_address": "Second Military Medical University, 200438 Shanghai, China",
+        "submitted_by": "Chuanle Xiao, xiaochuanle@126.com",
+        "pub_ids": "PMID:32377375",
+        "keywords_study": [
+            "contains_schema_clone",
+            "contains_paired_chain"
+        ],
+        "adc_publish_date": "2022-10-27T20:57:18.356151+00:00",
+        "adc_update_date": "2025-05-03T00:11:19.698Z",
+        "subject_id": "LRS1",
+        "synthetic": false,
+        "species": "Homo sapiens",
+        "species_id": "NCBITAXON:9606",
+        "sex": "male",
+        "age_min": 30,
+        "age_max": 80,
+        "age_unit": "year",
+        "age_unit_id": "UO:0000036",
+        "age_event": "Sample Collection",
+        "study_group_description": "Case",
+        "disease_diagnosis": "COVID-19",
+        "disease_diagnosis_id": "DOID:0080600",
+        "disease_stage": "COVID_late_recovery",
+        "prior_therapies": "Oseltamivir, Methylprednisolone",
+        "medical_history": "hypertension, coronary heart disease",
+        "genotype": {
+            "receptor_genotype_set": {
+                "receptor_genotype_set_id": null,
+                "genotype_class_list": [
+                    {
+                        "receptor_genotype_id": null,
+                        "locus": null,
+                        "documented_alleles": [
+                            {
+                                "label": null,
+                                "germline_set_ref": null,
+                                "phasing": null
+                            }
+                        ],
+                        "undocumented_alleles": [
+                            {
+                                "allele_name": null,
+                                "sequence": null,
+                                "phasing": null
+                            }
+                        ],
+                        "deleted_genes": [
+                            {
+                                "label": null,
+                                "germline_set_ref": null,
+                                "phasing": null
+                            }
+                        ],
+                        "inference_process": null
+                    }
+                ]
+            },
+            "mhc_genotype_set": {
+                "mhc_genotype_set_id": null,
+                "mhc_genotype_list": [
+                    {
+                        "mhc_genotype_id": null,
+                        "mhc_class": null,
+                        "mhc_alleles": [
+                            {
+                                "allele_designation": null,
+                                "gene": {
+                                    "label": null,
+                                    "id": null
+                                },
+                                "reference_set_ref": null
+                            }
+                        ],
+                        "mhc_genotyping_method": null
+                    }
+                ]
+            }
+        },
+        "sample_processing_id": "PRJCA002413-LRS1-IG-CLONE",
+        "sample_id": "LRS1",
+        "sample_type": "peripheral venous puncture",
+        "tissue": "venous blood",
+        "tissue_id": "UBERON:0013756",
+        "collection_time_point_relative": 14,
+        "collection_time_point_relative_unit": "day",
+        "collection_time_point_relative_unit_id": "UO:0000033",
+        "collection_time_point_reference": "More than N days after first negative COVID-19 test",
+        "biomaterial_provider": "Wuhan Hankou Hospital China",
+        "tissue_processing": "PBMCs isolated from heparinized venous blood using Ficoll-Hypaque density solution; cell viability exceeded 80%",
+        "cell_subset": "B cell",
+        "cell_subset_id": "CL:0000236",
+        "cell_species": "Homo sapiens",
+        "cell_species_id": "NCBITAXON:9606",
+        "single_cell": true,
+        "cell_number": 221,
+        "cells_per_reaction": 1,
+        "cell_storage": false,
+        "cell_quality": "Viability exceeded 80%",
+        "template_class": "RNA",
+        "library_generation_method": "RT(oligo-dT)+TS(UMI)+PCR",
+        "library_generation_protocol": "Single-cell suspensions of samples were converted to barcoded scRNA-seq libraries using the Chromium Single Cell 5′ Library and Gel Bead Kit v2 (PN-120237), Multiplex Kit, and Chip Kit (10x Genomics). Full-length TCR/BCR V(D)J segments were enriched from amplified cDNA from 5′ libraries via PCR amplification using a Chromium Single-Cell V(D)J Enrichment kit (10x Genomics) according to the manufacturer’s protocol.",
+        "pcr_target_locus": "IGH",
+        "reverse_pcr_primer_target_location": "IGHA, +160; IGHD, +102; IGHE, +133; IGHG, +162; IGHM, +71",
+        "complete_sequences": "complete+untemplated",
+        "physical_linkage": "none",
+        "sequencing_platform": "Illumina NovaSeq 6000",
+        "sequencing_data_id": "CRR126627, CRR126628, CRR126629, CRR126630",
+        "file_type": "fastq",
+        "filename": "CRR126627_f1.fastq.gz, CRR126628_f1.fastq.gz, CRR126629_f1.fastq.gz, CRR126630_f1.fastq.gz",
+        "read_length": 150,
+        "paired_filename": "CRR126627_r2.fastq.gz, CRR126628_r2.fastq.gz, CRR126629_r2.fastq.gz, CRR126630_r2.fastq.gz",
+        "paired_read_length": 150,
+        "data_processing_id": "PRJCA002413-LRS1",
+        "primary_annotation": true,
+        "software_versions": "Cell Ranger multi pipeline (v.6.0.1)",
+        "data_processing_protocols": "Processing by iReceptor: To create AIRR Clone files, script 10x-vdj2clone.py was run on the split TRB or IGH rearrangements",
+        "data_processing_files": [
+            "LRS1-vdj_igh-clones.json"
+        ],
+        "germline_database": "IMGT based V(D)J reference built with cellranger (v.6.0.1.) fetch-imgt and mkvdjref, built 2021-06-01",
+        "germline_set_ref": "nan",
+        "_id": "635af0ae3891ed552fe4dcd0",
+        "ir_record_number": null,
+        "ir_cell_storage": null,
+        "ir_curator_count": 129,
+        "ir_sra_run_id": "CRR126627, CRR126628, CRR126629, CRR126630",
+        "ir_library_source": null,
+        "ir_rearrangement_tool": null,
+        "ir_rearrangement_file_name": null,
+        "ir_ancillary_rearrangement_file_name": null,
+        "ir_rearrangement_number": null,
+        "ir_updated_at": "2022-11-11T00:34:14.595630",
+        "ir_created_at": "2022-10-27T20:57:18.356151+00:00",
+        "ir_sequence_count": 0,
+        "ir_annotation_set_metadata_id": "635af0ae3891ed552fe4dcd0",
+        "ir_clone_count": 129
+    }
+]
