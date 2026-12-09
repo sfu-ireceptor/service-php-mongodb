@@ -268,7 +268,7 @@ class AirrApiController extends Controller
         if (AirrUtils::cloneQueryOptimizable($params, JSON_OBJECT_AS_ARRAY)) {
             return response()->streamDownload(function () use ($params) {
                 AirrClone::airrOptimizedCloneRequest($params, JSON_OBJECT_AS_ARRAY);
-            });
+            }, null, $this->streamHeaders($params));
         } else {
             $l = AirrClone::airrCloneRequest($params, JSON_OBJECT_AS_ARRAY);
             switch ($l) {
@@ -322,7 +322,7 @@ class AirrApiController extends Controller
                         //$response['result'] = Sequence::airrRearrangementResponse($l);
                         return response()->streamDownload(function () use ($l, $response_type, $params) {
                             AirrClone::airrCloneResponse($l, $response_type, $params);
-                        });
+                        }, null, $this->streamHeaders($params));
                     }
                     break;
             }
@@ -368,7 +368,7 @@ class AirrApiController extends Controller
         if (AirrUtils::cellQueryOptimizable($params, JSON_OBJECT_AS_ARRAY)) {
             return response()->streamDownload(function () use ($params) {
                 AirrCell::airrOptimizedCellRequest($params, JSON_OBJECT_AS_ARRAY);
-            });
+            }, null, $this->streamHeaders($params));
         } else {
             $l = AirrCell::airrCellRequest($params, JSON_OBJECT_AS_ARRAY);
             switch ($l) {
@@ -422,7 +422,7 @@ class AirrApiController extends Controller
                         //$response['result'] = Sequence::airrRearrangementResponse($l);
                         return response()->streamDownload(function () use ($l, $response_type, $params) {
                             AirrCell::airrCellResponse($l, $response_type, $params);
-                        });
+                        }, null, $this->streamHeaders($params));
                     }
                     break;
             }
@@ -454,7 +454,7 @@ class AirrApiController extends Controller
         if (AirrUtils::geneExpressionQueryOptimizable($params, JSON_OBJECT_AS_ARRAY)) {
             return response()->streamDownload(function () use ($params) {
                 AirrGeneExpression::airrOptimizedGeneExpressionRequest($params, JSON_OBJECT_AS_ARRAY);
-            });
+            }, null, $this->streamHeaders($params));
         } else {
             $l = AirrGeneExpression::airrGeneExpressionRequest($params, JSON_OBJECT_AS_ARRAY);
             switch ($l) {
@@ -508,7 +508,7 @@ class AirrApiController extends Controller
                         //$response['result'] = Sequence::airrRearrangementResponse($l);
                         return response()->streamDownload(function () use ($l, $response_type, $params) {
                             AirrGeneExpression::airrGeneExpressionResponse($l, $response_type, $params);
-                        });
+                        }, null, $this->streamHeaders($params));
                     }
                     break;
             }
@@ -540,7 +540,7 @@ class AirrApiController extends Controller
         if (AirrUtils::receptorQueryOptimizable($params, JSON_OBJECT_AS_ARRAY)) {
             return response()->streamDownload(function () use ($params) {
                 AirrReceptor::airrOptimizedReceptorRequest($params, JSON_OBJECT_AS_ARRAY);
-            });
+            }, null, $this->streamHeaders($params));
         } else {
             $l = AirrReceptor::airrReceptorRequest($params, JSON_OBJECT_AS_ARRAY);
             switch ($l) {
@@ -593,7 +593,7 @@ class AirrApiController extends Controller
                         //  iReceptor repertoires are flat collections in MongoDB
                         return response()->streamDownload(function () use ($l, $response_type, $params) {
                             AirrReceptor::airrReceptorResponse($l, $response_type, $params);
-                        });
+                        }, null, $this->streamHeaders($params));
                     }
                     break;
             }
@@ -625,7 +625,7 @@ class AirrApiController extends Controller
         if (AirrUtils::reactivityQueryOptimizable($params, JSON_OBJECT_AS_ARRAY)) {
             return response()->streamDownload(function () use ($params) {
                 AirrReactivity::airrOptimizedReactivityRequest($params, JSON_OBJECT_AS_ARRAY);
-            });
+            }, null, $this->streamHeaders($params));
         } else {
             $l = AirrReactivity::airrReactivityRequest($params, JSON_OBJECT_AS_ARRAY);
             switch ($l) {
@@ -678,7 +678,7 @@ class AirrApiController extends Controller
                         //  iReceptor repertoires are flat collections in MongoDB
                         return response()->streamDownload(function () use ($l, $response_type, $params) {
                             AirrReactivity::airrReactivityResponse($l, $response_type, $params);
-                        });
+                        }, null, $this->streamHeaders($params));
                     }
                     break;
             }
