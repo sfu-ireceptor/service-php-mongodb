@@ -338,6 +338,17 @@ EOT;
     }
 
     #[Test]
+    public function internal_id_not_exposed()
+    {
+        $this->assertNoInternalId($this->postJsonString($this->uri, '{}'), 'Rearrangement');
+        // optimized query path
+        $this->assertNoInternalId($this->postJsonString($this->uri, '{"filters": {"op": "=", "content": {"field": "repertoire_id", "value": "9"}}}'), 'Rearrangement');
+        $this->assertNoInternalId($this->postJsonString($this->uri, '{"fields": ["sequence_id", "repertoire_id"]}'), 'Rearrangement');
+        $this->assertNoInternalId($this->getJson($this->uri . '/5d2cd9eb9a6c030b30832c00'), 'Rearrangement');
+        $this->assertNoInternalIdInTsv($this->postJsonString($this->uri, '{"format": "tsv"}'));
+    }
+
+    #[Test]
     public function facets_on_other_field()
     {
         // fail on PHP deprecations instead of logging them

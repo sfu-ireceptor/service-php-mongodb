@@ -532,6 +532,14 @@ EOT;
     }
 
     #[Test]
+    public function internal_id_not_exposed()
+    {
+        $this->assertNoInternalId($this->postJsonString($this->uri, '{}'), 'Repertoire');
+        $this->assertNoInternalId($this->postJsonString($this->uri, '{"fields": ["repertoire_id", "subject.subject_id"]}'), 'Repertoire');
+        $this->assertNoInternalId($this->getJson($this->uri . '/9'), 'Repertoire');
+    }
+
+    #[Test]
     public function facets1()
     {
         $s = <<<'EOT'

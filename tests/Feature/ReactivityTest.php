@@ -124,6 +124,15 @@ class ReactivityTest extends TestCase
     }
 
     #[Test]
+    public function internal_id_not_exposed()
+    {
+        $this->assertNoInternalId($this->postJsonString($this->uri, '{}'), 'Reactivity');
+        // optimized query path
+        $this->assertNoInternalId($this->postJsonString($this->uri, '{"filters": {"op": "=", "content": {"field": "repertoire_id", "value": "64d2a21b8ab142c7479d0f13"}}}'), 'Reactivity');
+        $this->assertNoInternalIdInTsv($this->postJsonString($this->uri, '{"format": "tsv"}'));
+    }
+
+    #[Test]
     public function invalid_JSON()
     {
         $response = $this->postJsonString($this->uri, '{"size": ');

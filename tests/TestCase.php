@@ -42,6 +42,27 @@ abstract class TestCase extends BaseTestCase
         return $json;
     }
 
+    // fails if a record in the given list of a response has the database's internal
+    //  document id (_id, or id as laravel-mongodb 5 renames it) at the top level.
+    //  AIRR ontology objects have their own id subfields, which are allowed
+    public function assertNoInternalId($response, $list)
+    {
+        $records = $this->responseJson($response)[$list];
+        $this->assertNotEmpty($records, "no $list records to check");
+        foreach ($records as $i => $record) {
+            $this->assertArrayNotHasKey('_id', $record, "$list record $i exposes _id");
+            $this->assertArrayNotHasKey('id', $record, "$list record $i exposes id");
+        }
+    }
+
+    // fails if a TSV download has an _id or id column
+    public function assertNoInternalIdInTsv($response)
+    {
+        $header = explode("\t", strtok($this->responseBody($response), "\n"));
+        $this->assertNotContains('_id', $header, 'TSV has an _id column');
+        $this->assertNotContains('id', $header, 'TSV has an id column');
+    }
+
     // a TSV download as a list of rows keyed by the header fields, failing the test if
     //  a row doesn't have one value per header field
     public function tsvRows($response)

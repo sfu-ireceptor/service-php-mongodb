@@ -160,6 +160,16 @@ class CellTest extends TestCase
     }
 
     #[Test]
+    public function internal_id_not_exposed()
+    {
+        $this->assertNoInternalId($this->postJsonString($this->uri, '{}'), 'Cell');
+        // optimized query path
+        $this->assertNoInternalId($this->postJsonString($this->uri, '{"filters": {"op": "=", "content": {"field": "repertoire_id", "value": "64d2a21b8ab142c7479d0f13"}}}'), 'Cell');
+        $this->assertNoInternalId($this->getJson($this->uri . '/64d2baf8554044761789204c'), 'Cell');
+        $this->assertNoInternalIdInTsv($this->postJsonString($this->uri, '{"format": "tsv"}'));
+    }
+
+    #[Test]
     public function invalid_JSON()
     {
         $response = $this->postJsonString($this->uri, '{"size": ');

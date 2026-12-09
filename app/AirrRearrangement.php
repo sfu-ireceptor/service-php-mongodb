@@ -362,7 +362,8 @@ class AirrRearrangement extends Model
                         && $response_type == 'tsv') {
                         $return_element = implode(',', $return_element->jsonSerialize());
                     }
-                    if (! isset($return_array[$return_key])) {
+                    // The database's internal document id is not sent
+                    if ($return_key != '_id' && ! isset($return_array[$return_key])) {
                         $return_array[$return_key] = $return_element;
                     }
                 }
@@ -449,8 +450,9 @@ class AirrRearrangement extends Model
                 }
             } else {
                 //if there are fields not in AIRR standard but in database, we want to
-                //  send those along too, provided they don't override AIRR elements already mapped
-                if (! isset($result[$key])) {
+                //  send those along too, provided they don't override AIRR elements already mapped,
+                //  but not the database's internal document id
+                if ($key != '_id' && ! isset($result[$key])) {
                     $result[$key] = $value;
                 }
             }

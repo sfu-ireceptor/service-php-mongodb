@@ -388,9 +388,9 @@ class AirrReactivity extends Model
                 } else {
                     $result[$response_mapping[$key]] = $value;
                 }
-            } else {
+            } elseif ($key != '_id') {
                 //if there are fields not in AIRR standard but in database, we want to
-                //  send those along too
+                //  send those along too, but not the database's internal document id
                 $result[$key] = $value;
             }
         }
