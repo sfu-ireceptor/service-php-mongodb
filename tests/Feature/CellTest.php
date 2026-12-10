@@ -199,4 +199,10 @@ class CellTest extends TestCase
         $t = $this->responseJson($response);
         $this->assertEquals([], $t['Cell']);
     }
+
+    #[Test]
+    public function single_matches_cell_id_filter()
+    {
+        $this->assertSingleMatchesFilter($this->uri, 'Cell', 'cell_id');
+    }
 }

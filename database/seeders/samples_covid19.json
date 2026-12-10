@@ -209,7 +209,6 @@
             " R16_inf-t_gex.json"
         ],
         "germline_set_ref": "nan",
-        "_id": "64d2a21b8ab142c7479d0f13",
         "ir_record_number": null,
         "ir_curator_count": 2,
         "ir_updated_at": "2024-12-30T19:35:06.709586+00:00",
@@ -429,7 +428,6 @@
             " R28_inf_vax2-t_gex.json"
         ],
         "germline_set_ref": "nan",
-        "_id": "64d2a2268ab142c7479d0f2a",
         "ir_record_number": null,
         "ir_curator_count": 2,
         "ir_updated_at": "2024-12-30T19:54:47.420330+00:00",
@@ -648,7 +646,6 @@
             "R16_inf_tra.tsv"
         ],
         "germline_set_ref": "nan",
-        "_id": "64bad40f836b6492baa1b746",
         "ir_record_number": null,
         "ir_curator_count": 2,
         "ir_updated_at": "2024-12-30T19:34:02.354591+00:00",
@@ -865,7 +862,6 @@
             "R16_inf_trb.tsv"
         ],
         "germline_set_ref": "nan",
-        "_id": "64bad40f836b6492baa1b747",
         "ir_record_number": null,
         "ir_curator_count": 2,
         "ir_updated_at": "2024-12-30T19:34:18.535413+00:00",
@@ -1006,7 +1002,6 @@
         ],
         "germline_database": "IMGT based V(D)J reference built with cellranger (v.6.0.1.) fetch-imgt and mkvdjref, built 2021-06-01",
         "germline_set_ref": "nan",
-        "_id": "635af0ae3891ed552fe4dcd0",
         "ir_record_number": null,
         "ir_cell_storage": null,
         "ir_curator_count": 129,

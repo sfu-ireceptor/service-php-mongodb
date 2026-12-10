@@ -70,8 +70,7 @@ class AirrRepertoire extends Model
             }
             $options['projection'] = $fields_to_retrieve;
         }
-        //if required fields are set, map the appropriate column to the return
-        // if neither required nor fields is set, we still want to return required
+        // if include_fields is set, return the fields marked in its mapping file column
         if (isset($params['include_fields'])) {
             $map_fields_column = '';
             switch ($params['include_fields']) {
@@ -202,8 +201,7 @@ class AirrRepertoire extends Model
                 }
             }
         }
-        //if required fields are set, map the appropriate column to the return
-        // if neither required nor fields is set, we still want to return required
+        // if include_fields is set, return the fields marked in its mapping file column
         if (isset($params['include_fields'])) {
             $map_fields_column = '';
             switch ($params['include_fields']) {
@@ -231,14 +229,11 @@ class AirrRepertoire extends Model
             }
         }
 
-        // if neither required nor fields is set, we still want to return AIRR fields
+        // if neither include_fields nor fields is set, return every field in the iReceptor
+        //  ADC API response
         if (! isset($params['include_fields']) && ! isset($params['fields'])) {
-            $required_fields = FileMapping::createMappingArray('ir_adc_api_response', 'ir_adc_api_response', ['ir_class' => ['repertoire', 'ir_repertoire', 'Repertoire', 'IR_Repertoire']]);
-            foreach ($required_fields as $name => $value) {
-                if ($value) {
-                    $fully_qualified_path = $name;
-                    $fields_to_display[$fully_qualified_path] = 1;
-                }
+            foreach (FileMapping::irAdcApiResponseFields(['ir_class' => ['repertoire', 'ir_repertoire', 'Repertoire', 'IR_Repertoire']]) as $name) {
+                $fields_to_display[$name] = 1;
             }
         }
         //each iReceptor 'sample' is an AIRR repertoire consisting of a single sample and  a single rearrangement set
@@ -298,8 +293,9 @@ class AirrRepertoire extends Model
 
                     data_set($return_array, $fully_qualified_path, $return_value);
                 } else {
-                    //if there are fields not in AIRR standard but in database, we want to
-                    //  send those along too, provided they don't override AIRR elements already mapped,
+                    //if there are fields in the database with no iReceptor ADC API response name
+                    //  in the mapping file, we want to send those along too,
+                    //  provided they don't override AIRR elements already mapped,
                     //  but not the database's internal document id (id in query results)
                     if (! in_array($return_key, ['_id', 'id'], true) && ! isset($return_array[$return_key])) {
                         $return_array[$return_key] = $return_element;
@@ -333,12 +329,8 @@ class AirrRepertoire extends Model
         $return_list = [];
         $fields_to_display = [];
 
-        $required_fields = FileMapping::createMappingArray('ir_adc_api_response', 'airr_required', ['ir_class' => ['repertoire', 'ir_repertoire', 'Repertoire', 'IR_Repertoire']]);
-        foreach ($required_fields as $name => $value) {
-            if ($value) {
-                $fully_qualified_path = $name;
-                $fields_to_display[$fully_qualified_path] = 1;
-            }
+        foreach (FileMapping::irAdcApiResponseFields(['ir_class' => ['repertoire', 'ir_repertoire', 'Repertoire', 'IR_Repertoire']]) as $name) {
+            $fields_to_display[$name] = 1;
         }
 
         foreach ($response_list as $repertoire) {
@@ -397,8 +389,9 @@ class AirrRepertoire extends Model
                     }
                     data_set($return_array, $fully_qualified_path, $return_value);
                 } else {
-                    //if there are fields not in AIRR standard but in database, we want to
-                    //  send those along too, provided they don't override AIRR elements already mapped,
+                    //if there are fields in the database with no iReceptor ADC API response name
+                    //  in the mapping file, we want to send those along too,
+                    //  provided they don't override AIRR elements already mapped,
                     //  but not the database's internal document id (id in query results)
                     if (! in_array($return_key, ['_id', 'id'], true) && ! isset($return_array[$return_key])) {
                         $return_array[$return_key] = $return_element;
