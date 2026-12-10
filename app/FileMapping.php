@@ -103,7 +103,7 @@ class FileMapping
     //  name. This includes iReceptor extension fields (IR_ classes), not just AIRR fields.
     //  createMappingArray() skips rows with an empty key column, so the rows without a
     //  response name are left out
-    public static function responseFields($condition_array)
+    public static function irAdcApiResponseFields($condition_array)
     {
         return array_keys(self::createMappingArray('ir_adc_api_response', 'ir_adc_api_response', $condition_array));
     }

@@ -254,7 +254,7 @@ class AirrCell extends Model
         // if neither include_fields nor fields is set, return every field in the iReceptor
         //  ADC API response
         if (! isset($params['include_fields']) && ! isset($params['fields'])) {
-            foreach (FileMapping::responseFields(['ir_class' => ['cell', 'ir_cell', 'Cell', 'IR_Cell']]) as $name) {
+            foreach (FileMapping::irAdcApiResponseFields(['ir_class' => ['cell', 'ir_cell', 'Cell', 'IR_Cell']]) as $name) {
                 $fields_to_display[$name] = 1;
             }
         }
@@ -356,7 +356,7 @@ class AirrCell extends Model
         $airr_to_service_mapping = FileMapping::createMappingArray('ir_adc_api_response', 'service_name', ['ir_class' => ['cell', 'ir_cell', 'Cell', 'IR_Cell']]);
         $airr_type = FileMapping::createMappingArray('ir_adc_api_response', 'airr_type', ['ir_class' => ['cell', 'ir_cell', 'Cell', 'IR_Cell']]);
 
-        foreach (FileMapping::responseFields(['ir_class' => ['cell', 'ir_cell', 'Cell', 'IR_Cell']]) as $name) {
+        foreach (FileMapping::irAdcApiResponseFields(['ir_class' => ['cell', 'ir_cell', 'Cell', 'IR_Cell']]) as $name) {
             $fields_to_display[$name] = 1;
         }
         $return_list = [];
@@ -534,7 +534,7 @@ class AirrCell extends Model
             // if neither include_fields nor fields is set, return every field in the iReceptor
             //  ADC API response
             if (! isset($request['include_fields']) && ! isset($request['fields'])) {
-                foreach (FileMapping::responseFields(['ir_class' => ['cell', 'ir_cell', 'Cell', 'IR_Cell']]) as $name) {
+                foreach (FileMapping::irAdcApiResponseFields(['ir_class' => ['cell', 'ir_cell', 'Cell', 'IR_Cell']]) as $name) {
                     $fields_to_display[$name] = 1;
                 }
             }

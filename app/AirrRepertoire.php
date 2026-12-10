@@ -232,7 +232,7 @@ class AirrRepertoire extends Model
         // if neither include_fields nor fields is set, return every field in the iReceptor
         //  ADC API response
         if (! isset($params['include_fields']) && ! isset($params['fields'])) {
-            foreach (FileMapping::responseFields(['ir_class' => ['repertoire', 'ir_repertoire', 'Repertoire', 'IR_Repertoire']]) as $name) {
+            foreach (FileMapping::irAdcApiResponseFields(['ir_class' => ['repertoire', 'ir_repertoire', 'Repertoire', 'IR_Repertoire']]) as $name) {
                 $fields_to_display[$name] = 1;
             }
         }
@@ -329,7 +329,7 @@ class AirrRepertoire extends Model
         $return_list = [];
         $fields_to_display = [];
 
-        foreach (FileMapping::responseFields(['ir_class' => ['repertoire', 'ir_repertoire', 'Repertoire', 'IR_Repertoire']]) as $name) {
+        foreach (FileMapping::irAdcApiResponseFields(['ir_class' => ['repertoire', 'ir_repertoire', 'Repertoire', 'IR_Repertoire']]) as $name) {
             $fields_to_display[$name] = 1;
         }
 

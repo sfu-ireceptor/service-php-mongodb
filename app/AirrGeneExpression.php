@@ -254,7 +254,7 @@ class AirrGeneExpression extends Model
         // if neither include_fields nor fields is set, return every field in the iReceptor
         //  ADC API response
         if (! isset($params['include_fields']) && ! isset($params['fields'])) {
-            foreach (FileMapping::responseFields(['ir_class' => ['geneexpression', 'cellexpression', 'ir_expression', 'GeneExpression', 'CellExpression', 'IR_Expression']]) as $name) {
+            foreach (FileMapping::irAdcApiResponseFields(['ir_class' => ['geneexpression', 'cellexpression', 'ir_expression', 'GeneExpression', 'CellExpression', 'IR_Expression']]) as $name) {
                 $fields_to_display[$name] = 1;
             }
         }
@@ -357,7 +357,7 @@ class AirrGeneExpression extends Model
         $airr_to_service_mapping = FileMapping::createMappingArray('ir_adc_api_response', 'service_name', ['ir_class' => ['geneexpression', 'cellexpression', 'ir_expression', 'GeneExpression', 'CellExpression', 'IR_Expression']]);
         $airr_type = FileMapping::createMappingArray('ir_adc_api_response', 'airr_type', ['ir_class' => ['geneexpression', 'cellexpression', 'ir_expression', 'GeneExpression', 'CellExpression', 'IR_Expression']]);
 
-        foreach (FileMapping::responseFields(['ir_class' => ['geneexpression', 'cellexpression', 'ir_expression', 'GeneExpression', 'CellExpression', 'IR_Expression']]) as $name) {
+        foreach (FileMapping::irAdcApiResponseFields(['ir_class' => ['geneexpression', 'cellexpression', 'ir_expression', 'GeneExpression', 'CellExpression', 'IR_Expression']]) as $name) {
             $fields_to_display[$name] = 1;
         }
         $return_list = [];
@@ -536,7 +536,7 @@ class AirrGeneExpression extends Model
             // if neither include_fields nor fields is set, return every field in the iReceptor
             //  ADC API response
             if (! isset($request['include_fields']) && ! isset($request['fields'])) {
-                foreach (FileMapping::responseFields(['ir_class' => ['geneexpression', 'cellexpression', 'ir_expression', 'GeneExpression', 'CellExpression', 'IR_Expression']]) as $name) {
+                foreach (FileMapping::irAdcApiResponseFields(['ir_class' => ['geneexpression', 'cellexpression', 'ir_expression', 'GeneExpression', 'CellExpression', 'IR_Expression']]) as $name) {
                     $fields_to_display[$name] = 1;
                 }
             }
