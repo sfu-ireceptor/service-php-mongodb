@@ -187,4 +187,10 @@ class CloneTest extends TestCase
         $t = $this->responseJson($response);
         $this->assertEquals([], $t['Clone']);
     }
+
+    #[Test]
+    public function single_matches_clone_id_filter()
+    {
+        $this->assertSingleMatchesFilter($this->uri, 'Clone', 'clone_id');
+    }
 }

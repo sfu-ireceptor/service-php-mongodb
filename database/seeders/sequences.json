@@ -1,8 +1,5 @@
 [
     {
-        "_id": {
-            "$oid": "5d2cd9eb9a6c030b30832bdb"
-        },
         "reference_version": "201736-4",
         "ir_jgene_string": "Homsap IGHJ4*02 F",
         "d_call": [
@@ -155,9 +152,6 @@
         "rearrangement_id": "5d2cd9eb9a6c030b30832bdb"
     },
     {
-        "_id": {
-            "$oid": "5d2cd9eb9a6c030b30832bdd"
-        },
         "reference_version": "201736-4",
         "ir_jgene_string": "Homsap IGHJ4*02 F",
         "d_call": [
@@ -311,9 +305,6 @@
         "rearrangement_id": "5d2cd9eb9a6c030b30832bdd"
     },
     {
-        "_id": {
-            "$oid": "5d2cd9eb9a6c030b30832be2"
-        },
         "reference_version": "201736-4",
         "ir_jgene_string": "Homsap IGHJ4*02 F",
         "d_call": [
@@ -466,9 +457,6 @@
         "rearrangement_id": "5d2cd9eb9a6c030b30832be2"
     },
     {
-        "_id": {
-            "$oid": "5d2cd9eb9a6c030b30832bed"
-        },
         "reference_version": "201736-4",
         "ir_jgene_string": "Homsap IGHJ4*02 F",
         "d_call": [
@@ -621,9 +609,6 @@
         "rearrangement_id": "5d2cd9eb9a6c030b30832bed"
     },
     {
-        "_id": {
-            "$oid": "5d2cd9eb9a6c030b30832bfd"
-        },
         "reference_version": "201736-4",
         "ir_jgene_string": "Homsap IGHJ4*02 F",
         "d_call": [
@@ -776,9 +761,6 @@
         "rearrangement_id": "5d2cd9eb9a6c030b30832bfd"
     },
     {
-        "_id": {
-            "$oid": "5d2cd9eb9a6c030b30832c00"
-        },
         "reference_version": "201736-4",
         "ir_jgene_string": "Homsap IGHJ4*02 F",
         "d_call": [
@@ -931,9 +913,6 @@
         "rearrangement_id": "5d2cd9eb9a6c030b30832c00"
     },
     {
-        "_id": {
-            "$oid": "5d2cd9eb9a6c030b30832c08"
-        },
         "reference_version": "201736-4",
         "ir_jgene_string": "Homsap IGHJ4*02 F",
         "d_call": [
@@ -1086,9 +1065,6 @@
         "rearrangement_id": "5d2cd9eb9a6c030b30832c08"
     },
     {
-        "_id": {
-            "$oid": "5d2cd9eb9a6c030b30832c0b"
-        },
         "reference_version": "201736-4",
         "ir_jgene_string": "Homsap IGHJ4*02 F",
         "d_call": [
@@ -1241,9 +1217,6 @@
         "rearrangement_id": "5d2cd9eb9a6c030b30832c0b"
     },
     {
-        "_id": {
-            "$oid": "5d2cd9eb9a6c030b30832c10"
-        },
         "reference_version": "201736-4",
         "ir_jgene_string": "Homsap IGHJ4*02 F",
         "d_call": [
@@ -1396,9 +1369,6 @@
         "rearrangement_id": "5d2cd9eb9a6c030b30832c10"
     },
     {
-        "_id": {
-            "$oid": "5d2cd9eb9a6c030b30832c11"
-        },
         "reference_version": "201736-4",
         "ir_jgene_string": "Homsap IGHJ4*02 F",
         "d_call": [
@@ -1551,9 +1521,6 @@
         "rearrangement_id": "5d2cd9eb9a6c030b30832c11"
     },
     {
-        "_id": {
-            "$oid": "5d2cd9e39a6c030b252823c8"
-        },
         "fwr4_start": 403.0,
         "cdr2_end": 249.0,
         "sequence": "tagatcacagctcctcaccatggactggacctggagcatcctttcttggtggcagcagcaacaggtgcccactcccaggttcagctggtgcagtctggagctgaggtgaagaagcctggggcctcagtgaaggtctcctgcaaggcttctggttacacctttaccagctatggtatcagctgggtgcgacaggcccctggacaagggcttgagtggatgggatggatcagcgcttacaatggtaacacaaactatgcacagaagctccagggcagagtcaccatgaccacagacacatccacgagcacagcctacatggagctgaggagcctgagatctgacgacacggccgtgtattactgtgcgagacatgactacggacttgtgggagactttgactactgaggccagggaaccctggtcaccgtctcctcagcct",
@@ -1633,9 +1600,6 @@
         "rearrangement_id": "5d2cd9e39a6c030b252823c8"
     },
     {
-        "_id": {
-            "$oid": "5d2cd9e39a6c030b252831ec"
-        },
         "fwr4_start": 395.0,
         "cdr2_end": 229.0,
         "sequence": "ggagtttgggctgagctgggttttcctcgttgctcttttaagaggtgtccagtgtcaggtgcagctggtggagtctgggggaggcgtggtccagcctgggaggtccctgagactctcctgtgcagcctctggattctccttcaatagctatgctatgcactgggtccgccaggctccaggcgaggggctggactgggtggcagttatatcgtatgatggaagtaatatagaccacgtagagtccgtgaagggccgattcaccgtctccagagacaattccaagaacacgctgtatctggaaatgattagcctgagacctgaggacacggctgtctattactgtgcgagaggttacgcggttcggggatttattatggacccccaggacaacgtccggggccacgggaccacggtcaccgtctcctcagcct",
@@ -1718,9 +1682,6 @@
         "rearrangement_id": "5d2cd9e39a6c030b252831ec"
     },
     {
-        "_id": {
-            "$oid": "5d2cd9e39a6c030b2528410d"
-        },
         "fwr4_start": 360.0,
         "cdr2_end": 182.0,
         "sequence": "tgtcccagctgcacctgcaggagtcgggcccaggacgggtgaagccttcggagaccctgtccctcacctgcactgtctctggtggctccatcaacagaagtagatactactggggctggatccgccagcccccggggaaggggctggagtggattgggagtgtcttttataaagggaacacctactccaacccgtccctcaagagccgagtcaccatgtccgtagacacgtccgagaaccacttctccctgagactgagctctgtgaccgccgcagacacggctgtttattactgtgcgcgacattttcatcaggtcggctactatgagactagtggttatttagattactttgacgacgtgggccggggaaccctggtcaccgtctcctcagcct",
@@ -1800,9 +1761,6 @@
         "rearrangement_id": "5d2cd9e39a6c030b2528410d"
     },
     {
-        "_id": {
-            "$oid": "5d2cd9e39a6c030b25285375"
-        },
         "fwr4_start": "",
         "cdr2_end": "",
         "sequence": "",
@@ -1870,9 +1828,6 @@
         "rearrangement_id": "5d2cd9e39a6c030b25285375"
     },
     {
-        "_id": {
-            "$oid": "5d2cd9e39a6c030b252859b4"
-        },
         "fwr4_start": 350.0,
         "cdr2_end": 184.0,
         "sequence": "tgtccagtgtcaggtgcagctggtggagtctgggggaggcgtggtccagcctgggaggtccctgagactctcctgtgcagcctctggattctccttcaatagctatgctatgcactgggtccgccaggctccaggcgaggggctggactgggtggcagttatatcatatgatggaagtaatatagactacgtagagtccgtgaagggccgattcaccatctccagagacaattccaagaacacgctgtatctggaaatgattagcctgagacctgaggacacggctgtctattactgtgcgagaggttacgcggttcggggatttattatggacccccaggacaacgtccggggccacgggaccacggtcaccgtctcctcagcct",
@@ -1955,9 +1910,6 @@
         "rearrangement_id": "5d2cd9e39a6c030b252859b4"
     },
     {
-        "_id": {
-            "$oid": "5d2cd9e39a6c030b25285c4c"
-        },
         "fwr4_start": 404.0,
         "cdr2_end": 250.0,
         "sequence": "tagatcacagctcctcaccatggactggacctggagcatccttttcttggtggcagcagcaacaggtgcccactcccaggttcagctggtgcagtctggagctgaggtgaagaagcctggggcctcagtgaaggtctcctgcaaggcttctggttacacctttaccagctatggtatcagctgggtgcgacaggcccctggacaagggcttgagtggatgggatggatcagcgcttacaatggtaacacaaactatgcacagaagctccagggcagagtcaccatgaccacagacacatccacgagcacagcctacatggagctgaggagcctgagatctgacgacacggccgtgtattactgtgcgagacatgactacggacttgtgggagactttgactactgaggccagggaaccctggtcaccgtctcctcagcct",
@@ -2037,9 +1989,6 @@
         "rearrangement_id": "5d2cd9e39a6c030b25285c4c"
     },
     {
-        "_id": {
-            "$oid": "5d2cd9e39a6c030b25286187"
-        },
         "fwr4_start": 404.0,
         "cdr2_end": 250.0,
         "sequence": "tagatcacagctcctcaccatggactggacctggagcatccttttcttggtggcggcagcaacaggtgcccactcccaggttcagctggtgcagtctggagctgaggtgaagaagcctggggcctcagtgaaggtctcctgcaaggcttctggttacacctttaccagctatggtatcagctgggtgcgacaggcccctggacaagggcttgagtggatgggatggatcagcgcttacaatggtaacacaaactatgcacagaagctccagggcagagtcaccatgaccacagacacatccacgagcacagcctacatggagctgaggagcctgagatctgacgacacggccgtgtattactgtgagagacatgactacggacttgtgggagactttgactactgaggccagggaaccctggtcaccgtctcctcagcct",
@@ -2119,9 +2068,6 @@
         "rearrangement_id": "5d2cd9e39a6c030b25286187"
     },
     {
-        "_id": {
-            "$oid": "5d2cd9e39a6c030b2528690a"
-        },
         "fwr4_start": 352.0,
         "cdr2_end": 186.0,
         "sequence": "ggtgtccagtgtcaggtgcagctggtggagtctgggggaggcgtggtccagcctgggaggtccctgagactctcctgtgcagcctctggattctccttcaatagctatgctatgcactgggtccgccaggctccaggcgaggggctggactgggtggcagttatatcatatgatggaagtaatatagactacgtagagtccgtgaagggccgattcaccatctccagagacaattccaagaacacgctgtatctggaaatgattagcctgagacctgaggacacggctgtctattactgtgcgagaggttacgcggttcggggatttattatggacccccaggacaacgtccggggccacgggaccacggtcaccgtctcctcagcct",
@@ -2204,9 +2150,6 @@
         "rearrangement_id": "5d2cd9e39a6c030b2528690a"
     },
     {
-        "_id": {
-            "$oid": "5d2cd9e39a6c030b25281e57"
-        },
         "fwr4_start": 381.0,
         "cdr2_end": 248.0,
         "sequence": "gagcacagctcatcaccatggactggacctggaggttcctctttgtggtggcagcagctacaggtgtccagtcccaggtgcagctggtgcagtctggggctgaggtgaagaagccggggtcctcagtgaaggtctcctgcagggcttctggaggcaccttcagcacctttaatattaactgggtgcgacaggcccctggacaagggcttgagtggatgggagggatcgtccctatgtttggaacagcaaattacgcacagaggttccagggcagagtcacaatcaccgcagacaaatccacgagcacatcctacatggaactgaacagcctgagttctgaggacacggccgtctacttctgtgcgagagctggcagtggctggggccagggaaccctggtcaccgtctcctcagcct",
@@ -2308,9 +2251,6 @@
         "rearrangement_id": "5d2cd9e39a6c030b25281e57"
     },
     {
-        "_id": {
-            "$oid": "5d2cd9e39a6c030b25282112"
-        },
         "fwr4_start": 309.0,
         "cdr2_end": 176.0,
         "sequence": "gcagtctcagctaatacgactcactatagggcaagcagtggtatcaacgcagagtacatggctcctgcaaggcttctggttacagctttaccagccatcttatcacctgggtgcgacaggcccctggacaagggcttgagtggatgggatggatcagcgcttacagtggtaatacaaagtatgcacagaaactcaagggcagagtcaccatgaccactgacacatccacgtccacagcctacatggagctgaggagcctgagatctggcgacacggccgtgtactactgtgcgagaggtattgacgtctggggccaagggacaacggtcaccgtctcctcagcct",

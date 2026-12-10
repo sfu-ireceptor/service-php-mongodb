@@ -1,6 +1,5 @@
 [
     {
-        "_id": 8,
         "sex": "Female",
         "sequencing_kit": null,
         "total_reads_passing_qc_filter": 4854,
@@ -92,7 +91,6 @@
         "age_unit": "year"
     },
     {
-        "_id": 9,
         "sex": "Male",
         "sequencing_kit": null,
         "total_reads_passing_qc_filter": 20617,

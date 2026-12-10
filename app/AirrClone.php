@@ -53,15 +53,10 @@ class AirrClone extends Model
     public static function airrCloneSingle($clone_id)
     {
         //function that finds a single clone based on the provided $clone_id
+        //  (not the internal MongoDB _id)
         $query = new self();
         $airr_names = FileMapping::createMappingArray('ir_adc_api_query', 'ir_repository', ['ir_class' => ['clone', 'ir_clone', 'Clone', 'IR_Clone']]);
-        if (isset($airr_names['clone_id'])) {
-            $db_id = $airr_names['clone_id'];
-        } else {
-            $db_id = '_id';
-        }
-
-        $query = $query->where($db_id, $clone_id);
+        $query = $query->where($airr_names['clone_id'], $clone_id);
         $result = $query->get();
 
         return $result->toArray();
@@ -369,7 +364,7 @@ class AirrClone extends Model
     {
         //take a single clone from database query and create a response as per
         //  AIRR API standard
-        $required_fields = FileMapping::createMappingArray('ir_adc_api_response', 'airr_required', ['ir_class' => ['clone', 'ir_clone', 'Clone', 'IR_Clone']]);
+        $required_fields = FileMapping::createMappingArray('ir_adc_api_response', 'ir_adc_api_response', ['ir_class' => ['clone', 'ir_clone', 'Clone', 'IR_Clone']]);
         $airr_to_service_mapping = FileMapping::createMappingArray('ir_adc_api_response', 'service_name', ['ir_class' => ['clone', 'ir_clone', 'Clone', 'IR_Clone']]);
         $airr_type = FileMapping::createMappingArray('ir_adc_api_response', 'airr_type', ['ir_class' => ['clone', 'ir_clone', 'Clone', 'IR_Clone']]);
 
@@ -562,7 +557,7 @@ class AirrClone extends Model
                 }
             }
 
-            $fields_to_display = array_keys($fields_to_display);
+            $header_list = array_keys($fields_to_display);
             $written_results = 0;
             if ($response_type == 'json') {
                 if (! headers_sent()) {
@@ -576,7 +571,7 @@ class AirrClone extends Model
             }
             if ($response_type == 'tsv') {
                 //output the headers
-                echo implode(chr(9), $fields_to_display) . "\n";
+                echo implode(chr(9), $header_list) . "\n";
             }
             $current_result = 0;
             $first = true;
@@ -592,13 +587,13 @@ class AirrClone extends Model
                         foreach ($fields_to_display as $display_field => $value) {
                             data_set($return_array, $display_field, null);
                         }
-                        $return_array = AirrUtils::convertDbToAirr($clone_list, $db_to_airr_mapping, $db_to_service_mapping, $airr_types, $fields_to_display, $response_type, isset($request['include_fields']));
+                        $return_array = AirrUtils::convertDbToAirr($clone_list, $db_to_airr_mapping, $db_to_service_mapping, $airr_types, $fields_to_display, $response_type, isset($request['include_fields']), $return_array);
 
                         $current_result++;
 
                         if ($current_result > $start_at) {
                             if ($response_type == 'tsv') {
-                                echo AirrUtils::tsvRow($return_array, $fields_to_display) . "\n";
+                                echo AirrUtils::tsvRow($return_array, $header_list) . "\n";
                             } else {
                                 if ($first) {
                                     $first = false;
