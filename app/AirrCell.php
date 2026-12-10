@@ -3,18 +3,18 @@
 namespace App;
 
 use Illuminate\Support\Facades\DB;
-use Jenssegers\Mongodb\Eloquent\Model;
+use MongoDB\Laravel\Eloquent\Model;
 
 class AirrCell extends Model
 {
-    protected $collection;
+    protected $table;
 
     public function __construct()
     {
         if (isset($_ENV['DB_CELL_COLLECTION'])) {
-            $this->collection = $_ENV['DB_CELL_COLLECTION'];
+            $this->table = $_ENV['DB_CELL_COLLECTION'];
         } else {
-            $this->collection = 'cell';
+            $this->table = 'cell';
         }
         //timeouts are set in seconds, so we should convert to miliseconds for
         //  mongoDB
@@ -37,7 +37,7 @@ class AirrCell extends Model
 
     public function getCollection()
     {
-        return $this->collection;
+        return $this->table;
     }
 
     public function getCountTimeout()
@@ -161,11 +161,11 @@ class AirrCell extends Model
             $aggOptions[1]['$group']['count'] = ['$sum' => 1];
             $options['maxTimeMS'] = $query->getCountTimeout();
             $options['noCursorTimeout'] = true;
-            $list = DB::collection($query->getCollection())->raw()->aggregate($aggOptions, $options);
+            $list = DB::table($query->getCollection())->raw()->aggregate($aggOptions, $options);
         } else {
             $options['maxTimeMS'] = $query->getFetchTimeout();
             $options['noCursorTimeout'] = true;
-            $list = DB::collection($query->getCollection())->raw()->find(json_decode(preg_replace('/\\\\/', '\\\\\\\\', $query_string), true), $options);
+            $list = DB::table($query->getCollection())->raw()->find(json_decode(preg_replace('/\\\\/', '\\\\\\\\', $query_string), true), $options);
         }
 
         return $list;
@@ -181,7 +181,7 @@ class AirrCell extends Model
             $temp = [];
             if (is_a($response['_id'], "MongoDB\Model\BSONDocument")) {
                 $facet = $response['_id']->jsonSerialize();
-                $facet_repository_name = key($facet);
+                $facet_repository_name = array_key_first((array) $facet);
                 $facet_name = $response_mapping[$facet_repository_name];
                 $temp[$facet_name] = $facet->$facet_repository_name;
             } else {
@@ -265,7 +265,9 @@ class AirrCell extends Model
         }
 
         if ($response_type == 'json') {
-            header('Content-Type: application/json; charset=utf-8');
+            if (! headers_sent()) {
+                header('Content-Type: application/json; charset=utf-8');
+            }
             $response = AirrUtils::AirrHeader('Cell', false);
             echo '{"Info":';
             echo json_encode($response['Info'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
@@ -273,14 +275,21 @@ class AirrCell extends Model
             echo "\n";
         }
         if ($response_type == 'tsv') {
-            header('Content-Type: text/tsv; charset=utf-8');
-            header('Content-Disposition: attachment;filename="data.tsv"');
+            if (! headers_sent()) {
+                header('Content-Type: text/tsv; charset=utf-8');
+                header('Content-Disposition: attachment;filename="data.tsv"');
+            }
         }
         //have to put commas between JSON elements, but not on the last one, so figure out if this is the first time through
 
-        // if we have tsv, dump the return array's keys as headers
+        // if we have tsv, dump the displayed fields, plus any fields requested
+        //  with the fields parameter, as headers
+        $tsv_fields = array_keys($fields_to_display);
+        if (isset($params['fields']) && is_array($params['fields'])) {
+            $tsv_fields = array_values(array_unique(array_merge($tsv_fields, $params['fields'])));
+        }
         if ($response_type == 'tsv') {
-            echo implode(chr(9), array_keys($fields_to_display)) . "\n";
+            echo implode(chr(9), $tsv_fields) . "\n";
         }
         foreach ($response_list as $cell) {
             $return_array = [];
@@ -329,7 +338,7 @@ class AirrCell extends Model
             }
 
             if ($response_type == 'tsv') {
-                echo implode(chr(9), $return_array) . "\n";
+                echo AirrUtils::tsvRow($return_array, $tsv_fields) . "\n";
             } else {
                 if ($first) {
                     $first = false;
@@ -373,9 +382,10 @@ class AirrCell extends Model
                 } else {
                     $result[$response_mapping[$key]] = $value;
                 }
-            } else {
+            } elseif (! in_array($key, ['_id', 'id'], true)) {
                 //if there are fields not in AIRR standard but in database, we want to
-                //  send those along too
+                //  send those along too, but not the database's internal document id
+                //  (id in query results)
                 $result[$key] = $value;
             }
         }
@@ -449,7 +459,7 @@ class AirrCell extends Model
                 $total = 0;
                 foreach ($current_sample_id as $current_ir_annotation_set_metadata_id) {
                     $db_filters[$service_to_db_mapping['ir_annotation_set_metadata_id_cell']] = $current_ir_annotation_set_metadata_id;
-                    $total += DB::collection($query->getCollection())->raw()->count($db_filters, $query_params);
+                    $total += DB::table($query->getCollection())->raw()->count($db_filters, $query_params);
                 }
                 if ($total > 0) {
                     $return['_id'][$service_to_db_mapping['repertoire_id']] = (string) $current_repertoire_id;
@@ -458,7 +468,9 @@ class AirrCell extends Model
                 }
             }
 
-            header('Content-Type: application/json; charset=utf-8');
+            if (! headers_sent()) {
+                header('Content-Type: application/json; charset=utf-8');
+            }
             $response = AirrUtils::airrHeader('Cell', true);
             $response['Facet'] = self::airrCellFacetsResponse($return_list);
             $json = json_encode($response, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
@@ -541,7 +553,9 @@ class AirrCell extends Model
             $header_list = array_keys($fields_to_display);
             $written_results = 0;
             if ($response_type == 'json') {
-                header('Content-Type: application/json; charset=utf-8');
+                if (! headers_sent()) {
+                    header('Content-Type: application/json; charset=utf-8');
+                }
                 $response = AirrUtils::AirrHeader('Cell', true);
                 echo '{"Info":';
                 echo json_encode($response['Info'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
@@ -557,7 +571,7 @@ class AirrCell extends Model
             foreach ($sample_id_query_results_list as $current_repertoire_id => $current_sample_id) {
                 foreach ($current_sample_id as $current_ir_annotation_set_metadata_id) {
                     $db_filters[$service_to_db_mapping['ir_annotation_set_metadata_id_cell']] = $current_ir_annotation_set_metadata_id;
-                    $result = DB::collection($query->getCollection())->raw()->find($db_filters, $query_params);
+                    $result = DB::table($query->getCollection())->raw()->find($db_filters, $query_params);
                     foreach ($result as $row) {
                         $cell_list = $row;
                         $return_array = [];
@@ -571,7 +585,7 @@ class AirrCell extends Model
                         $current_result++;
                         if ($current_result > $start_at) {
                             if ($response_type == 'tsv') {
-                                echo implode(chr(9), $return_array) . "\n";
+                                echo AirrUtils::tsvRow($return_array, $header_list) . "\n";
                             } else {
                                 if ($first) {
                                     $first = false;

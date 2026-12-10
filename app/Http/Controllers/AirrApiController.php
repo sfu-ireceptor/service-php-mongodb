@@ -41,16 +41,23 @@ class AirrApiController extends Controller
         // /repertoire entry point that resolves an AIRR API repertoire query request and
         //    currently returns an iReceptor API response
         // treat no parameters as an empty JSON file
-        if (sizeof($request->all()) == 0) {
+        // check the raw body: invalid JSON also leaves $request->all() empty, and json_encode()
+        //    would then reset json_last_error() and hide the parse error
+        $content = trim($request->getContent());
+        if ($content == '') {
             $params = json_encode('{}');
+            $error = JSON_ERROR_NONE;
+            $error_msg = '';
         } else {
+            json_decode($content);
+            $error = json_last_error();
+            $error_msg = json_last_error_msg();
             $params = $request->json()->all();
         }
         $response = [];
-        $error = json_last_error();
         if ($error) {
             //something went bad and Laravel cound't parse the parameters as JSON
-            $response['message'] = 'Unable to parse JSON parameters:' . json_last_error_msg();
+            $response['message'] = 'Unable to parse JSON parameters:' . $error_msg;
 
             return response($response, 400)->header('Content-Type', 'application/json');
         }
@@ -148,7 +155,7 @@ class AirrApiController extends Controller
         if (AirrUtils::queryOptimizable($params, JSON_OBJECT_AS_ARRAY)) {
             return response()->streamDownload(function () use ($params) {
                 AirrRearrangement::airrOptimizedRearrangementRequest($params, JSON_OBJECT_AS_ARRAY);
-            });
+            }, null, $this->streamHeaders($params));
         } else {
             $l = AirrRearrangement::airrRearrangementRequest($params, JSON_OBJECT_AS_ARRAY);
             switch ($l) {
@@ -201,7 +208,7 @@ class AirrApiController extends Controller
                         //$response['result'] = Sequence::airrRearrangementResponse($l);
                         return response()->streamDownload(function () use ($l, $response_type, $params) {
                             AirrRearrangement::airrRearrangementResponse($l, $response_type, $params);
-                        });
+                        }, null, $this->streamHeaders($params));
                     }
                     break;
             }
@@ -261,7 +268,7 @@ class AirrApiController extends Controller
         if (AirrUtils::cloneQueryOptimizable($params, JSON_OBJECT_AS_ARRAY)) {
             return response()->streamDownload(function () use ($params) {
                 AirrClone::airrOptimizedCloneRequest($params, JSON_OBJECT_AS_ARRAY);
-            });
+            }, null, $this->streamHeaders($params));
         } else {
             $l = AirrClone::airrCloneRequest($params, JSON_OBJECT_AS_ARRAY);
             switch ($l) {
@@ -315,7 +322,7 @@ class AirrApiController extends Controller
                         //$response['result'] = Sequence::airrRearrangementResponse($l);
                         return response()->streamDownload(function () use ($l, $response_type, $params) {
                             AirrClone::airrCloneResponse($l, $response_type, $params);
-                        });
+                        }, null, $this->streamHeaders($params));
                     }
                     break;
             }
@@ -361,7 +368,7 @@ class AirrApiController extends Controller
         if (AirrUtils::cellQueryOptimizable($params, JSON_OBJECT_AS_ARRAY)) {
             return response()->streamDownload(function () use ($params) {
                 AirrCell::airrOptimizedCellRequest($params, JSON_OBJECT_AS_ARRAY);
-            });
+            }, null, $this->streamHeaders($params));
         } else {
             $l = AirrCell::airrCellRequest($params, JSON_OBJECT_AS_ARRAY);
             switch ($l) {
@@ -415,7 +422,7 @@ class AirrApiController extends Controller
                         //$response['result'] = Sequence::airrRearrangementResponse($l);
                         return response()->streamDownload(function () use ($l, $response_type, $params) {
                             AirrCell::airrCellResponse($l, $response_type, $params);
-                        });
+                        }, null, $this->streamHeaders($params));
                     }
                     break;
             }
@@ -447,7 +454,7 @@ class AirrApiController extends Controller
         if (AirrUtils::geneExpressionQueryOptimizable($params, JSON_OBJECT_AS_ARRAY)) {
             return response()->streamDownload(function () use ($params) {
                 AirrGeneExpression::airrOptimizedGeneExpressionRequest($params, JSON_OBJECT_AS_ARRAY);
-            });
+            }, null, $this->streamHeaders($params));
         } else {
             $l = AirrGeneExpression::airrGeneExpressionRequest($params, JSON_OBJECT_AS_ARRAY);
             switch ($l) {
@@ -501,7 +508,7 @@ class AirrApiController extends Controller
                         //$response['result'] = Sequence::airrRearrangementResponse($l);
                         return response()->streamDownload(function () use ($l, $response_type, $params) {
                             AirrGeneExpression::airrGeneExpressionResponse($l, $response_type, $params);
-                        });
+                        }, null, $this->streamHeaders($params));
                     }
                     break;
             }
@@ -533,7 +540,7 @@ class AirrApiController extends Controller
         if (AirrUtils::receptorQueryOptimizable($params, JSON_OBJECT_AS_ARRAY)) {
             return response()->streamDownload(function () use ($params) {
                 AirrReceptor::airrOptimizedReceptorRequest($params, JSON_OBJECT_AS_ARRAY);
-            });
+            }, null, $this->streamHeaders($params));
         } else {
             $l = AirrReceptor::airrReceptorRequest($params, JSON_OBJECT_AS_ARRAY);
             switch ($l) {
@@ -586,7 +593,7 @@ class AirrApiController extends Controller
                         //  iReceptor repertoires are flat collections in MongoDB
                         return response()->streamDownload(function () use ($l, $response_type, $params) {
                             AirrReceptor::airrReceptorResponse($l, $response_type, $params);
-                        });
+                        }, null, $this->streamHeaders($params));
                     }
                     break;
             }
@@ -618,7 +625,7 @@ class AirrApiController extends Controller
         if (AirrUtils::reactivityQueryOptimizable($params, JSON_OBJECT_AS_ARRAY)) {
             return response()->streamDownload(function () use ($params) {
                 AirrReactivity::airrOptimizedReactivityRequest($params, JSON_OBJECT_AS_ARRAY);
-            });
+            }, null, $this->streamHeaders($params));
         } else {
             $l = AirrReactivity::airrReactivityRequest($params, JSON_OBJECT_AS_ARRAY);
             switch ($l) {
@@ -671,10 +678,25 @@ class AirrApiController extends Controller
                         //  iReceptor repertoires are flat collections in MongoDB
                         return response()->streamDownload(function () use ($l, $response_type, $params) {
                             AirrReactivity::airrReactivityResponse($l, $response_type, $params);
-                        });
+                        }, null, $this->streamHeaders($params));
                     }
                     break;
             }
         }
+    }
+
+    // headers for a streamed response, set on the response object so they don't depend on
+    //  raw header() calls made inside the stream callback
+    private function streamHeaders($params)
+    {
+        $response_type = 'json';
+        if (isset($params['format']) && $params['format'] != '' && ! isset($params['facets'])) {
+            $response_type = strtolower($params['format']);
+        }
+        if ($response_type == 'tsv') {
+            return ['Content-Type' => 'text/tsv; charset=utf-8', 'Content-Disposition' => 'attachment;filename="data.tsv"'];
+        }
+
+        return ['Content-Type' => 'application/json; charset=utf-8'];
     }
 }
