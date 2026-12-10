@@ -363,7 +363,7 @@ class AirrReceptor extends Model
     {
         //take a single receptor from database query and create a response as per
         //  AIRR API standard
-        $required_fields = FileMapping::createMappingArray('ir_adc_api_response', 'airr_required', ['ir_class' => AirrReceptor::getMapClasses()]);
+        $required_fields = FileMapping::createMappingArray('ir_adc_api_response', 'ir_adc_api_response', ['ir_class' => AirrReceptor::getMapClasses()]);
         $airr_to_service_mapping = FileMapping::createMappingArray('ir_adc_api_response', 'service_name', ['ir_class' => AirrReceptor::getMapClasses()]);
         $airr_type = FileMapping::createMappingArray('ir_adc_api_response', 'airr_type', ['ir_class' => AirrReceptor::getMapClasses()]);
 
@@ -589,7 +589,7 @@ class AirrReceptor extends Model
                         foreach ($fields_to_display as $display_field => $value) {
                             data_set($return_array, $display_field, null);
                         }
-                        $return_array = AirrUtils::convertDbToAirr($receptor_list, $db_to_airr_mapping, $db_to_service_mapping, $airr_type, $fields_to_display, $response_type, isset($request['include_fields']));
+                        $return_array = AirrUtils::convertDbToAirr($receptor_list, $db_to_airr_mapping, $db_to_service_mapping, $airr_type, $fields_to_display, $response_type, isset($request['include_fields']), $return_array);
 
                         $current_result++;
                         if ($current_result > $start_at) {

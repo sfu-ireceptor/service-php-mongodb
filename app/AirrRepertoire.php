@@ -333,7 +333,7 @@ class AirrRepertoire extends Model
         $return_list = [];
         $fields_to_display = [];
 
-        $required_fields = FileMapping::createMappingArray('ir_adc_api_response', 'airr_required', ['ir_class' => ['repertoire', 'ir_repertoire', 'Repertoire', 'IR_Repertoire']]);
+        $required_fields = FileMapping::createMappingArray('ir_adc_api_response', 'ir_adc_api_response', ['ir_class' => ['repertoire', 'ir_repertoire', 'Repertoire', 'IR_Repertoire']]);
         foreach ($required_fields as $name => $value) {
             if ($value) {
                 $fully_qualified_path = $name;

@@ -63,6 +63,37 @@ abstract class TestCase extends BaseTestCase
         $this->assertNotContains('id', $header, 'TSV has an id column');
     }
 
+    // fails unless GET $uri/{id} returns the same record as POST $uri with a filter on
+    //  $id_field = id, for every record that POST $uri {} returns. Both responses must
+    //  have the same fields, values and value types; only the order of fields may differ
+    public function assertSingleMatchesFilter($uri, $list, $id_field)
+    {
+        $records = $this->responseJson($this->postJsonString($uri, '{}'))[$list];
+        $this->assertNotEmpty($records, "no $list records to check");
+        foreach ($records as $record) {
+            $id = $record[$id_field];
+            $single = $this->responseJson($this->getJson($uri . '/' . rawurlencode($id)))[$list];
+            $filter = json_encode(['filters' => ['op' => '=', 'content' => ['field' => $id_field, 'value' => $id]]]);
+            $filtered = $this->responseJson($this->postJsonString($uri, $filter))[$list];
+            $this->assertCount(1, $filtered, "filter on $id_field $id");
+            $this->assertSame($this->sortKeys($filtered), $this->sortKeys($single), "$uri/$id differs from a filter on $id_field");
+        }
+    }
+
+    // an array with the keys of its associative arrays sorted, at every level
+    public function sortKeys($value)
+    {
+        if (! is_array($value)) {
+            return $value;
+        }
+        $value = array_map([$this, 'sortKeys'], $value);
+        if (! array_is_list($value)) {
+            ksort($value);
+        }
+
+        return $value;
+    }
+
     // a TSV download as a list of rows keyed by the header fields, failing the test if
     //  a row doesn't have one value per header field
     public function tsvRows($response)

@@ -255,7 +255,7 @@ class AirrCell extends Model
         $first = true;
         // if neither required nor fields is set, we still want to return required
         if (! isset($params['include_fields']) && ! isset($params['fields'])) {
-            $required_fields = FileMapping::createMappingArray('ir_adc_api_response', 'airr_required', ['ir_class' => ['cell', 'ir_cell', 'Cell', 'IR_Cell']]);
+            $required_fields = FileMapping::createMappingArray('ir_adc_api_response', 'ir_adc_api_response', ['ir_class' => ['cell', 'ir_cell', 'Cell', 'IR_Cell']]);
             foreach ($required_fields as $name => $value) {
                 if ($value) {
                     $fully_qualified_path = $name;
@@ -357,7 +357,7 @@ class AirrCell extends Model
     {
         //take a single cell from database query and create a response as per
         //  AIRR API standard
-        $required_fields = FileMapping::createMappingArray('ir_adc_api_response', 'airr_required', ['ir_class' => ['cell', 'ir_cell', 'Cell', 'IR_Cell']]);
+        $required_fields = FileMapping::createMappingArray('ir_adc_api_response', 'ir_adc_api_response', ['ir_class' => ['cell', 'ir_cell', 'Cell', 'IR_Cell']]);
         $airr_to_service_mapping = FileMapping::createMappingArray('ir_adc_api_response', 'service_name', ['ir_class' => ['cell', 'ir_cell', 'Cell', 'IR_Cell']]);
         $airr_type = FileMapping::createMappingArray('ir_adc_api_response', 'airr_type', ['ir_class' => ['cell', 'ir_cell', 'Cell', 'IR_Cell']]);
 
@@ -541,7 +541,7 @@ class AirrCell extends Model
 
             // if neither required nor fields is set, we still want to return required
             if (! isset($request['include_fields']) && ! isset($request['fields'])) {
-                $required_fields = FileMapping::createMappingArray('ir_adc_api_response', 'airr_required', ['ir_class' => ['cell', 'ir_cell', 'Cell', 'IR_Cell']]);
+                $required_fields = FileMapping::createMappingArray('ir_adc_api_response', 'ir_adc_api_response', ['ir_class' => ['cell', 'ir_cell', 'Cell', 'IR_Cell']]);
                 foreach ($required_fields as $name => $value) {
                     if ($value) {
                         $fully_qualified_path = $name;
@@ -580,7 +580,7 @@ class AirrCell extends Model
                         foreach ($fields_to_display as $display_field => $value) {
                             data_set($return_array, $display_field, null);
                         }
-                        $return_array = AirrUtils::convertDbToAirr($cell_list, $db_to_airr_mapping, $db_to_service_mapping, $airr_types, $fields_to_display, $response_type, isset($request['include_fields']));
+                        $return_array = AirrUtils::convertDbToAirr($cell_list, $db_to_airr_mapping, $db_to_service_mapping, $airr_types, $fields_to_display, $response_type, isset($request['include_fields']), $return_array);
 
                         $current_result++;
                         if ($current_result > $start_at) {
