@@ -103,7 +103,7 @@ class AirrFieldsTest extends TestCase
 
     /**
      * rev_comp stored as a boolean is returned unchanged, and the older '+'/'-' form
-     * is converted to a boolean, on every query path
+     * is converted to a boolean, on every query path.
      */
     #[Test]
     public function rev_comp_values()
