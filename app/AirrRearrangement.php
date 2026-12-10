@@ -60,9 +60,11 @@ class AirrRearrangement extends Model
 
     public static function airrRearrangementSingle($rearrangement_id)
     {
-        //function that finds a single rearrangement based on the provided $rearrangement_id
+        //function that finds a single rearrangement based on the provided $rearrangement_id,
+        //  which is its sequence_id (not the internal MongoDB _id)
         $query = new self();
-        $query = $query->where('_id', $rearrangement_id);
+        $repository_names = FileMapping::createMappingArray('ir_adc_api_query', 'ir_repository', ['ir_class' => ['rearrangement', 'ir_rearrangement', 'Rearrangement', 'IR_Rearrangement']]);
+        $query = $query->where($repository_names['sequence_id'], $rearrangement_id);
         $result = $query->get();
 
         return $result->toArray();
@@ -107,8 +109,7 @@ class AirrRearrangement extends Model
             }
             $options['projection'] = $fields_to_retrieve;
         }
-        //if required fields are set, map the appropriate column to the return
-        // if neither required nor fields is set, we still want to return required
+        // if include_fields is set, return the fields marked in its mapping file column
         if (isset($params['include_fields'])) {
             $map_fields_column = '';
             switch ($params['include_fields']) {
@@ -243,15 +244,11 @@ class AirrRearrangement extends Model
             }
         }
 
-        // If neither required nor fields is set in the API request, we still want to return all
-        // the AIRR fields
+        // if neither include_fields nor fields is set, return every field in the iReceptor
+        //  ADC API response
         if (! isset($params['include_fields']) && ! isset($params['fields'])) {
-            $required_fields = FileMapping::createMappingArray('ir_adc_api_response', 'ir_adc_api_response', ['ir_class' => ['rearrangement', 'ir_rearrangement', 'Rearrangement', 'IR_Rearrangement']]);
-            foreach ($required_fields as $name => $value) {
-                if ($value) {
-                    $fully_qualified_path = $name;
-                    $fields_to_display[$fully_qualified_path] = 1;
-                }
+            foreach (FileMapping::irAdcApiResponseFields(['ir_class' => ['rearrangement', 'ir_rearrangement', 'Rearrangement', 'IR_Rearrangement']]) as $name) {
+                $fields_to_display[$name] = 1;
             }
         }
 
@@ -306,17 +303,17 @@ class AirrRearrangement extends Model
                     // TODO: Consider refactoring to remove this code.
                     $service_name = $db_to_service[$return_key];
                     if ($service_name == 'rev_comp') {
-                        if ($return_element == '+') {
+                        if ($return_element === '+') {
                             $return_element = false;
                         }
-                        if ($return_element == '-') {
+                        if ($return_element === '-') {
                             $return_element = true;
                         }
                     }
                     if ($service_name == 'functional') {
-                        if ($return_element == 1) {
+                        if (in_array($return_element, [1, '1'], true)) {
                             $return_element = true;
-                        } elseif ($return_element == 0) {
+                        } elseif (in_array($return_element, [0, '0'], true)) {
                             $return_element = false;
                         }
                     }
@@ -354,8 +351,9 @@ class AirrRearrangement extends Model
                     if ($response_type == 'tsv' && ! array_key_exists($return_key, $fields_to_display)) {
                         continue;
                     }
-                    // If there are fields not in AIRR standard but in database, we want to
-                    // send those along too, provided they don't override AIRR elements already mapped
+                    //if there are fields in the database with no iReceptor ADC API response name
+                    //  in the mapping file, we want to send those along too,
+                    //  provided they don't override AIRR elements already mapped
                     // mongodb BSON array needs to be serialized or it can't be used in TSV output
                     //
                     if ($return_element != null && is_a($return_element, "MongoDB\Model\BSONArray")
@@ -421,17 +419,13 @@ class AirrRearrangement extends Model
 
     public static function airrRearrangementResponseSingle($rearrangement)
     {
-        //take a single rearrangement from database query and create a response as per
-        //  AIRR API standard
-        $required_fields = FileMapping::createMappingArray('ir_adc_api_response', 'airr_required', ['ir_class' => ['rearrangement', 'ir_rearrangement', 'Rearrangement', 'IR_Rearrangement']]);
+        //take a single rearrangement from database query and create an iReceptor ADC API
+        //  response
         $airr_to_service_mapping = FileMapping::createMappingArray('ir_adc_api_response', 'service_name', ['ir_class' => ['rearrangement', 'ir_rearrangement', 'Rearrangement', 'IR_Rearrangement']]);
         $airr_type = FileMapping::createMappingArray('ir_adc_api_response', 'airr_type', ['ir_class' => ['rearrangement', 'ir_rearrangement', 'Rearrangement', 'IR_Rearrangement']]);
 
-        foreach ($required_fields as $name => $value) {
-            if ($value) {
-                $fully_qualified_path = $name;
-                $fields_to_display[$fully_qualified_path] = 1;
-            }
+        foreach (FileMapping::irAdcApiResponseFields(['ir_class' => ['rearrangement', 'ir_rearrangement', 'Rearrangement', 'IR_Rearrangement']]) as $name) {
+            $fields_to_display[$name] = 1;
         }
         $return_list = [];
         $result = [];
@@ -441,16 +435,42 @@ class AirrRearrangement extends Model
         }
 
         $response_mapping = FileMapping::createMappingArray('ir_repository', 'ir_adc_api_response', ['ir_class' => ['rearrangement', 'ir_rearrangement', 'Rearrangement', 'IR_Rearrangement']]);
+        $db_to_service = FileMapping::createMappingArray('ir_repository', 'service_name', ['ir_class' => ['rearrangement', 'ir_rearrangement', 'Rearrangement', 'IR_Rearrangement']]);
         foreach ($rearrangement as $key => $value) {
             if (isset($response_mapping[$key]) && $response_mapping[$key] != '') {
+                // convert values as airrRearrangementResponse() does, so a single
+                //  rearrangement is returned the same way as in a list
+                $service_name = $db_to_service[$key] ?? '';
+                if ($service_name == 'rev_comp') {
+                    if ($value === '+') {
+                        $value = false;
+                    }
+                    if ($value === '-') {
+                        $value = true;
+                    }
+                }
+                if ($service_name == 'functional') {
+                    if (in_array($value, [1, '1'], true)) {
+                        $value = true;
+                    } elseif (in_array($value, [0, '0'], true)) {
+                        $value = false;
+                    }
+                }
+                if (is_a($value, "MongoDB\BSON\ObjectId")) {
+                    $value = $value->__toString();
+                }
+                if ($service_name == 'ir_project_sample_id') {
+                    $value = (string) $value;
+                }
                 if (is_array($value)) {
                     $result[$response_mapping[$key]] = implode(',', $value);
                 } else {
                     $result[$response_mapping[$key]] = $value;
                 }
             } else {
-                //if there are fields not in AIRR standard but in database, we want to
-                //  send those along too, provided they don't override AIRR elements already mapped,
+                //if there are fields in the database with no iReceptor ADC API response name
+                //  in the mapping file, we want to send those along too,
+                //  provided they don't override AIRR elements already mapped,
                 //  but not the database's internal document id (id in query results)
                 if (! in_array($key, ['_id', 'id'], true) && ! isset($result[$key])) {
                     $result[$key] = $value;
@@ -612,8 +632,7 @@ class AirrRearrangement extends Model
                     }
                     $query_params['projection'] = $fields_to_retrieve;
                 }
-                //if required fields are set, map the appropriate column to the return
-                // if neither required nor fields is set, we still want to return required
+                // if include_fields is set, return the fields marked in its mapping file column
                 if (isset($request['include_fields'])) {
                     $map_fields_column = '';
                     switch ($request['include_fields']) {
@@ -641,14 +660,11 @@ class AirrRearrangement extends Model
                     }
                 }
 
-                // if neither required nor fields is set, we still want to return all AIRR fields
+                // if neither include_fields nor fields is set, return every field in the iReceptor
+                //  ADC API response
                 if (! isset($request['include_fields']) && ! isset($request['fields'])) {
-                    $required_fields = FileMapping::createMappingArray('ir_adc_api_response', 'ir_adc_api_response', ['ir_class' => ['rearrangement', 'ir_rearrangement', 'Rearrangement', 'IR_Rearrangement']]);
-                    foreach ($required_fields as $name => $value) {
-                        if ($value) {
-                            $fully_qualified_path = $name;
-                            $fields_to_display[$fully_qualified_path] = 1;
-                        }
+                    foreach (FileMapping::irAdcApiResponseFields(['ir_class' => ['rearrangement', 'ir_rearrangement', 'Rearrangement', 'IR_Rearrangement']]) as $name) {
+                        $fields_to_display[$name] = 1;
                     }
                 }
 
@@ -683,17 +699,17 @@ class AirrRearrangement extends Model
                                 if (isset($sequence_list[$service_to_db_mapping[$service_name]])) {
                                     $airr_list[$airr_name] = $sequence_list[$service_to_db_mapping[$service_name]];
                                     if ($service_name == 'rev_comp') {
-                                        if ($airr_list[$rev_comp_airr_name] == '+') {
+                                        if ($airr_list[$rev_comp_airr_name] === '+') {
                                             $airr_list[$rev_comp_airr_name] = false;
                                         }
-                                        if ($airr_list[$rev_comp_airr_name] == '-') {
+                                        if ($airr_list[$rev_comp_airr_name] === '-') {
                                             $airr_list[$rev_comp_airr_name] = true;
                                         }
                                     }
                                     if ($service_name == 'functional') {
-                                        if ($airr_list[$functional_arr_name] == 1) {
+                                        if (in_array($airr_list[$functional_arr_name], [1, '1'], true)) {
                                             $airr_list[$functional_arr_name] = true;
-                                        } elseif ($airr_list[$functional_arr_name] == 0) {
+                                        } elseif (in_array($airr_list[$functional_arr_name], [0, '0'], true)) {
                                             $airr_list[$functional_arr_name] = false;
                                         }
                                     }

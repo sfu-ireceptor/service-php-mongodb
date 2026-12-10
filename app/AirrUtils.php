@@ -745,10 +745,11 @@ class AirrUtils extends Model
     }
 
     public static function convertDbToAirr($result_list, $db_to_airr_mapping, $db_to_service_mapping,
-            $airr_type, $fields_to_display, $response_type, $fields_requested = false)
+            $airr_type, $fields_to_display, $response_type, $fields_requested = false, $return_array = [])
     {
         //given a single repository query result and mapping fields, process it
-        //  into an array suitable for display
+        //  into an array suitable for display. $return_array holds the null placeholders
+        //  for the fields to display, which the result's values are added to
         foreach ($result_list as $return_key => $return_element) {
             //flatten any MongoDB ObjectId types
             if (is_a($return_element, "MongoDB\BSON\ObjectId")) {
@@ -779,8 +780,9 @@ class AirrUtils extends Model
                 }
                 data_set($return_array, $db_to_airr_mapping[$return_key], $return_element);
             } else {
-                //if there are fields not in AIRR standard but in database, we want to
-                //  send those along too, but only if there was no constraint on the fields
+                //if there are fields in the database with no iReceptor ADC API response name
+                //  in the mapping file, we want to send those along too,
+                //  but only if there was no constraint on the fields
                 if (! isset($fields_to_display[$return_key]) && $response_type != 'tsv' &&
                     $return_key != '_id' && ! $fields_requested) {
                     $return_array[$return_key] = $return_element;

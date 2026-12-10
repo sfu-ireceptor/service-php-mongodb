@@ -97,4 +97,14 @@ class FileMapping
 
         return $return_array;
     }
+
+    // the names of the fields in the iReceptor ADC API response for the rows that pass
+    //  $condition_array: every field in the mapping file that has an ir_adc_api_response
+    //  name. This includes iReceptor extension fields (IR_ classes), not just AIRR fields.
+    //  createMappingArray() skips rows with an empty key column, so the rows without a
+    //  response name are left out
+    public static function irAdcApiResponseFields($condition_array)
+    {
+        return array_keys(self::createMappingArray('ir_adc_api_response', 'ir_adc_api_response', $condition_array));
+    }
 }

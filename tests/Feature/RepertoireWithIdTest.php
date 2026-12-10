@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use Database\Seeders\AirrCollectionsSeeder;
 use Database\Seeders\SamplesCollectionSeeder;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -47,5 +48,19 @@ class RepertoireWithIdTest extends TestCase
 
         $repertoire_id = data_get($t, 'Repertoire.0.repertoire_id');
         $this->assertEquals('9', $repertoire_id);
+    }
+
+    #[Test]
+    public function single_matches_repertoire_id_filter()
+    {
+        $this->assertSingleMatchesFilter($this->uri, 'Repertoire', 'repertoire_id');
+    }
+
+    #[Test]
+    public function single_matches_repertoire_id_filter_covid19()
+    {
+        // covid19-1 repertoires, one of which has a repertoire_id that isn't an ObjectId
+        $this->seed(AirrCollectionsSeeder::class);
+        $this->assertSingleMatchesFilter($this->uri, 'Repertoire', 'repertoire_id');
     }
 }
