@@ -2,11 +2,16 @@
 
 namespace Tests\Feature;
 
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
+/**
+ * Service-level endpoints: the HTML root page, the AIRR heartbeat,
+ * /info and /swagger. No seed data is needed.
+ */
 class InfoTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function root()
     {
         $response = $this->getJson('/');
@@ -15,7 +20,7 @@ class InfoTest extends TestCase
         $response->assertSeeText('About iReceptor');
     }
 
-    /** @test */
+    #[Test]
     public function heartbeat()
     {
         $response = $this->postJson('/airr/v1');
@@ -24,19 +29,19 @@ class InfoTest extends TestCase
         $response->assertExactJson(['result' => 'success']);
     }
 
-    /** @test */
+    #[Test]
     public function info()
     {
         $response = $this->postJson('/airr/v1/info');
         $response->assertStatus(200);
 
         $response->assertJsonStructure([
-            'name',
+            'title',
             'version',
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function swagger()
     {
         $response = $this->postJson('/airr/v1/swagger');

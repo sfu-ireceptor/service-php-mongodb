@@ -18,10 +18,10 @@ class FileMapping
 
         //get headers from the first line
         $headers = [];
-        $headers = fgetcsv($file, 0, $this->separator);
+        $headers = fgetcsv($file, 0, $this->separator, '"', '\\');
         $this->rows = 0;
         $this->fileMappings = [];
-        while ($line = fgetcsv($file, 0, $this->separator)) {
+        while ($line = fgetcsv($file, 0, $this->separator, '"', '\\')) {
             $temp_array = [];
             for ($i = 0; $i < count($line); $i++) {
                 $key = $headers[$i];

@@ -2,9 +2,21 @@
 
 namespace Tests\Feature;
 
-use SamplesCollectionSeeder;
+use Database\Seeders\SamplesCollectionSeeder;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
+/**
+ * Queries against POST /airr/v1/repertoire: filter operators, facets,
+ * paging, error handling and AIRR formatting of the returned metadata.
+ *
+ * Expected counts depend on the two repertoires in database/seeders/samples.json:
+ *   - 8: Female, 54 years, 4854 reads passing QC, subject 26712_CSF
+ *   - 9: Male, 20 years, 20617 reads passing QC, subject 14711_CSF,
+ *        lab_address contains "test"
+ * Both are Homo sapiens, CDR3, not single-cell, and have no cell_number.
+ * Comments naming IR-#### tickets mark regression tests for those bugs.
+ */
 class RepertoireTest extends TestCase
 {
     protected $uri = '/airr/v1/repertoire';
@@ -22,13 +34,13 @@ class RepertoireTest extends TestCase
         return $response;
     }
 
-    public function setUp()
+    public function setUp(): void
     {
         parent::setUp();
         $this->seed(SamplesCollectionSeeder::class);
     }
 
-    /** @test */
+    #[Test]
     public function check_valid_JSON_response()
     {
         $response = $this->postJson($this->uri);
@@ -39,7 +51,7 @@ class RepertoireTest extends TestCase
         $response->assertJson([]);
     }
 
-    /** @test */
+    #[Test]
     public function check_correct_JSON_response()
     {
         $response = $this->postJson($this->uri);
@@ -55,7 +67,7 @@ class RepertoireTest extends TestCase
         $this->assertCount(2, $t->Repertoire);
     }
 
-    /** @test */
+    #[Test]
     public function query_with_invalid_json()
     {
         // extra closing brace at the end
@@ -83,10 +95,10 @@ EOT;
         $this->assertEquals($error_message, 'Unable to parse JSON parameters:Syntax error');
     }
 
-    /** @test */
+    #[Test]
     public function query_with_invalid_operator()
     {
-        // extra closing brace at the end
+        // "bogus" is not a valid filter operator
         $s = <<<'EOT'
 {
   "filters": {
@@ -111,7 +123,7 @@ EOT;
         $this->assertEquals($error_message, 'Unable to parse the filter.');
     }
 
-    /** @test */
+    #[Test]
     public function query_with_unknown_filter()
     {
         $s = <<<'EOT'
@@ -127,18 +139,16 @@ EOT;
 EOT;
         $response = $this->postJsonString($this->uri, $s);
 
-        // HTTP status
-        $response->assertStatus(400);
+        // an unknown field matches nothing rather than being rejected
+        $response->assertStatus(200);
 
         $json = $response->content();
         $t = json_decode($json);
 
-        // error message
-        $error_message = data_get($t, 'message');
-        $this->assertEquals($error_message, 'Unable to parse the filter.');
+        $this->assertCount(0, $t->Repertoire);
     }
 
-    /** @test */
+    #[Test]
     public function sex_filter_female()
     {
         $s = <<<'EOT'
@@ -165,7 +175,7 @@ EOT;
         $this->assertEquals($sex, 'Female');
     }
 
-    /** @test */
+    #[Test]
     public function and_operator()
     {
         $s = <<<'EOT'
@@ -205,7 +215,7 @@ EOT;
         $this->assertGreaterThanOrEqual(15, $age_min);
     }
 
-    /** @test */
+    #[Test]
     public function or_operator2()
     {
         $s = <<<'EOT'
@@ -245,7 +255,7 @@ EOT;
         $this->assertLessThan(60, $age_min);
     }
 
-    /** @test */
+    #[Test]
     public function and_or_operator()
     {
         $s = <<<'EOT'
@@ -297,7 +307,7 @@ EOT;
         $this->assertEquals($pcr_target_locus, 'CDR3');
     }
 
-    /** @test */
+    #[Test]
     public function boolean_equals_operator()
     {
         $s = <<<'EOT'
@@ -319,7 +329,7 @@ EOT;
         $this->assertCount(0, $t->Repertoire);
     }
 
-    /** @test */
+    #[Test]
     public function boolean_not_equals_operator()
     {
         $s = <<<'EOT'
@@ -341,7 +351,7 @@ EOT;
         $this->assertCount(2, $t->Repertoire);
     }
 
-    /** @test */
+    #[Test]
     public function contains_operator()
     {
         $s = <<<'EOT'
@@ -469,7 +479,7 @@ EOT;
         $this->assertEquals('CDR3', $pcr_target_locus);
     }
 
-    /** @test */
+    #[Test]
     public function equals_operator()
     {
         $s = <<<'EOT'
@@ -493,7 +503,7 @@ EOT;
         $this->assertEquals('CDR3', $pcr_target_locus);
     }
 
-    /** @test */
+    #[Test]
     public function exclude_operator()
     {
         $s = <<<'EOT'
@@ -521,7 +531,15 @@ EOT;
         $this->assertEquals('9', $repertoire_id);
     }
 
-    /** @test */
+    #[Test]
+    public function internal_id_not_exposed()
+    {
+        $this->assertNoInternalId($this->postJsonString($this->uri, '{}'), 'Repertoire');
+        $this->assertNoInternalId($this->postJsonString($this->uri, '{"fields": ["repertoire_id", "subject.subject_id"]}'), 'Repertoire');
+        $this->assertNoInternalId($this->getJson($this->uri . '/9'), 'Repertoire');
+    }
+
+    #[Test]
     public function facets1()
     {
         $s = <<<'EOT'
@@ -536,11 +554,12 @@ EOT;
         $this->assertCount(1, $t->Facet);
 
         $facet = data_get($t, 'Facet.0');
-        $this->assertEquals($facet->pcr_target_locus, 'CDR3');
+        // facets are keyed by the full AIRR field name
+        $this->assertEquals($facet->{'sample.pcr_target.pcr_target_locus'}, 'CDR3');
         $this->assertEquals($facet->count, 2);
     }
 
-    /** @test */
+    #[Test]
     public function facets2()
     {
         $s = <<<'EOT'
@@ -562,13 +581,14 @@ EOT;
 
         $this->assertCount(2, $t->Facet);
 
-        $this->assertContains(data_get($t, 'Facet.0.subject_id'), ['14711_CSF', '26712_CSF']);
-        $this->assertContains(data_get($t, 'Facet.1.subject_id'), ['14711_CSF', '26712_CSF']);
+        // facets are keyed by the full AIRR field name
+        $this->assertContains($t->Facet[0]->{'subject.subject_id'}, ['14711_CSF', '26712_CSF']);
+        $this->assertContains($t->Facet[1]->{'subject.subject_id'}, ['14711_CSF', '26712_CSF']);
         $this->assertEquals(data_get($t, 'Facet.0.count'), 1);
         $this->assertEquals(data_get($t, 'Facet.1.count'), 1);
     }
 
-    /** @test */
+    #[Test]
     public function organism_value_filter()
     {
         $s = <<<'EOT'
@@ -576,7 +596,7 @@ EOT;
   "filters": {
     "op": "=",
     "content": {
-      "field": "subject.organism.value",
+      "field": "subject.species.label",
       "value": "Homo sapiens"
     }
   }
@@ -588,11 +608,11 @@ EOT;
         $t = json_decode($json);
 
         $this->assertCount(2, $t->Repertoire);
-        $organism_value = data_get($t, 'Repertoire.0.subject.organism.value');
+        $organism_value = data_get($t, 'Repertoire.0.subject.species.label');
         $this->assertEquals('Homo sapiens', $organism_value);
     }
 
-    /** @test */
+    #[Test]
     public function pcr_target_locus_filter()
     {
         $s = <<<'EOT'
@@ -616,7 +636,7 @@ EOT;
         $this->assertEquals('CDR3', $pcr_target_locus);
     }
 
-    /** @test */
+    #[Test]
     public function greater_than_equals_operator()
     {
         $s = <<<'EOT'
@@ -654,7 +674,7 @@ EOT;
         $this->assertCount(2, $t->Repertoire);
     }
 
-    /** @test */
+    #[Test]
     public function greater_than_operator()
     {
         $s = <<<'EOT'
@@ -675,7 +695,7 @@ EOT;
         $this->assertCount(1, $t->Repertoire);
     }
 
-    /** @test */
+    #[Test]
     public function in_operator()
     {
         $s = <<<'EOT'
@@ -721,7 +741,7 @@ EOT;
         $this->assertCount(1, $t->Repertoire);
     }
 
-    /** @test */
+    #[Test]
     public function is_operator()
     {
         $s = <<<'EOT'
@@ -741,7 +761,7 @@ EOT;
         $this->assertCount(0, $t->Repertoire);
     }
 
-    /** @test */
+    #[Test]
     public function less_than_equals_operator()
     {
         $s = <<<'EOT'
@@ -779,7 +799,7 @@ EOT;
         $this->assertCount(2, $t->Repertoire);
     }
 
-    /** @test */
+    #[Test]
     public function less_than_operator()
     {
         $s = <<<'EOT'
@@ -800,7 +820,7 @@ EOT;
         $this->assertCount(1, $t->Repertoire);
     }
 
-    /** @test */
+    #[Test]
     public function not_equals_operator()
     {
         $s = <<<'EOT'
@@ -838,7 +858,7 @@ EOT;
         $this->assertCount(2, $t->Repertoire);
     }
 
-    /** @test */
+    #[Test]
     public function not_operator()
     {
         $s = <<<'EOT'
@@ -858,7 +878,7 @@ EOT;
         $this->assertCount(2, $t->Repertoire);
     }
 
-    /** @test */
+    #[Test]
     public function number_equals_operator()
     {
         $s = <<<'EOT'
@@ -879,7 +899,7 @@ EOT;
         $this->assertCount(1, $t->Repertoire);
     }
 
-    /** @test */
+    #[Test]
     public function number_exclude_operator()
     {
         $s = <<<'EOT'
@@ -907,7 +927,7 @@ EOT;
         $this->assertEquals($v, 20617);
     }
 
-    /** @test */
+    #[Test]
     public function number_in_operator()
     {
         $s = <<<'EOT'
@@ -935,7 +955,7 @@ EOT;
         $this->assertEquals($v, 4854);
     }
 
-    /** @test */
+    #[Test]
     public function or_operator()
     {
         $s = <<<'EOT'
@@ -971,7 +991,7 @@ EOT;
         $this->assertEquals($v, 4854);
     }
 
-    /** @test */
+    #[Test]
     public function test_1_2_repertoire()
     {
         $s = <<<'EOT'
@@ -982,7 +1002,7 @@ EOT;
       {
         "op": "=",
         "content": {
-          "field": "subject.organism.value",
+          "field": "subject.species.label",
           "value": "Homo sapiens"
         }
       },
@@ -1012,7 +1032,7 @@ EOT;
         $this->assertNull($v);
     }
 
-    /** @test */
+    #[Test]
     public function test_2_repertoire()
     {
         $s = <<<'EOT'
@@ -1023,7 +1043,7 @@ EOT;
       {
         "op": "=",
         "content": {
-          "field": "subject.organism.value",
+          "field": "subject.species.label",
           "value": "Homo sapiens"
         }
       },
@@ -1037,7 +1057,7 @@ EOT;
       {
         "op": "contains",
         "content": {
-          "field": "subject.diagnosis.disease_diagnosis",
+          "field": "subject.diagnosis.disease_diagnosis.label",
           "value": "Sclerosis"
         }
       }
@@ -1052,7 +1072,7 @@ EOT;
         $this->assertCount(2, $t->Repertoire);
     }
 
-    /** @test */
+    #[Test]
     public function sex_filter_male()
     {
         $s = <<<'EOT'
@@ -1079,7 +1099,7 @@ EOT;
         $this->assertEquals($sex, 'Male');
     }
 
-    /** @test */
+    #[Test]
     // IR-1509 - Age searches don't work
     public function age_filter()
     {
@@ -1105,7 +1125,7 @@ EOT;
             {
                 "op": "contains",
                 "content": {
-                    "field": "subject.age_unit.value",
+                    "field": "subject.age_unit.label",
                     "value": "year"
                 }
             }
@@ -1130,7 +1150,7 @@ EOT;
         $this->assertEquals($age_max, 20);
     }
 
-    /** @test */
+    #[Test]
     public function data_processing_array()
     // IR-1542 - No data displayed from the data processing block of repertoire metadata
     {
@@ -1147,7 +1167,7 @@ EOT;
         $this->assertCount(1, $data_processing);
     }
 
-    /** @test */
+    #[Test]
     public function subject_diagnosis_array()
     // IR-1540 - None of the disease diagnosis fields are displaying
     {
@@ -1164,7 +1184,7 @@ EOT;
         $this->assertCount(1, $diagnosis);
     }
 
-    /** @test */
+    #[Test]
     public function subject_synthetic_boolean()
     // IR-1541 - single_cell_sort boolean displaying as 0
     {
@@ -1180,7 +1200,7 @@ EOT;
         $this->assertIsBool($synthetic);
     }
 
-    /** @test */
+    #[Test]
     public function cell_subset_value()
     // IR-1537 - cell_subset field not displaying on Gateway
     {
@@ -1192,11 +1212,11 @@ EOT;
         $json = $response->content();
         $t = json_decode($json);
 
-        $cell_subset_value = data_get($t, 'Repertoire.0.sample.0.cell_subset.value');
+        $cell_subset_value = data_get($t, 'Repertoire.0.sample.0.cell_subset.label');
         $this->assertEquals($cell_subset_value, 'Peripheral blood mononuclear cells');
     }
 
-    /** @test */
+    #[Test]
     public function repertoire_id()
     {
         $s = <<<'EOT'

@@ -1,7 +1,7 @@
-FROM php:8.2-apache
+FROM php:8.4-apache
 
-# install MongoDB PHP extension - needs version 1.15.0
-RUN pecl install mongodb-1.15.0 && echo "extension=mongodb.so" > /usr/local/etc/php/conf.d/mongo.ini
+# install MongoDB PHP extension - mongodb/laravel-mongodb 5.x needs ^1.21 or ^2
+RUN pecl install mongodb-2.5.10 && echo "extension=mongodb.so" > /usr/local/etc/php/conf.d/mongo.ini
 
 # install zip, composer
 RUN apt-get update && \

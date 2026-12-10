@@ -2,24 +2,24 @@
 
 namespace App;
 
-use Jenssegers\Mongodb\Eloquent\Model;
+use MongoDB\Laravel\Eloquent\Model;
 
 class Stats extends Model
 {
-    protected $collection;
+    protected $table;
 
     public function __construct()
     {
         if (isset($_ENV['DB_STATS_COLLECTION'])) {
-            $this->collection = $_ENV['DB_STATS_COLLECTION'];
+            $this->table = $_ENV['DB_STATS_COLLECTION'];
         } else {
-            $this->collection = 'stat';
+            $this->table = 'stat';
         }
     }
 
     public function getCollection()
     {
-        return $this->collection;
+        return $this->table;
     }
 
     public static function statsRequest($params, $entry_point)
@@ -138,6 +138,9 @@ class Stats extends Model
                     $data_processing_id = $repertoire[$service_to_repertoire_db_mapping['data_processing_id']];
                     $connector_id = $repertoire[$service_to_repertoire_db_mapping['ir_annotation_set_metadata_id']];
 
+                    // start each repertoire with an empty object, or its statistics
+                    //  are appended to those of the previous repertoire
+                    $response_object = [];
                     $response_object['repertoire']['repertoire_id'] = strval($repertoire_id);
                     $response_object['repertoire']['sample_processing_id'] = strval($sample_processing_id);
                     $response_object['repertoire']['data_processing_id'] = strval($data_processing_id);

@@ -3,24 +3,24 @@
 namespace App;
 
 use Illuminate\Support\Facades\DB;
-use Jenssegers\Mongodb\Eloquent\Model;
+use MongoDB\Laravel\Eloquent\Model;
 
 class AirrRepertoire extends Model
 {
-    protected $collection;
+    protected $table;
 
     public function __construct()
     {
         if (isset($_ENV['DB_SAMPLES_COLLECTION'])) {
-            $this->collection = $_ENV['DB_SAMPLES_COLLECTION'];
+            $this->table = $_ENV['DB_SAMPLES_COLLECTION'];
         } else {
-            $this->collection = 'samples';
+            $this->table = 'samples';
         }
     }
 
     public function getCollection()
     {
-        return $this->collection;
+        return $this->table;
     }
 
     public static function findRepertoire($params)
@@ -129,7 +129,7 @@ class AirrRepertoire extends Model
             $aggOptions[1]['$group'] = ['_id' => [$airr_names[$params['facets']] => '$' . $airr_names[$params['facets']]]];
             $aggOptions[1]['$group']['count'] = ['$sum' => 1];
 
-            $list = DB::collection($query->getCollection())->raw()->aggregate($aggOptions);
+            $list = DB::table($query->getCollection())->raw()->aggregate($aggOptions);
         } elseif (isset($params['distinct']) && $params['distinct'] != '') {
             if (! isset($airr_names[$params['distinct']])) {
                 return 'error';
@@ -138,9 +138,9 @@ class AirrRepertoire extends Model
             $filter = json_decode(preg_replace('/\\\\/', '\\\\\\\\', $query_string));
             $options['noCursorTimeout'] = true;
 
-            $list = DB::collection($query->getCollection())->raw()->distinct($distinctField, $filter, $options);
+            $list = DB::table($query->getCollection())->raw()->distinct($distinctField, $filter, $options);
         } else {
-            $list = DB::collection($query->getCollection())->raw()->find(json_decode(preg_replace('/\\\\/', '\\\\\\\\', $query_string), true), $options);
+            $list = DB::table($query->getCollection())->raw()->find(json_decode(preg_replace('/\\\\/', '\\\\\\\\', $query_string), true), $options);
         }
 
         if (is_array($list)) {
@@ -299,8 +299,9 @@ class AirrRepertoire extends Model
                     data_set($return_array, $fully_qualified_path, $return_value);
                 } else {
                     //if there are fields not in AIRR standard but in database, we want to
-                    //  send those along too, provided they don't override AIRR elements already mapped
-                    if (! isset($return_array[$return_key])) {
+                    //  send those along too, provided they don't override AIRR elements already mapped,
+                    //  but not the database's internal document id (id in query results)
+                    if (! in_array($return_key, ['_id', 'id'], true) && ! isset($return_array[$return_key])) {
                         $return_array[$return_key] = $return_element;
                     }
                 }
@@ -397,8 +398,9 @@ class AirrRepertoire extends Model
                     data_set($return_array, $fully_qualified_path, $return_value);
                 } else {
                     //if there are fields not in AIRR standard but in database, we want to
-                    //  send those along too, provided they don't override AIRR elements already mapped
-                    if (! isset($return_array[$return_key])) {
+                    //  send those along too, provided they don't override AIRR elements already mapped,
+                    //  but not the database's internal document id (id in query results)
+                    if (! in_array($return_key, ['_id', 'id'], true) && ! isset($return_array[$return_key])) {
                         $return_array[$return_key] = $return_element;
                     }
                 }
@@ -424,7 +426,7 @@ class AirrRepertoire extends Model
             $temp = [];
             if (is_a($response['_id'], "MongoDB\Model\BSONDocument")) {
                 $facet = $response['_id']->jsonSerialize();
-                $facet_repository_name = key($facet);
+                $facet_repository_name = array_key_first((array) $facet);
                 $facet_name = $response_mapping[$facet_repository_name];
                 $temp[$facet_name] = $facet->$facet_repository_name;
             } else {

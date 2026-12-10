@@ -2,9 +2,20 @@
 
 namespace Tests\Feature;
 
-use SequencesCollectionSeeder;
+use Database\Seeders\SamplesCollectionSeeder;
+use Database\Seeders\SequencesCollectionSeeder;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
+/**
+ * Queries against POST /airr/v1/rearrangement: filtering, paging, field
+ * selection, facets, gene calls and TSV download.
+ *
+ * Expected counts depend on database/seeders/sequences.json: 20 rearrangements,
+ * 10 per repertoire. All 10 in repertoire 8 are productive; repertoire 9 has
+ * 5 productive and 5 non-productive.
+ * Comments naming IR-#### tickets mark regression tests for those bugs.
+ */
 class RearrangementTest extends TestCase
 {
     protected $uri = '/airr/v1/rearrangement';
@@ -22,19 +33,20 @@ class RearrangementTest extends TestCase
         return $response;
     }
 
-    public function setUp()
+    public function setUp(): void
     {
         parent::setUp();
+        $this->seed(SamplesCollectionSeeder::class);
         $this->seed(SequencesCollectionSeeder::class);
     }
 
-    /** @test */
+    #[Test]
     public function check_valid_JSON_response()
     {
         $response = $this->postJson($this->uri);
         $response->assertStatus(200);
 
-        $response->assertHeader('content-type', 'application/json');
+        $response->assertHeader('content-type', 'application/json; charset=utf-8');
 
         $json = $response->streamedContent();
         $t = json_decode($json);
@@ -44,7 +56,7 @@ class RearrangementTest extends TestCase
         }
     }
 
-    /** @test */
+    #[Test]
     public function check_correct_JSON_response()
     {
         $response = $this->postJson($this->uri);
@@ -62,7 +74,7 @@ class RearrangementTest extends TestCase
         $this->assertCount(20, $t->Rearrangement);
     }
 
-    /** @test */
+    #[Test]
     public function repertoire_id()
     {
         $s = <<<'EOT'
@@ -90,7 +102,7 @@ EOT;
         $this->assertEquals($first_repertoire_id, '8');
     }
 
-    /** @test */
+    #[Test]
     public function range()
     {
         $s = <<<'EOT'
@@ -119,7 +131,7 @@ EOT;
         $this->assertEquals($first_repertoire_id, '8');
     }
 
-    /** @test */
+    #[Test]
     public function range_with_fields()
     {
         $s = <<<'EOT'
@@ -150,16 +162,16 @@ EOT;
         $this->assertCount(3, $t->Rearrangement);
 
         $first_rearrangement = data_get($t, 'Rearrangement.0');
-        $this->assertObjectHasAttribute('v_call', $first_rearrangement);
-        $this->assertObjectHasAttribute('d_call', $first_rearrangement);
-        $this->assertObjectHasAttribute('junction_aa', $first_rearrangement);
+        $this->assertObjectHasProperty('v_call', $first_rearrangement);
+        $this->assertObjectHasProperty('d_call', $first_rearrangement);
+        $this->assertObjectHasProperty('junction_aa', $first_rearrangement);
 
         if (isset($first_rearrangement->j_call)) {
             $this->fail('Unexpected field: j_call');
         }
     }
 
-    /** @test */
+    #[Test]
     // IR-1552 - Productive filter on gateway not working
     public function productive_filter_true()
     {
@@ -201,7 +213,7 @@ EOT;
         $this->assertEquals($productive, true);
     }
 
-    /** @test */
+    #[Test]
     // IR-1552 - Productive filter on gateway not working
     public function productive_filter_false()
     {
@@ -237,7 +249,7 @@ EOT;
         $this->assertCount(0, $t->Rearrangement);
     }
 
-    /** @test */
+    #[Test]
     // IR-1552 - Productive filter on gateway not working
     public function productive_filter_true_with_range()
     {
@@ -281,7 +293,7 @@ EOT;
         $this->assertEquals($productive, true);
     }
 
-    /** @test */
+    #[Test]
     public function facet()
     {
         $s = <<<'EOT'
@@ -301,7 +313,7 @@ EOT;
         $response = $this->postJsonString($this->uri, $s);
 
         $response->assertStatus(200);
-        $response->assertHeader('content-type', 'application/json');
+        $response->assertHeader('content-type', 'application/json; charset=utf-8');
 
         $json = $response->streamedContent();
         $t = json_decode($json);
@@ -325,7 +337,31 @@ EOT;
         $this->assertIsInt($first_facet->count);
     }
 
-    /** @test */
+    #[Test]
+    public function internal_id_not_exposed()
+    {
+        $this->assertNoInternalId($this->postJsonString($this->uri, '{}'), 'Rearrangement');
+        // optimized query path
+        $this->assertNoInternalId($this->postJsonString($this->uri, '{"filters": {"op": "=", "content": {"field": "repertoire_id", "value": "9"}}}'), 'Rearrangement');
+        $this->assertNoInternalId($this->postJsonString($this->uri, '{"fields": ["sequence_id", "repertoire_id"]}'), 'Rearrangement');
+        $this->assertNoInternalId($this->getJson($this->uri . '/5d2cd9eb9a6c030b30832c00'), 'Rearrangement');
+        $this->assertNoInternalIdInTsv($this->postJsonString($this->uri, '{"format": "tsv"}'));
+    }
+
+    #[Test]
+    public function facets_on_other_field()
+    {
+        // fail on PHP deprecations instead of logging them
+        $this->withoutDeprecationHandling();
+
+        $response = $this->postJsonString($this->uri, '{"facets": "junction_aa_length"}');
+        $response->assertStatus(200);
+
+        $t = $this->responseJson($response);
+        $this->assertEquals([0 => 8, 8 => 2, 14 => 10], $this->facetCounts($t, 'junction_aa_length'));
+    }
+
+    #[Test]
     public function facet_with_two_repertoire_ids()
     {
         $s = <<<'EOT'
@@ -346,7 +382,7 @@ EOT;
         $response = $this->postJsonString($this->uri, $s);
 
         $response->assertStatus(200);
-        $response->assertHeader('content-type', 'application/json');
+        $response->assertHeader('content-type', 'application/json; charset=utf-8');
 
         $json = $response->streamedContent();
         $t = json_decode($json);
@@ -370,7 +406,7 @@ EOT;
         $this->assertIsInt($first_facet->count);
     }
 
-    /** @test */
+    #[Test]
     // IR-1552 - Productive filter on gateway not working
     public function productive_filter_true_with_facet()
     {
@@ -414,7 +450,7 @@ EOT;
         $this->assertEquals($first_repertoire_count, 10);
     }
 
-    /** @test */
+    #[Test]
     // IR-1544 - no productive and rev_comp fields displayed on gateway
     public function correct_rev_comp_value()
     {
@@ -440,7 +476,7 @@ EOT;
         $this->assertEquals($first_rearrangement->rev_comp, true);
     }
 
-    /** @test */
+    #[Test]
     // IR-1485 - MongoDB error for facet query
     public function d_call_contains()
     {
@@ -481,7 +517,7 @@ EOT;
         $this->assertEquals($first_facet->count, 10);
     }
 
-    /** @test */
+    #[Test]
     public function d_call()
     {
         $s = <<<'EOT'
@@ -507,11 +543,11 @@ EOT;
         $this->assertCount(10, $t->Rearrangement);
 
         $first_rearrangement = data_get($t, 'Rearrangement.0');
-        $this->assertContains('IGHD4-11*01', $first_rearrangement->d_call);
+        $this->assertContains('IGHD4-11*01', explode(',', $first_rearrangement->d_call));
         $this->assertContains($first_rearrangement->repertoire_id, ['8', '9']);
     }
 
-    /** @test */
+    #[Test]
     public function j_call()
     {
         $s = <<<'EOT'
@@ -537,11 +573,11 @@ EOT;
         $this->assertCount(1, $t->Rearrangement);
 
         $first_rearrangement = data_get($t, 'Rearrangement.0');
-        $this->assertContains('IGHJ6*02', $first_rearrangement->j_call);
+        $this->assertContains('IGHJ6*02', explode(',', $first_rearrangement->j_call));
         $this->assertContains($first_rearrangement->repertoire_id, ['9']);
     }
 
-    /** @test */
+    #[Test]
     public function v_call()
     {
         $s = <<<'EOT'
@@ -567,11 +603,11 @@ EOT;
         $this->assertCount(1, $t->Rearrangement);
 
         $first_rearrangement = data_get($t, 'Rearrangement.0');
-        $this->assertContains('IGHV4-39*05', $first_rearrangement->v_call);
+        $this->assertContains('IGHV4-39*05', explode(',', $first_rearrangement->v_call));
         $this->assertContains($first_rearrangement->repertoire_id, ['8']);
     }
 
-    /** @test */
+    #[Test]
     public function repertoire_download()
     {
         $s = <<<'EOT'
@@ -601,7 +637,7 @@ EOT;
         $line = strtok($tsv, $separator);
         while ($line !== false) {
             $t = explode("\t", $line);
-            $this->assertEquals(count($t), 120, 'Unexpected number of columns');
+            $this->assertEquals(count($t), 165, 'Unexpected number of columns');
             $line = strtok($separator);
         }
     }

@@ -3,18 +3,18 @@
 namespace App;
 
 use Illuminate\Support\Facades\DB;
-use Jenssegers\Mongodb\Eloquent\Model;
+use MongoDB\Laravel\Eloquent\Model;
 
 class AirrRearrangement extends Model
 {
-    protected $collection;
+    protected $table;
 
     public function __construct()
     {
         if (isset($_ENV['DB_SEQUENCES_COLLECTION'])) {
-            $this->collection = $_ENV['DB_SEQUENCES_COLLECTION'];
+            $this->table = $_ENV['DB_SEQUENCES_COLLECTION'];
         } else {
-            $this->collection = 'sequences';
+            $this->table = 'sequences';
         }
         //timeouts are set in seconds, so we should convert to miliseconds for
         //  mongoDB
@@ -37,7 +37,7 @@ class AirrRearrangement extends Model
 
     public function getCollection()
     {
-        return $this->collection;
+        return $this->table;
     }
 
     public function getCountTimeout()
@@ -171,7 +171,7 @@ class AirrRearrangement extends Model
             $options['maxTimeMS'] = $query->getCountTimeout();
             $options['noCursorTimeout'] = true;
 
-            $list = DB::collection($query->getCollection())->raw()->aggregate($aggOptions, $options);
+            $list = DB::table($query->getCollection())->raw()->aggregate($aggOptions, $options);
         } elseif (isset($params['distinct']) && $params['distinct'] != '') {
             if (! isset($airr_names[$params['distinct']])) {
                 return 'error';
@@ -181,12 +181,12 @@ class AirrRearrangement extends Model
             $options['maxTimeMS'] = $query->getCountTimeout();
             $options['noCursorTimeout'] = true;
 
-            $list = DB::collection($query->getCollection())->raw()->distinct($distinctField, $filter, $options);
+            $list = DB::table($query->getCollection())->raw()->distinct($distinctField, $filter, $options);
         } else {
             $options['maxTimeMS'] = $query->getFetchTimeout();
             $options['noCursorTimeout'] = true;
 
-            $list = DB::collection($query->getCollection())->raw()->find(json_decode(preg_replace('/\\\\/', '\\\\\\\\', $query_string), true), $options);
+            $list = DB::table($query->getCollection())->raw()->find(json_decode(preg_replace('/\\\\/', '\\\\\\\\', $query_string), true), $options);
         }
 
         //return $list->toArray();
@@ -257,7 +257,9 @@ class AirrRearrangement extends Model
 
         // Set up the headers, preamble, depending on TSV or JSON request
         if ($response_type == 'json') {
-            header('Content-Type: application/json; charset=utf-8');
+            if (! headers_sent()) {
+                header('Content-Type: application/json; charset=utf-8');
+            }
             $response = AirrUtils::airrHeader();
             echo '{"Info":';
             echo json_encode($response['Info'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
@@ -265,8 +267,10 @@ class AirrRearrangement extends Model
             echo "\n";
         }
         if ($response_type == 'tsv') {
-            header('Content-Type: text/tsv; charset=utf-8');
-            header('Content-Disposition: attachment;filename="data.tsv"');
+            if (! headers_sent()) {
+                header('Content-Type: text/tsv; charset=utf-8');
+                header('Content-Disposition: attachment;filename="data.tsv"');
+            }
         }
 
         // Have to put commas between JSON elements, but not on the last one, so figure out if this is the first time through
@@ -358,7 +362,8 @@ class AirrRearrangement extends Model
                         && $response_type == 'tsv') {
                         $return_element = implode(',', $return_element->jsonSerialize());
                     }
-                    if (! isset($return_array[$return_key])) {
+                    // The database's internal document id (id in query results) is not sent
+                    if (! in_array($return_key, ['_id', 'id'], true) && ! isset($return_array[$return_key])) {
                         $return_array[$return_key] = $return_element;
                     }
                 }
@@ -390,7 +395,7 @@ class AirrRearrangement extends Model
             $temp = [];
             if (is_a($response['_id'], "MongoDB\Model\BSONDocument")) {
                 $facet = $response['_id']->jsonSerialize();
-                $facet_repository_name = key($facet);
+                $facet_repository_name = array_key_first((array) $facet);
                 $facet_name = $response_mapping[$facet_repository_name];
                 $temp[$facet_name] = $facet->$facet_repository_name;
             } else {
@@ -445,8 +450,9 @@ class AirrRearrangement extends Model
                 }
             } else {
                 //if there are fields not in AIRR standard but in database, we want to
-                //  send those along too, provided they don't override AIRR elements already mapped
-                if (! isset($result[$key])) {
+                //  send those along too, provided they don't override AIRR elements already mapped,
+                //  but not the database's internal document id (id in query results)
+                if (! in_array($key, ['_id', 'id'], true) && ! isset($result[$key])) {
                     $result[$key] = $value;
                 }
             }
@@ -514,7 +520,9 @@ class AirrRearrangement extends Model
                     $sample_id_list[] = $return;
                 }
             }
-            header('Content-Type: application/json; charset=utf-8');
+            if (! headers_sent()) {
+                header('Content-Type: application/json; charset=utf-8');
+            }
 
             $response = AirrUtils::airrHeader();
             $response['Facet'] = self::airrRearrangementFacetsResponse($sample_id_list);
@@ -541,14 +549,16 @@ class AirrRearrangement extends Model
 
                 foreach ($sample_id_list as $current_sample_id) {
                     $db_filters[$service_to_db_mapping['ir_project_sample_id']] = $current_sample_id;
-                    $total = DB::collection($query->getCollection())->raw()->count($db_filters, $query_params);
+                    $total = DB::table($query->getCollection())->raw()->count($db_filters, $query_params);
                     if ($total > 0) {
                         $return['_id'][$service_to_db_mapping['ir_project_sample_id']] = (string) $current_sample_id;
                         $return['count'] = $total;
                         $return_list[] = $return;
                     }
                 }
-                header('Content-Type: application/json; charset=utf-8');
+                if (! headers_sent()) {
+                    header('Content-Type: application/json; charset=utf-8');
+                }
 
                 $response = AirrUtils::airrHeader();
                 $response['Facet'] = self::airrRearrangementFacetsResponse($return_list);
@@ -645,7 +655,9 @@ class AirrRearrangement extends Model
                 $fields_to_display = array_keys($fields_to_display);
                 $written_results = 0;
                 if ($response_type == 'json') {
-                    header('Content-Type: application/json; charset=utf-8');
+                    if (! headers_sent()) {
+                        header('Content-Type: application/json; charset=utf-8');
+                    }
                     $response = AirrUtils::airrHeader();
                     echo '{"Info":';
                     echo json_encode($response['Info'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
@@ -661,7 +673,7 @@ class AirrRearrangement extends Model
                 $first = true;
                 foreach ($sample_id_list as $current_sample_id) {
                     $db_filters[$service_to_db_mapping['ir_project_sample_id']] = $current_sample_id;
-                    $result = DB::collection($query->getCollection())->raw()->find($db_filters, $query_params);
+                    $result = DB::table($query->getCollection())->raw()->find($db_filters, $query_params);
                     foreach ($result as $row) {
                         $sequence_list = $row;
                         $airr_list = [];
