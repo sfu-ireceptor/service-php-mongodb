@@ -101,8 +101,7 @@ class AirrGeneExpression extends Model
             $options['projection'] = $fields_to_retrieve;
         }
 
-        //if required fields are set, map the appropriate column to the return
-        // if neither required nor fields is set, we still want to return required
+        // if include_fields is set, return the fields marked in its mapping file column
         if (isset($params['include_fields'])) {
             $map_fields_column = '';
             switch ($params['include_fields']) {
@@ -223,8 +222,7 @@ class AirrGeneExpression extends Model
 
         $fields_to_display = [];
 
-        //if required fields are set, map the appropriate column to the return
-        // if neither required nor fields is set, we still want to return required
+        // if include_fields is set, return the fields marked in its mapping file column
         if (isset($params['include_fields'])) {
             $map_fields_column = '';
             switch ($params['include_fields']) {
@@ -253,14 +251,11 @@ class AirrGeneExpression extends Model
         }
 
         $first = true;
-        // if neither required nor fields is set, we still want to return all AIRR fields
+        // if neither include_fields nor fields is set, return every field in the iReceptor
+        //  ADC API response
         if (! isset($params['include_fields']) && ! isset($params['fields'])) {
-            $required_fields = FileMapping::createMappingArray('ir_adc_api_response', 'ir_adc_api_response', ['ir_class' => ['geneexpression', 'cellexpression', 'ir_expression', 'GeneExpression', 'CellExpression', 'IR_Expression']]);
-            foreach ($required_fields as $name => $value) {
-                if ($value) {
-                    $fully_qualified_path = $name;
-                    $fields_to_display[$fully_qualified_path] = 1;
-                }
+            foreach (FileMapping::irAdcApiResponseFields(['ir_class' => ['geneexpression', 'cellexpression', 'ir_expression', 'GeneExpression', 'CellExpression', 'IR_Expression']]) as $name) {
+                $fields_to_display[$name] = 1;
             }
         }
 
@@ -329,8 +324,9 @@ class AirrGeneExpression extends Model
 
                     data_set($return_array, $repository_to_airr[$return_key], $return_element);
                 } else {
-                    //if there are fields not in AIRR standard but in database, we want to
-                    //  send those along too, but only if there was no constraint on the fields
+                    //if there are fields in the database with no iReceptor ADC API response name
+                    //  in the mapping file, we want to send those along too,
+                    //  but only if there was no constraint on the fields
                     if (! isset($params['include_fields']) && ! isset($params['fields']) &&
                             $response_type == 'json' && $return_key != '_id') {
                         $return_array[$return_key] = $return_element;
@@ -356,17 +352,13 @@ class AirrGeneExpression extends Model
 
     public static function airrGeneExpressionResponseSingle($expression)
     {
-        //take a single gene expression from database query and create a response as per
-        //  AIRR API standard
-        $required_fields = FileMapping::createMappingArray('ir_adc_api_response', 'ir_adc_api_response', ['ir_class' => ['geneexpression', 'cellexpression', 'ir_expression', 'GeneExpression', 'CellExpression', 'IR_Expression']]);
+        //take a single gene expression from database query and create an iReceptor ADC API
+        //  response
         $airr_to_service_mapping = FileMapping::createMappingArray('ir_adc_api_response', 'service_name', ['ir_class' => ['geneexpression', 'cellexpression', 'ir_expression', 'GeneExpression', 'CellExpression', 'IR_Expression']]);
         $airr_type = FileMapping::createMappingArray('ir_adc_api_response', 'airr_type', ['ir_class' => ['geneexpression', 'cellexpression', 'ir_expression', 'GeneExpression', 'CellExpression', 'IR_Expression']]);
 
-        foreach ($required_fields as $name => $value) {
-            if ($value) {
-                $fully_qualified_path = $name;
-                $fields_to_display[$fully_qualified_path] = 1;
-            }
+        foreach (FileMapping::irAdcApiResponseFields(['ir_class' => ['geneexpression', 'cellexpression', 'ir_expression', 'GeneExpression', 'CellExpression', 'IR_Expression']]) as $name) {
+            $fields_to_display[$name] = 1;
         }
         $return_list = [];
         $result = [];
@@ -384,8 +376,9 @@ class AirrGeneExpression extends Model
                     $result[$response_mapping[$key]] = $value;
                 }
             } elseif (! in_array($key, ['_id', 'id'], true)) {
-                //if there are fields not in AIRR standard but in database, we want to
-                //  send those along too, but not the database's internal document id
+                //if there are fields in the database with no iReceptor ADC API response name
+                //  in the mapping file, we want to send those along too,
+                //  but not the database's internal document id
                 //  (id in query results)
                 $result[$key] = $value;
             }
@@ -512,8 +505,7 @@ class AirrGeneExpression extends Model
                 }
                 $query_params['projection'] = $fields_to_retrieve;
             }
-            //if required fields are set, map the appropriate column to the return
-            // if neither required nor fields is set, we still want to return required
+            // if include_fields is set, return the fields marked in its mapping file column
             if (isset($request['include_fields'])) {
                 $map_fields_column = '';
                 switch ($request['include_fields']) {
@@ -541,14 +533,11 @@ class AirrGeneExpression extends Model
                 }
             }
 
-            // if neither required nor fields is set, we still want to return all AIRR fields
+            // if neither include_fields nor fields is set, return every field in the iReceptor
+            //  ADC API response
             if (! isset($request['include_fields']) && ! isset($request['fields'])) {
-                $required_fields = FileMapping::createMappingArray('ir_adc_api_response', 'ir_adc_api_response', ['ir_class' => ['geneexpression', 'cellexpression', 'ir_expression', 'GeneExpression', 'CellExpression', 'IR_Expression']]);
-                foreach ($required_fields as $name => $value) {
-                    if ($value) {
-                        $fully_qualified_path = $name;
-                        $fields_to_display[$fully_qualified_path] = 1;
-                    }
+                foreach (FileMapping::irAdcApiResponseFields(['ir_class' => ['geneexpression', 'cellexpression', 'ir_expression', 'GeneExpression', 'CellExpression', 'IR_Expression']]) as $name) {
+                    $fields_to_display[$name] = 1;
                 }
             }
 
