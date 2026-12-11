@@ -13,7 +13,7 @@ RUN apt-get update && \
 COPY ./docker/apache-vhost-https.conf /etc/apache2/sites-available/000-default.conf
 COPY ./docker/apache-vhost.conf /etc/apache2/sites-available/http.conf
 
-ENV APACHE_DOCUMENT_ROOT /var/www/html/public
+ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf && \
 	sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf && \
 	sed -ri -e 's!daily!monthly!g' /etc/logrotate.d/apache2 && \
