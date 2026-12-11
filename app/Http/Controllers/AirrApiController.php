@@ -100,7 +100,7 @@ class AirrApiController extends Controller
                 if (isset($params['format']) && $params['format'] != '') {
                     $response_type = strtolower($params['format']);
                 }
-                $response['Info'] = AirrUtils::airrHeader();
+                $response = AirrUtils::airrHeader();
 
                 if (isset($params['facets'])) {
                     //facets have different formatting requirements
@@ -121,7 +121,7 @@ class AirrApiController extends Controller
     public function airr_repertoire_single($repertoire_id)
     {
         $repertoire = AirrRepertoire::airrRepertoireSingle($repertoire_id);
-        $response['Info'] = AirrUtils::airrHeader();
+        $response = AirrUtils::airrHeader();
         $response['Repertoire'] = AirrRepertoire::airrRepertoireResponseSingle($repertoire);
 
         $return_response = json_encode($response, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
